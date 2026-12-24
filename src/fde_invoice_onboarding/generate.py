@@ -95,10 +95,13 @@ def make_party(rng, country) -> Party:
     )
 
 
-def make_invoice(rng, seller, iban, number, items) -> Invoice:
+def make_invoice(rng, seller, iban, number, items, abroad=False) -> Invoice:
     _, standard, reduced, _ = COUNTRIES[seller.country]
     issued = date(2026, 1, 1) + timedelta(days=rng.randrange(330))
     exempt = rng.random() < 0.1
+    buyer_country = seller.country
+    if abroad:
+        buyer_country = rng.choice([c for c in COUNTRIES if c != seller.country])
     invoice = Invoice(
         number=number,
         issue_date=issued,
@@ -109,7 +112,7 @@ def make_invoice(rng, seller, iban, number, items) -> Invoice:
         order_reference=f"PO{rng.randint(10000, 99999)}",
         iban=iban,
         seller=seller,
-        buyer=make_party(rng, seller.country),
+        buyer=make_party(rng, buyer_country),
         exemption_reason="Exempt from VAT (test data)" if exempt else "",
     )
     for number_, item in enumerate(rng.sample(items, rng.randint(1, 4)), start=1):
@@ -299,7 +302,8 @@ def cell(column, row, rng) -> str:
     return " ".join(row[f] for f in fields if row[f])
 
 
-def make_customer(number, split, items) -> dict:
+def make_customer(number, split, items, abroad=False) -> dict:
+    """`abroad` puts every buyer in another country. VAT treatment is kept simple."""
     rng = random.Random(f"{SEED}-{number}")
     country = rng.choice(list(COUNTRIES))
     language = rng.choice(["en", COUNTRIES[country][0]])
@@ -316,7 +320,7 @@ def make_customer(number, split, items) -> dict:
 
     invoices, rows, clean, faults, truth_rows = [], [], [], [], []
     for offset in range(INVOICES_PER_CUSTOMER):
-        invoice = make_invoice(rng, seller, iban, f"INV-2026-{first + offset:04d}", items)
+        invoice = make_invoice(rng, seller, iban, f"INV-2026-{first + offset:04d}", items, abroad)
         truth = flatten(invoice)
         text = [{f: as_text(v, style) for f, v in row.items()} for row in truth]
         clean += [dict(row) for row in text]

@@ -267,6 +267,20 @@ def build(number, rows, style, columns, answers) -> Draft:
         values = {name: read(name, record, line) for name in LINE_FIELDS - {"line_id"}}
         stated.append((line, values["line_net"]))
         lines.append((line, values))
+    for role in ("seller", "buyer"):
+        vat, country = head.get(f"{role}_vat"), head.get(f"{role}_country")
+        expected = "EL" if country == "GR" else country  # Greek VAT numbers start with EL
+        answered = (number, f"{role}_country", "") in answers
+        if vat and country and vat[:2] != expected and not answered:
+            message = (
+                f"The {role}'s country is {country}, but the VAT number starts with {vat[:2]}."
+            )
+            report(
+                f"{role}_country",
+                "country and VAT number disagree",
+                f"{message} Which country is right?",
+                before=country,
+            )
     if any(not issue.safe for issue in draft.issues):
         return draft
 

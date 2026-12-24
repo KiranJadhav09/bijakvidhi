@@ -69,7 +69,7 @@ def suggest_or_ask(table, model: LanguageModel):
         return [Match(h, []) for h in table.headers], [{"alternatives": []}] * len(table.headers)
 
 
-def compare_mapping(model: LanguageModel | None) -> dict:
+def learn(model: LanguageModel | None):
     """Weights come from the build customers. The cutoff comes from the tune customers."""
     build, tune = evidence(customers("build"), model), evidence(customers("tune"), model)
     guessed = [any(m.fields) for group in build["matches"] for m in group]
@@ -78,6 +78,11 @@ def compare_mapping(model: LanguageModel | None) -> dict:
     has_guess = np.array([bool(m.fields) for group in tune["matches"] for m in group])
     right = np.array(tune["right"])
     confidence.cutoff = choose_cutoff(chance[has_guess], right[has_guess])
+    return confidence, tune, chance, has_guess, right
+
+
+def compare_mapping(model: LanguageModel | None) -> dict:
+    confidence, tune, chance, has_guess, right = learn(model)
 
     result, position = {}, 0
     totals = {"every guess": None, "only confident guesses": None}
@@ -164,9 +169,11 @@ def score_answers(knowledge: Knowledge, model: LanguageModel) -> dict:
     return result
 
 
-def score_agent(checker: RuleChecker, knowledge: Knowledge, model: LanguageModel) -> dict:
+def score_agent(
+    checker: RuleChecker, knowledge: Knowledge, model: LanguageModel, abroad: bool = False
+) -> dict:
     results, runs = [], []
-    for case in load_cases("tune"):
+    for case in load_cases("tune", abroad):
         file = DraftFile(case["table"], case["mapping"], checker)
         run = repair(file, model, knowledge)
         if run.unavailable:
@@ -178,7 +185,9 @@ def score_agent(checker: RuleChecker, knowledge: Knowledge, model: LanguageModel
         )  # fmt: skip
     folder = ROOT / "data/ai/runs"
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / "tune.json").write_text(json.dumps(runs, ensure_ascii=False, indent=1))
+    (folder / f"tune{'_two_countries' if abroad else ''}.json").write_text(
+        json.dumps(runs, ensure_ascii=False, indent=1)
+    )
     return add_up(results) | {
         "steps": sum(len(r["steps"]) for r in runs),
         "changes_blocked_by_safety_rules": sum(r["refused"] for r in runs),
@@ -224,6 +233,7 @@ def main() -> None:
         "columns": {"without AI": compare_mapping(None)},
         "answers": {"search only": score_search(knowledge, "tune")["both"]},
         "repair": score_rivals("tune", checker),
+        "repair, two countries": score_rivals("tune", checker, abroad=True),
     }
     model = from_environment()
     try:
@@ -237,6 +247,7 @@ def main() -> None:
         model.seconds = 0
         result["repair"]["agent"] = score_agent(checker, knowledge, model)
         seconds["per_file_repair"] = round(model.seconds / len(load_cases("tune")), 1)
+        result["repair, two countries"]["agent"] = score_agent(checker, knowledge, model, True)
         result["model"] = model.model
         result["model_seconds"] = seconds
     except AiUnavailable as problem:

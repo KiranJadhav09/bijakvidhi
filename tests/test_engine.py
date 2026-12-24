@@ -190,6 +190,19 @@ def test_swapped_day_and_month_is_questioned():
     assert [i.kind for i in swapped.issues] == ["unlikely date"]
 
 
+@needs_data
+def test_swapped_countries_are_questioned():
+    """The official rules accept swapped countries, so this check must catch them."""
+    customer = make_customer(3000, "build", read_items()["build"], abroad=True)
+    mapping = right_mapping(customer)
+    for match in mapping:
+        swap = {"seller_country": "buyer_country", "buyer_country": "seller_country"}
+        match.fields = [swap.get(name, name) for name in match.fields]
+    table = Table([c["header"] for c in customer["columns"]], customer["clean_rows"])
+    for draft in convert(table, mapping):
+        assert "country and VAT number disagree" in {i.kind for i in draft.issues}
+
+
 # --- Matching ---
 
 

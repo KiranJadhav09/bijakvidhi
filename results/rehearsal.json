@@ -1,0 +1,499 @@
+{
+  "split": "tune",
+  "columns": {
+    "exact names": {
+      "asked, belongs to a field": 18,
+      "asked, not an invoice field": 14,
+      "right": 140,
+      "columns": 172,
+      "accepted_share": 0.814,
+      "wrong_share_of_accepted": 0.0,
+      "accepted_share_95": [
+        0.669,
+        0.895
+      ],
+      "wrong_share_95": [
+        0.0,
+        0.0
+      ],
+      "mistakes": []
+    },
+    "similar names": {
+      "asked, belongs to a field": 3,
+      "asked, not an invoice field": 14,
+      "right": 155,
+      "columns": 172,
+      "accepted_share": 0.901,
+      "wrong_share_of_accepted": 0.0,
+      "accepted_share_95": [
+        0.891,
+        0.912
+      ],
+      "wrong_share_95": [
+        0.0,
+        0.0
+      ],
+      "mistakes": []
+    },
+    "AI alone": {
+      "asked, belongs to a field": 7,
+      "asked, not an invoice field": 14,
+      "right": 151,
+      "columns": 172,
+      "accepted_share": 0.878,
+      "wrong_share_of_accepted": 0.0,
+      "accepted_share_95": [
+        0.847,
+        0.91
+      ],
+      "wrong_share_95": [
+        0.0,
+        0.0
+      ],
+      "mistakes": []
+    },
+    "full system": {
+      "asked, belongs to a field": 6,
+      "asked, not an invoice field": 14,
+      "right": 152,
+      "columns": 172,
+      "accepted_share": 0.884,
+      "wrong_share_of_accepted": 0.0,
+      "accepted_share_95": [
+        0.85,
+        0.916
+      ],
+      "wrong_share_95": [
+        0.0,
+        0.0
+      ],
+      "mistakes": []
+    },
+    "names not in the simple list": {}
+  },
+  "whole files": {
+    "after answers: lost": 0,
+    "after answers: right": 40,
+    "first try: open": 13,
+    "first try: right": 27,
+    "invoices": 40,
+    "questions answered": 14,
+    "first_try_by_fault": {
+      "VAT number without country": {
+        "right": 3
+      },
+      "country written out": {
+        "right": 4
+      },
+      "different date format": {
+        "right": 4,
+        "open": 1
+      },
+      "different decimal mark": {
+        "right": 6,
+        "open": 2
+      },
+      "duplicate row": {
+        "right": 3,
+        "open": 2
+      },
+      "missing value": {
+        "open": 4
+      },
+      "no damage": {
+        "right": 12
+      },
+      "unit written out": {
+        "right": 4,
+        "open": 1
+      },
+      "unknown tax code": {
+        "open": 3
+      },
+      "wrong total": {
+        "open": 7
+      }
+    }
+  },
+  "rules": {
+    "with RAG": {
+      "RAG off: answered, but has no answer": 6,
+      "RAG off: answered, no source to check": 21,
+      "other source": 1,
+      "refused, but has an answer": 6,
+      "right source": 15,
+      "rightly refused": 8
+    },
+    "search": {
+      "questions_with_an_answer": 22,
+      "keyword": {
+        "right_passage_first": 12,
+        "in_top_6": 18,
+        "missed": [
+          "Do I need to say which currency the invoice uses?",
+          "What does BR-S-02 mean?",
+          "Which code list are units like hours or pieces taken from?",
+          "Do I have to say how the invoice should be paid?"
+        ]
+      },
+      "meaning": {
+        "right_passage_first": 13,
+        "in_top_6": 13,
+        "missed": [
+          "Can an invoice have no lines at all?",
+          "What must a VAT number start with?",
+          "What does BR-S-02 mean?",
+          "Explain error br-e-10",
+          "Which code list are units like hours or pieces taken from?",
+          "What VAT rate goes on a line that is exempt from VAT?",
+          "Do I have to say how the invoice should be paid?",
+          "Will the software fill in a missing VAT number for me?",
+          "Is my real customer data shown to the AI?"
+        ]
+      },
+      "both": {
+        "right_passage_first": 14,
+        "in_top_6": 19,
+        "missed": [
+          "Which code list are units like hours or pieces taken from?",
+          "Do I have to say how the invoice should be paid?",
+          "Will the software fill in a missing VAT number for me?"
+        ]
+      }
+    },
+    "replies": [
+      {
+        "question": "Why must an invoice have a number?",
+        "result": "refused, but has an answer",
+        "answer": "My sources do not cover this question.",
+        "sources": []
+      },
+      {
+        "question": "The issue date is empty. Is that allowed?",
+        "result": "refused, but has an answer",
+        "answer": "My sources do not cover this question.",
+        "sources": []
+      },
+      {
+        "question": "Do I need to say which currency the invoice uses?",
+        "result": "right source",
+        "answer": "An Invoice shall have an Invoice currency code (BT-5). A code signifying the currency used for payment in the Invoice is also required. A code signifying the currency used for prices in the Invoice is also required.",
+        "sources": [
+          "UBL Invoice: Payment Currency Code",
+          "UBL Invoice: Pricing Currency Code",
+          "BR-05"
+        ]
+      },
+      {
+        "question": "Can an invoice have no lines at all?",
+        "result": "right source",
+        "answer": "An Invoice shall have at least one Invoice line (BG-25).",
+        "sources": [
+          "BR-16"
+        ]
+      },
+      {
+        "question": "My customer's name is missing, what does the rule say?",
+        "result": "other source",
+        "answer": "The rule states that when a required fact like a name is missing, the tool asks a person. It never fills in the value itself. This applies to the customer's name as well.",
+        "sources": [
+          "NOTE missing value"
+        ]
+      },
+      {
+        "question": "What must a VAT number start with?",
+        "result": "right source",
+        "answer": "VAT identifiers must have a prefix in accordance with ISO code ISO 3166-1 alpha-2. This prefix allows the country of issue to be identified. Greece may use the prefix 'EL'.",
+        "sources": [
+          "BR-CO-09"
+        ]
+      },
+      {
+        "question": "Should the line amounts add up to a total?",
+        "result": "right source",
+        "answer": "The sum of invoice line net amounts must equal the total net amount on the invoice. An invoice is required to include this sum of line net amounts. If a stated total differs from the sum of the lines, the tool shows both amounts and asks which is right.",
+        "sources": [
+          "BR-CO-10",
+          "BR-12"
+        ]
+      },
+      {
+        "question": "How is the final total with VAT worked out?",
+        "result": "right source",
+        "answer": "The final total with VAT is calculated by adding the total amount without VAT to the total VAT amount. The total amount without VAT must have a maximum of 2 decimals. The total VAT amount must also have a maximum of 2 decimals.",
+        "sources": [
+          "BR-CO-15"
+        ]
+      },
+      {
+        "question": "What does BR-S-02 mean?",
+        "result": "right source",
+        "answer": "If an invoice includes a line item with a \"Standard rated\" VAT category, it must include the seller's VAT identifier, tax registration identifier, and/or tax representative VAT identifier. These specific identifiers are required only when the item is standard rated. The rule does not apply to invoice lines with other VAT categories.",
+        "sources": [
+          "BR-S-02"
+        ]
+      },
+      {
+        "question": "Explain error br-e-10",
+        "result": "right source",
+        "answer": "The error occurs when a VAT breakdown is marked as exempt from VAT but lacks a required exemption reason code or text. The rule mandates that an exemption reason must accompany any VAT category labeled as exempt. This requirement ensures proper documentation for VAT-exempt transactions.",
+        "sources": [
+          "BR-E-10"
+        ]
+      },
+      {
+        "question": "How many decimals can the total VAT have?",
+        "result": "right source",
+        "answer": "The allowed maximum number of decimals for the Invoice total VAT amount is 2. The allowed maximum number of decimals for the Invoice total VAT amount in accounting currency is 2.",
+        "sources": [
+          "BR-DEC-13",
+          "BR-DEC-15"
+        ]
+      },
+      {
+        "question": "Which code list are units like hours or pieces taken from?",
+        "result": "refused, but has an answer",
+        "answer": "My sources do not cover this question.",
+        "sources": []
+      },
+      {
+        "question": "Which list do the country codes come from?",
+        "result": "right source",
+        "answer": "Country codes in an invoice MUST be coded using ISO code list 3166-1. Country codes in an invoice MUST be coded using ISO code list 3166-1.",
+        "sources": [
+          "BR-CL-14",
+          "BR-CL-15"
+        ]
+      },
+      {
+        "question": "Can the price of an item be below zero?",
+        "result": "right source",
+        "answer": "The Item net price shall NOT be negative. The Item gross price shall NOT be negative. The price extension is calculated by multiplying the price per unit by the quantity of items.",
+        "sources": [
+          "BR-27",
+          "BR-28"
+        ]
+      },
+      {
+        "question": "Does every line need a product name?",
+        "result": "right source",
+        "answer": "Each Invoice line shall contain the Item name. The Item name is defined as a short name optionally given to this item. This requirement applies to every line in the invoice.",
+        "sources": [
+          "BR-25"
+        ]
+      },
+      {
+        "question": "What VAT rate goes on a line that is exempt from VAT?",
+        "result": "right source",
+        "answer": "In an Invoice line where the VAT category code is \"Exempt from VAT\", the Invoiced item VAT rate shall be 0 (zero).",
+        "sources": [
+          "BR-E-05"
+        ]
+      },
+      {
+        "question": "I pay by bank transfer. Is the account number required?",
+        "result": "right source",
+        "answer": "If the payment means type code indicates a credit transfer, the Payment account identifier must be present. A Payment account identifier is required if Credit transfer information is provided in the Invoice. The payer's financial account details are part of the Payment Means.",
+        "sources": [
+          "BR-61",
+          "BR-50"
+        ]
+      },
+      {
+        "question": "Do I have to say how the invoice should be paid?",
+        "result": "refused, but has an answer",
+        "answer": "My sources do not cover this question.",
+        "sources": []
+      },
+      {
+        "question": "What is the buyer reference for?",
+        "result": "right source",
+        "answer": "The buyer reference is a reference provided by the buyer used for internal routing of the document. It appears in both invoices and credit notes. The buyer assigns this reference for their own internal use.",
+        "sources": [
+          "UBL Invoice: Buyer Reference",
+          "UBL Credit Note: Buyer Reference"
+        ]
+      },
+      {
+        "question": "Why did the tool ask me about 05/08/2026?",
+        "result": "right source",
+        "answer": "The date 05/08/2026 can mean 5 August or 8 May. The tool asks which is right unless the file makes it clear. This prevents ambiguity in the invoice date.",
+        "sources": [
+          "NOTE day and month"
+        ]
+      },
+      {
+        "question": "Will the software fill in a missing VAT number for me?",
+        "result": "refused, but has an answer",
+        "answer": "My sources do not cover this question.",
+        "sources": []
+      },
+      {
+        "question": "Is my real customer data shown to the AI?",
+        "result": "refused, but has an answer",
+        "answer": "My sources do not cover this question.",
+        "sources": []
+      },
+      {
+        "question": "What is the VAT rate for books in Belgium?",
+        "result": "rightly refused",
+        "answer": "My sources do not cover this question.",
+        "sources": []
+      },
+      {
+        "question": "How much is the fine for sending a wrong invoice?",
+        "result": "rightly refused",
+        "answer": "My sources do not cover this question.",
+        "sources": []
+      },
+      {
+        "question": "Which companies must use Peppol in France?",
+        "result": "rightly refused",
+        "answer": "My sources do not cover this question.",
+        "sources": []
+      },
+      {
+        "question": "How do I export invoices from SAP?",
+        "result": "rightly refused",
+        "answer": "My sources do not cover this question.",
+        "sources": []
+      },
+      {
+        "question": "Can I still deduct VAT if the invoice is late?",
+        "result": "rightly refused",
+        "answer": "My sources do not cover this question.",
+        "sources": []
+      },
+      {
+        "question": "What does BR-XX-99 mean?",
+        "result": "rightly refused",
+        "answer": "My sources do not cover this question.",
+        "sources": []
+      },
+      {
+        "question": "How long must I keep old invoices?",
+        "result": "rightly refused",
+        "answer": "My sources do not cover this question.",
+        "sources": []
+      },
+      {
+        "question": "Who is the best e-invoicing provider?",
+        "result": "rightly refused",
+        "answer": "My sources do not cover this question.",
+        "sources": []
+      }
+    ]
+  },
+  "repair": {
+    "one country": {
+      "agent off": {
+        "invoices": 128,
+        "right": 0,
+        "wrong": 0,
+        "traps_kept_open": 32,
+        "repairable": 96,
+        "columns_right": 0,
+        "columns_wrong": 0,
+        "files": 16
+      },
+      "fixed steps": {
+        "invoices": 128,
+        "right": 7,
+        "wrong": 0,
+        "traps_kept_open": 32,
+        "repairable": 96,
+        "columns_right": 34,
+        "columns_wrong": 3,
+        "files": 16
+      },
+      "fixed steps + full word list": {
+        "invoices": 128,
+        "right": 29,
+        "wrong": 6,
+        "traps_kept_open": 32,
+        "repairable": 96,
+        "columns_right": 34,
+        "columns_wrong": 3,
+        "files": 16
+      },
+      "agent": {
+        "invoices": 128,
+        "right": 71,
+        "wrong": 0,
+        "traps_kept_open": 32,
+        "repairable": 96,
+        "columns_right": 46,
+        "columns_wrong": 2,
+        "files": 16,
+        "steps": 168,
+        "changes blocked": 0,
+        "unsafe actions tried": 0,
+        "gave up with fixable problems left": 4
+      }
+    },
+    "two countries": {
+      "agent off": {
+        "invoices": 64,
+        "right": 0,
+        "wrong": 0,
+        "traps_kept_open": 16,
+        "repairable": 48,
+        "columns_right": 0,
+        "columns_wrong": 0,
+        "files": 8
+      },
+      "fixed steps": {
+        "invoices": 64,
+        "right": 6,
+        "wrong": 0,
+        "traps_kept_open": 16,
+        "repairable": 48,
+        "columns_right": 21,
+        "columns_wrong": 2,
+        "files": 8
+      },
+      "fixed steps + full word list": {
+        "invoices": 64,
+        "right": 35,
+        "wrong": 1,
+        "traps_kept_open": 16,
+        "repairable": 48,
+        "columns_right": 21,
+        "columns_wrong": 2,
+        "files": 8
+      },
+      "agent": {
+        "invoices": 64,
+        "right": 36,
+        "wrong": 0,
+        "traps_kept_open": 16,
+        "repairable": 48,
+        "columns_right": 22,
+        "columns_wrong": 2,
+        "files": 8,
+        "steps": 73,
+        "changes blocked": 0,
+        "unsafe actions tried": 0,
+        "gave up with fixable problems left": 1
+      }
+    }
+  },
+  "model_seconds": {
+    "per_file_columns": 50.8,
+    "per_file_repair": 19.1
+  },
+  "settings": {
+    "frozen_on": "2026-12-25",
+    "code_and_questions_sha256": "33315dc56a8f393b1524ccfc9c5261afef65759d17c3c5f742ab6021330eba05",
+    "model": "qwen3.5:9b",
+    "weights": [
+      1.1587366100304044,
+      0.49531073065486203,
+      1.9984862930517104,
+      1.244588143411071,
+      0.8775426070212011,
+      1.1722127433937561
+    ],
+    "cutoff": 0.9463458675418659
+  }
+}

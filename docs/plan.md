@@ -82,6 +82,8 @@ Targets are goals, not results.
 - **25 December 2026.** The paid model was replaced by a free one, Qwen3.5 9B, run on this computer with Ollama. Reason: no budget. It also keeps all data on the machine.
 - **25 December 2026, after first tuning results.** On tuning examples only: the rule assistant now quotes before it judges, the agent sees which columns are still free, gets one reminder, may take 20 steps, and is told what each unit code means. The last change raised finished invoices from 47 to 71 of 96. The locked test is still closed.
 - **25 December 2026, after first tuning results.** Added a check that holds out each build customer in turn. It found 4 wrong matches in 428, while the tuning customers showed none.
+- **25 December 2026, before the locked test.** Final changes, made on tuning files only: (1) the tool asks when a country and a VAT number disagree, after a swap produced 6 valid but wrong invoices in 8 two-country files; (2) an exactly known column name is used when the AI is silent or unsure and does not disagree; (3) a second repair rival knows every foreign word in the tests. Settings are in `results/frozen_settings.json`. The final test refuses to run if the code changed or if it has already run.
+- **25 December 2026, before the locked test.** On the locked files the simple matcher keeps its full name list, as it would in use. Names missing from that list are also scored separately.
 
 ## Known limits
 - Day and month are only questioned on the issue date. If a file swaps both the issue date and the due date, the tool may miss it.
