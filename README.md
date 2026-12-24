@@ -4,7 +4,7 @@
 
 Turns a messy invoice export into valid European e-invoices, with a person approving every change.
 
-**Status:** Phase 5 done: the locked test was opened once. The web app is still the starter template.
+**Status:** Phase 6 done. The service runs locally: upload, column review, questions, approval, audit trail and a **mock** delivery network. The screens are not built yet. Try it with `make db` and `make demo`.
 
 | Result | Source |
 |---|---|
@@ -22,8 +22,9 @@ Turns a messy invoice export into valid European e-invoices, with a person appro
 | Repairable invoices finished | 23 of 120 | 59 of 120 |
 | Unanswerable rule questions refused | | 7 of 7 with sources, 3 of 7 without |
 
-**One target was clearly missed:** 8 of 80 invoices passed the official rules but held a wrong fact in the draft. [Full results and worst failures](docs/results.md).
+**What went wrong:** in this test, 8 of 80 invoices passed the official rules but held a wrong fact in the draft. After a fix, a second sealed test had 0 of 80, but the repair agent then made 11 wrong drafts by using a code as a company name. [Full results and worst failures](docs/results.md).
 
+- [Runbook](docs/runbook.md) and [customer handover guide](docs/handover.md)
 - [Plan](docs/plan.md): scope, AI limits and test design
 - [Interview kit](docs/discovery/interview_guide.md)
 - [Sources](docs/sources.md): data and licences

@@ -1,0 +1,285 @@
+{
+  "split": "sealed2",
+  "columns": {
+    "exact names": {
+      "asked, belongs to a field": 144,
+      "asked, not an invoice field": 27,
+      "right": 174,
+      "columns": 345,
+      "accepted_share": 0.504,
+      "wrong_share_of_accepted": 0.0,
+      "accepted_share_95": [
+        0.42,
+        0.587
+      ],
+      "wrong_share_95": [
+        0.0,
+        0.0
+      ],
+      "mistakes": []
+    },
+    "similar names": {
+      "asked, belongs to a field": 94,
+      "asked, not an invoice field": 27,
+      "right": 218,
+      "wrong": 6,
+      "columns": 345,
+      "accepted_share": 0.649,
+      "wrong_share_of_accepted": 0.027,
+      "accepted_share_95": [
+        0.597,
+        0.701
+      ],
+      "wrong_share_95": [
+        0.009,
+        0.049
+      ],
+      "mistakes": [
+        "CLIENT REF: buyer_name, not buyer_reference",
+        "bedrag: total_tax, not line_net",
+        "CLIENT ADDRESS: seller_street, not buyer_street",
+        "NOTRE ADRESSE: buyer_street, not seller_street",
+        "MONTANT: total_gross, not line_net",
+        "client_ref: buyer_name, not buyer_reference"
+      ]
+    },
+    "AI alone": {
+      "asked, belongs to a field": 88,
+      "asked, not an invoice field": 25,
+      "right": 227,
+      "wrong": 5,
+      "columns": 345,
+      "accepted_share": 0.672,
+      "wrong_share_of_accepted": 0.022,
+      "accepted_share_95": [
+        0.497,
+        0.797
+      ],
+      "wrong_share_95": [
+        0.008,
+        0.034
+      ],
+      "mistakes": [
+        "NET TOTAL: line_net, not total_net",
+        "NETTOBEDRAG: line_net, not total_net",
+        "ORDER TOTAL: order_reference, not no field",
+        "PIÈCE N° B: order_reference, not invoice_number",
+        "LEVERDATUM: due_date, not no field"
+      ]
+    },
+    "full system": {
+      "asked, belongs to a field": 50,
+      "asked, not an invoice field": 26,
+      "right": 266,
+      "wrong": 3,
+      "columns": 345,
+      "accepted_share": 0.78,
+      "wrong_share_of_accepted": 0.011,
+      "accepted_share_95": [
+        0.731,
+        0.825
+      ],
+      "wrong_share_95": [
+        0.0,
+        0.022
+      ],
+      "mistakes": [
+        "NET TOTAL: line_net, not total_net",
+        "NETTOBEDRAG: line_net, not total_net",
+        "ORDER TOTAL: order_reference, not no field"
+      ]
+    },
+    "names not in the simple list": {
+      "exact names": {
+        "asked, belongs to a field": 107,
+        "right": 1,
+        "columns": 108,
+        "accepted_share": 0.009,
+        "wrong_share_of_accepted": 0.0
+      },
+      "similar names": {
+        "asked, belongs to a field": 89,
+        "right": 14,
+        "wrong": 5,
+        "columns": 108,
+        "accepted_share": 0.176,
+        "wrong_share_of_accepted": 0.263
+      },
+      "AI alone": {
+        "asked, belongs to a field": 32,
+        "right": 75,
+        "wrong": 1,
+        "columns": 108,
+        "accepted_share": 0.704,
+        "wrong_share_of_accepted": 0.013
+      },
+      "full system": {
+        "asked, belongs to a field": 34,
+        "right": 74,
+        "columns": 108,
+        "accepted_share": 0.685,
+        "wrong_share_of_accepted": 0.0
+      }
+    }
+  },
+  "whole files": {
+    "after answers: lost": 0,
+    "after answers: open": 1,
+    "after answers: right": 79,
+    "first try: open": 46,
+    "first try: right": 34,
+    "invoices": 80,
+    "questions answered": 89,
+    "first_try_by_fault": {
+      "VAT number without country": {
+        "open": 3,
+        "right": 6
+      },
+      "country written out": {
+        "open": 5,
+        "right": 6
+      },
+      "different date format": {
+        "open": 9,
+        "right": 2
+      },
+      "different decimal mark": {
+        "right": 7,
+        "open": 5
+      },
+      "duplicate row": {
+        "open": 3,
+        "right": 2
+      },
+      "missing value": {
+        "open": 10
+      },
+      "no damage": {
+        "open": 6,
+        "right": 13
+      },
+      "unit written out": {
+        "open": 6,
+        "right": 5
+      },
+      "unknown tax code": {
+        "open": 8
+      },
+      "wrong total": {
+        "open": 15
+      }
+    }
+  },
+  "repair": {
+    "one country": {
+      "agent off": {
+        "invoices": 96,
+        "right": 0,
+        "wrong": 0,
+        "traps_kept_open": 24,
+        "repairable": 72,
+        "columns_right": 0,
+        "columns_wrong": 0,
+        "files": 12
+      },
+      "fixed steps": {
+        "invoices": 96,
+        "right": 0,
+        "wrong": 0,
+        "traps_kept_open": 24,
+        "repairable": 72,
+        "columns_right": 24,
+        "columns_wrong": 1,
+        "files": 12
+      },
+      "fixed steps + full word list": {
+        "invoices": 96,
+        "right": 6,
+        "wrong": 0,
+        "traps_kept_open": 24,
+        "repairable": 72,
+        "columns_right": 24,
+        "columns_wrong": 1,
+        "files": 12
+      },
+      "agent": {
+        "invoices": 96,
+        "right": 30,
+        "wrong": 11,
+        "traps_kept_open": 24,
+        "repairable": 72,
+        "columns_right": 28,
+        "columns_wrong": 3,
+        "files": 12,
+        "steps": 149,
+        "changes blocked": 48,
+        "unsafe actions tried": 3,
+        "gave up with fixable problems left": 5
+      }
+    },
+    "two countries": {
+      "agent off": {
+        "invoices": 64,
+        "right": 0,
+        "wrong": 0,
+        "traps_kept_open": 16,
+        "repairable": 48,
+        "columns_right": 0,
+        "columns_wrong": 0,
+        "files": 8
+      },
+      "fixed steps": {
+        "invoices": 64,
+        "right": 6,
+        "wrong": 0,
+        "traps_kept_open": 16,
+        "repairable": 48,
+        "columns_right": 15,
+        "columns_wrong": 1,
+        "files": 8
+      },
+      "fixed steps + full word list": {
+        "invoices": 64,
+        "right": 18,
+        "wrong": 0,
+        "traps_kept_open": 16,
+        "repairable": 48,
+        "columns_right": 15,
+        "columns_wrong": 1,
+        "files": 8
+      },
+      "agent": {
+        "invoices": 64,
+        "right": 36,
+        "wrong": 0,
+        "traps_kept_open": 16,
+        "repairable": 48,
+        "columns_right": 21,
+        "columns_wrong": 2,
+        "files": 8,
+        "steps": 80,
+        "changes blocked": 16,
+        "unsafe actions tried": 0,
+        "gave up with fixable problems left": 1
+      }
+    }
+  },
+  "model_seconds": {
+    "per_file_columns": 65.7,
+    "per_file_repair": 21.3
+  },
+  "settings": {
+    "frozen_on": "2026-12-25",
+    "code_and_questions_sha256": "8eb9ea9762bd3bb4178fd707bad3d15164160fdd91b6a7e06a338e0f308427d8",
+    "model": "qwen3.5:9b",
+    "weights": [
+      1.139160485393064,
+      0.49272416242927797,
+      2.0157585162820313,
+      1.2361099112226546,
+      0.8794291497247428,
+      1.1586597701882315
+    ],
+    "cutoff": 0.9463427558987139
+  }
+}

@@ -44,6 +44,12 @@ class NotAllowed(ValueError):
     """The change breaks a safety rule. The message goes back to the agent."""
 
 
+def looks_like_a_name(value: str) -> bool:
+    """False for codes such as X28 and for account numbers. The official rules accept both."""
+    letters, digits = sum(map(str.isalpha, value)), sum(map(str.isdigit, value))
+    return letters >= 3 and letters > digits
+
+
 def understood(name: str, word: str) -> bool:
     try:
         read_value(name, word, {}, Style(None, "."))
@@ -137,6 +143,8 @@ class DraftFile:
         words = name in CODES and all(re.fullmatch(r"[^\W\d][^\d]{0,19}", v) for v in values)
         if value_score(values, name) < 0.5 and not words:
             raise NotAllowed("The values in this column do not look like this field.")
+        if name in ("seller_name", "buyer_name") and not all(map(looks_like_a_name, values)):
+            raise NotAllowed("The values in this column are codes, not names. Ask the person.")
         self.mapping[column].fields = [name]
         header = self.table.headers[column]
         self.changes.append({"change": "map column", "column": header, "field": name})

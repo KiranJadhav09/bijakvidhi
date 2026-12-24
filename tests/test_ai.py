@@ -369,3 +369,15 @@ def test_agent_cannot_waste_all_steps_on_questions(tmp_path, cases, checker, kno
     ask = tool_reply(("ask_person", {"question": "Which column is it?"}))
     run = repair(file, FakeModel(tmp_path, [ask] * 50), knowledge)
     assert len(run.questions) == 5
+
+
+@pytest.mark.parametrize(
+    ("value", "allowed"), [("X28", False), ("NL00479102650114", False), ("Molen BV", True)]
+)
+def test_agent_cannot_use_a_code_as_a_company_name(value, allowed):
+    file = DraftFile(Table(["Seller"], [[value]]), [Match("Seller", [])], checker=None)
+    if allowed:
+        file.map_column(0, "seller_name")
+    else:
+        with pytest.raises(NotAllowed, match="codes, not names"):
+            file.map_column(0, "seller_name")
