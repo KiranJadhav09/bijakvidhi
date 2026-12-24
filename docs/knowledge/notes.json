@@ -1,0 +1,12 @@
+{
+  "NOTE missing value": "When a required fact such as a name, date or VAT number is missing, the tool asks a person. It never fills in the value itself.",
+  "NOTE day and month": "A date such as 05/08/2026 can mean 5 August or 8 May. The tool asks which is right unless the file makes it clear.",
+  "NOTE VAT prefix": "A VAT number without its country code is repaired only when the country is given in another column of the same row.",
+  "NOTE tax code": "The tool never decides what an unknown VAT code means. A person who knows the tax treatment must choose it.",
+  "NOTE wrong total": "When a stated total differs from the sum of the lines, the tool shows both amounts and asks which is right. It does not change the total silently.",
+  "NOTE duplicate rows": "Rows that are identical in every column are treated as an export mistake and left out. Rows with the same line number but different values are sent to a person.",
+  "NOTE decimal mark": "The tool finds out whether a file uses a comma or a point for decimals. A number such as 1,234 can be unclear, so the tool asks.",
+  "NOTE approval": "Nothing is sent before a person approves the invoice. The AI cannot approve or send.",
+  "NOTE delivery": "Delivery in this project is a mock. No invoice reaches a real network.",
+  "NOTE masked samples": "The language model sees column names and masked sample values. Letters become A or a and digits become 9, but values of up to three characters are shown."
+}

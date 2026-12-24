@@ -1,0 +1,83 @@
+{
+  "columns": {
+    "without AI": {
+      "every guess": {
+        "asked, not an invoice field": 8,
+        "right": 106,
+        "wrong": 58,
+        "columns": 172,
+        "accepted_share": 0.953,
+        "wrong_share_of_accepted": 0.354
+      },
+      "only confident guesses": {
+        "asked, belongs to a field": 155,
+        "asked, not an invoice field": 14,
+        "right": 3,
+        "columns": 172,
+        "accepted_share": 0.017,
+        "wrong_share_of_accepted": 0.0
+      },
+      "cutoff": 0.8,
+      "calibration": [
+        {
+          "group": "0% to 25%",
+          "columns": 3,
+          "average_confidence": 0.134,
+          "share_right": 0.0
+        },
+        {
+          "group": "25% to 50%",
+          "columns": 5,
+          "average_confidence": 0.454,
+          "share_right": 0.0
+        },
+        {
+          "group": "50% to 75%",
+          "columns": 139,
+          "average_confidence": 0.645,
+          "share_right": 0.655
+        },
+        {
+          "group": "75% to 90%",
+          "columns": 17,
+          "average_confidence": 0.772,
+          "share_right": 0.882
+        }
+      ]
+    }
+  },
+  "answers": {
+    "search only": {
+      "right_passage_first": 14,
+      "in_top_6": 19,
+      "missed": [
+        "Which code list are units like hours or pieces taken from?",
+        "Do I have to say how the invoice should be paid?",
+        "Will the software fill in a missing VAT number for me?"
+      ]
+    }
+  },
+  "repair": {
+    "no repair": {
+      "invoices": 128,
+      "right": 0,
+      "wrong": 0,
+      "traps_kept_open": 32,
+      "repairable": 96,
+      "columns_right": 0,
+      "columns_wrong": 0,
+      "files": 16
+    },
+    "fixed steps": {
+      "invoices": 128,
+      "right": 7,
+      "wrong": 0,
+      "traps_kept_open": 32,
+      "repairable": 96,
+      "columns_right": 34,
+      "columns_wrong": 3,
+      "files": 16
+    }
+  },
+  "ai": "Not measured: AI is switched off and this answer was not saved."
+}

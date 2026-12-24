@@ -89,25 +89,36 @@ def value_score(values: list[str], field: str) -> float:
     return sum(bool(re.fullmatch(pattern, v)) for v in values) / len(values)
 
 
-def match_fuzzy(table: Table, known: dict = KNOWN, accept: float = ACCEPT) -> list[Match]:
-    """Score every pair, then choose the best one-to-one matching overall."""
-    fields = list(FIELDS)
-    columns = [[row[i] for row in table.rows if row[i]] for i in range(len(table.headers))]
-    scores = []
-    for header, values in zip(table.headers, columns, strict=True):
-        row = []
-        for field in fields:
+def column_values(table: Table, index: int) -> list[str]:
+    return [row[index] for row in table.rows if row[index]]
+
+
+def is_postcode_and_city(values: list[str]) -> bool:
+    return bool(values) and all(re.fullmatch(rf"{POSTCODE} [A-Z]\D+", v) for v in values)
+
+
+def score_table(table: Table, known: dict = KNOWN) -> list[dict[str, float]]:
+    """How well each column fits each field, from its name and its values."""
+    result = []
+    for index, header in enumerate(table.headers):
+        values, row = column_values(table, index), {}
+        for field in FIELDS:
             fit = value_score(values, field)
             score = 0.7 * name_score(header, known[field]) + 0.3 * fit
-            row.append(score if fit >= 0.5 else score / 2)
-        scores.append(row)
+            row[field] = score if fit >= 0.5 else score / 2
+        result.append(row)
+    return result
+
+
+def match_fuzzy(table: Table, known: dict = KNOWN, accept: float = ACCEPT) -> list[Match]:
+    """Score every pair, then choose the best one-to-one matching overall."""
+    fields, scores = list(FIELDS), score_table(table, known)
+    grid = [[row[f] for f in fields] for row in scores]
     matches = [Match(header, []) for header in table.headers]
-    for column, field in zip(*linear_sum_assignment(scores, maximize=True), strict=True):
-        score = scores[column][field]
-        chosen = [fields[field]]
-        joined = rf"{POSTCODE} [A-Z]\D+"
-        if chosen[0] in ("buyer_city", "seller_city") and columns[column]:
-            if all(re.fullmatch(joined, v) for v in columns[column]):
-                chosen = [chosen[0].replace("city", "postcode"), chosen[0]]
+    for column, position in zip(*linear_sum_assignment(grid, maximize=True), strict=True):
+        field, score = fields[position], grid[column][position]
+        chosen = [field]
+        if field.endswith("_city") and is_postcode_and_city(column_values(table, column)):
+            chosen = [field.replace("city", "postcode"), field]
         matches[column] = Match(table.headers[column], chosen if score >= accept else [], score)
     return matches

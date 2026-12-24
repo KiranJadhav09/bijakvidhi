@@ -1,0 +1,39 @@
+{
+  "tune": {
+    "questions_with_an_answer": 22,
+    "keyword": {
+      "right_passage_first": 12,
+      "in_top_6": 18,
+      "missed": [
+        "Do I need to say which currency the invoice uses?",
+        "What does BR-S-02 mean?",
+        "Which code list are units like hours or pieces taken from?",
+        "When do I have to give a due date or payment terms?"
+      ]
+    },
+    "meaning": {
+      "right_passage_first": 13,
+      "in_top_6": 13,
+      "missed": [
+        "Can an invoice have no lines at all?",
+        "What must a VAT number start with?",
+        "What does BR-S-02 mean?",
+        "Explain error br-e-10",
+        "Which code list are units like hours or pieces taken from?",
+        "What VAT rate goes on a line that is exempt from VAT?",
+        "When do I have to give a due date or payment terms?",
+        "Will the software fill in a missing VAT number for me?",
+        "Is my real customer data shown to the AI?"
+      ]
+    },
+    "both": {
+      "right_passage_first": 14,
+      "in_top_6": 19,
+      "missed": [
+        "Which code list are units like hours or pieces taken from?",
+        "When do I have to give a due date or payment terms?",
+        "Will the software fill in a missing VAT number for me?"
+      ]
+    }
+  }
+}

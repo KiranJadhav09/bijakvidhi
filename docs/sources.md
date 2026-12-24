@@ -28,3 +28,5 @@ EUPL is a share-alike licence. Keep these files separate and unmodified, with th
 Real invoices, real customer names, personal data.
 
 `make data` also downloads 15 UBL 2.1 schema files from OASIS (docs.oasis-open.org), used to check XML structure.
+
+It also downloads [potion-base-8M](https://huggingface.co/minishlab/potion-base-8M) (31 MB, MIT licence), a small model used to search by meaning.

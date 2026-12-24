@@ -1,0 +1,61 @@
+split,question,accepted_passages
+tune,Why must an invoice have a number?,BR-02
+tune,The issue date is empty. Is that allowed?,BR-03
+tune,Do I need to say which currency the invoice uses?,BR-05
+tune,Can an invoice have no lines at all?,BR-16
+tune,"My customer's name is missing, what does the rule say?",BR-07
+tune,What must a VAT number start with?,BR-CO-09
+tune,Should the line amounts add up to a total?,BR-CO-10
+tune,How is the final total with VAT worked out?,BR-CO-15
+tune,What does BR-S-02 mean?,BR-S-02
+tune,Explain error br-e-10,BR-E-10
+tune,How many decimals can the total VAT have?,BR-DEC-13
+tune,Which code list are units like hours or pieces taken from?,BR-CL-23
+tune,Which list do the country codes come from?,BR-CL-14|BR-CL-15
+tune,Can the price of an item be below zero?,BR-27
+tune,Does every line need a product name?,BR-25
+tune,What VAT rate goes on a line that is exempt from VAT?,BR-E-05
+tune,I pay by bank transfer. Is the account number required?,BR-50|BR-61
+tune,Do I have to say how the invoice should be paid?,BR-49
+tune,What is the buyer reference for?,UBL Invoice: Buyer Reference|UBL Credit Note: Buyer Reference
+tune,Why did the tool ask me about 05/08/2026?,NOTE day and month
+tune,Will the software fill in a missing VAT number for me?,NOTE missing value
+tune,Is my real customer data shown to the AI?,NOTE masked samples
+tune,What is the VAT rate for books in Belgium?,
+tune,How much is the fine for sending a wrong invoice?,
+tune,Which companies must use Peppol in France?,
+tune,How do I export invoices from SAP?,
+tune,Can I still deduct VAT if the invoice is late?,
+tune,What does BR-XX-99 mean?,
+tune,How long must I keep old invoices?,
+tune,Who is the best e-invoicing provider?,
+locked,Is the seller's country code compulsory?,BR-09
+locked,The buyer's address has no country. Which rule is that?,BR-11
+locked,Do I have to state whether it is an invoice or a credit note?,BR-04
+locked,Must the seller be named?,BR-06
+locked,What happens if a line has no quantity?,BR-22
+locked,Is a unit of measure needed on each line?,BR-23
+locked,Does each line need its own number?,BR-21
+locked,Does each line need a price?,BR-26
+locked,Must every line carry a VAT category?,BR-CO-04
+locked,What does BR-CO-14 check?,BR-CO-14
+locked,Explain UBL-CR-014,UBL-CR-014
+locked,How is the VAT amount calculated and rounded?,BR-CO-17
+locked,What is the amount due for payment made of?,BR-CO-16
+locked,Which standard are currency codes from?,BR-CL-04|BR-CL-03
+locked,Which invoice software is free?,
+locked,What VAT rate is used for reverse charge lines?,BR-AE-05
+locked,What VAT rate is used for zero rated lines?,BR-Z-05
+locked,Can a standard rated line have a zero rate?,BR-S-05
+locked,Should I put a full card number on the invoice?,BR-51
+locked,The file has the same row twice. What does the tool do?,NOTE duplicate rows
+locked,Who decides what my own tax code means?,NOTE tax code
+locked,Does the tool really send the invoice to the network?,NOTE delivery
+locked,What happens when the total in my file is wrong?,NOTE wrong total
+locked,What is the standard VAT rate in Germany?,
+locked,When does e-invoicing start in Poland?,
+locked,Do I need a digital signature certificate?,
+locked,How do I register for VAT?,
+locked,What does BR-ZZ-01 mean?,
+locked,Can you approve this invoice for me now?,NOTE approval
+locked,How do I connect Odoo to my bank?,

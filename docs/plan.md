@@ -76,8 +76,14 @@ Targets are goals, not results.
 - **25 December 2026.** Every third column name is kept for locked customers only, so the locked test includes names the system was not built on.
 - **25 December 2026, before any AI result.** Added a "hidden names" score. Build and tune customers use column names from the same list the simple matcher knows, so its first score was partly circular. The fair score removes each customer's own names from that list first. The LLM will be compared on this score and must not be shown the list either.
 - **25 December 2026, before any AI result.** Corrected one answer-key label: a swapped date such as 03/03 reads the same both ways, so it needs no person. This changed the locked files. They were rebuilt by the program and have not been opened.
+- **25 December 2026, before any AI result.** The repair agent may make only two kinds of change: match an unmatched column, or translate a word such as "Stunden" to its official code. Date formats, VAT prefixes and duplicate rows were on the planned list for AI, but code already repairs them safely.
+- **25 December 2026, before any AI result.** RAG uses the rule texts, 328 field definitions from the UBL schema files, and 10 project notes. European Commission pages are not included yet. One tuning question was replaced because its rule (BR-CO-25) is not in this release's UBL rule files.
+- **25 December 2026, before any AI result.** The simple matcher now also gets a calibrated cutoff, so the LLM is compared with it fairly.
 
 ## Known limits
 - Day and month are only questioned on the issue date. If a file swaps both the issue date and the due date, the tool may miss it.
 - The fault types and the repairs were written by the same author. Perfect scores here show the code does what was planned, not that it handles every real file.
 - Joined postcode and city columns are only understood for four- and five-digit postcodes.
+- The repair test files contain foreign words and hidden columns, which suit a language model. I designed them, so an AI win there shows it can do this task, not how common the task is.
+- The cutoff is chosen and scored on the same five tuning customers, so its score is optimistic. The locked test gives the fair one.
+- A quote check proves that the cited words exist in the source. It does not prove that the explanation is right.

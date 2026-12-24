@@ -20,7 +20,6 @@ PLAIN = {
     "BR-CO-09": "A VAT number must start with a two-letter country code, such as BE.",
     "BR-CO-10": "The line amounts do not add up to the net total.",
     "BR-CO-15": "The net total plus VAT does not equal the total to pay.",
-    "BR-CO-25": "There is an amount to pay but no due date or payment terms.",
     "BR-E-10": "An exempt invoice must say why no VAT is charged.",
     "BR-S-02": "An invoice with VAT needs the seller's VAT number.",
 }

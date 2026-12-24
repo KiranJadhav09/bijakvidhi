@@ -22,6 +22,13 @@ SOURCES = {
 UBL_SITE = "https://docs.oasis-open.org/ubl/os-UBL-2.1/xsd/"
 UBL_SCHEMAS = ["maindoc/UBL-Invoice-2.1.xsd", "maindoc/UBL-CreditNote-2.1.xsd"]
 
+# A small model that turns text into numbers, so search can match meaning (MIT licence).
+SEARCH_MODEL = (
+    "https://huggingface.co/minishlab/potion-base-8M/resolve/"
+    "bf8b056651a2c21b8d2565580b8569da283cab23/"
+)
+SEARCH_MODEL_FILES = ["config.json", "model.safetensors", "tokenizer.json"]
+
 
 def fetch(url: str) -> bytes:
     request = urllib.request.Request(url, headers={"User-Agent": "sample-download"})
@@ -66,18 +73,31 @@ def download_schemas() -> Path:
                 files[name] = fetch(UBL_SITE + name)
                 imported = re.findall(rb'schemaLocation="([^"]+)"', files[name])
                 waiting += [f"common/{Path(i.decode()).name}" for i in imported]
-        partial = RAW / "ubl-xsd.partial"
-        for name, content in files.items():
-            path = partial / name
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(content)
-        partial.rename(target)
+        save(files, target)
     return target
+
+
+def download_search_model() -> Path:
+    target = RAW / "search-model"
+    if not target.exists():
+        save({name: fetch(SEARCH_MODEL + name) for name in SEARCH_MODEL_FILES}, target)
+    return target
+
+
+def save(files: dict[str, bytes], target: Path) -> None:
+    """Write to a temporary folder first, so a stopped download is never used."""
+    partial = target.with_name(target.name + ".partial")
+    for name, content in files.items():
+        path = partial / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+    partial.rename(target)
 
 
 def main() -> None:
     RAW.mkdir(parents=True, exist_ok=True)
     found = {name: folder_digest(download(name)) for name in SOURCES}
+    found["search-model"] = folder_digest(download_search_model())
     found["ubl-xsd"] = folder_digest(download_schemas())
     if CHECKSUMS.exists():
         expected = json.loads(CHECKSUMS.read_text())
