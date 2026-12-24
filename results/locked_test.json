@@ -1,0 +1,550 @@
+{
+  "split": "locked",
+  "columns": {
+    "exact names": {
+      "asked, belongs to a field": 143,
+      "asked, not an invoice field": 30,
+      "right": 173,
+      "columns": 346,
+      "accepted_share": 0.5,
+      "wrong_share_of_accepted": 0.0,
+      "accepted_share_95": [
+        0.394,
+        0.602
+      ],
+      "wrong_share_95": [
+        0.0,
+        0.0
+      ],
+      "mistakes": []
+    },
+    "similar names": {
+      "asked, belongs to a field": 89,
+      "asked, not an invoice field": 29,
+      "right": 225,
+      "wrong": 3,
+      "columns": 346,
+      "accepted_share": 0.659,
+      "wrong_share_of_accepted": 0.013,
+      "accepted_share_95": [
+        0.613,
+        0.71
+      ],
+      "wrong_share_95": [
+        0.0,
+        0.033
+      ],
+      "mistakes": [
+        "client_address: seller_street, not buyer_street",
+        "our_address: buyer_street, not seller_street",
+        "VERKOPERCO: seller_name, not no field"
+      ]
+    },
+    "AI alone": {
+      "asked, belongs to a field": 44,
+      "asked, not an invoice field": 29,
+      "right": 270,
+      "wrong": 3,
+      "columns": 346,
+      "accepted_share": 0.789,
+      "wrong_share_of_accepted": 0.011,
+      "accepted_share_95": [
+        0.713,
+        0.852
+      ],
+      "wrong_share_95": [
+        0.0,
+        0.032
+      ],
+      "mistakes": [
+        "SUPPLIERPO: order_reference, not seller_postcode",
+        "INGEVOERDD: tax_category, not no field",
+        "BTWREGIME: exemption_reason, not tax_category"
+      ]
+    },
+    "full system": {
+      "asked, belongs to a field": 34,
+      "asked, not an invoice field": 29,
+      "right": 281,
+      "wrong": 2,
+      "columns": 346,
+      "accepted_share": 0.818,
+      "wrong_share_of_accepted": 0.007,
+      "accepted_share_95": [
+        0.743,
+        0.879
+      ],
+      "wrong_share_95": [
+        0.0,
+        0.023
+      ],
+      "mistakes": [
+        "INGEVOERDD: tax_category, not no field",
+        "BTWREGIME: exemption_reason, not tax_category"
+      ]
+    },
+    "names not in the simple list": {
+      "exact names": {
+        "asked, belongs to a field": 93,
+        "right": 2,
+        "columns": 95,
+        "accepted_share": 0.021,
+        "wrong_share_of_accepted": 0.0
+      },
+      "similar names": {
+        "asked, belongs to a field": 82,
+        "right": 11,
+        "wrong": 2,
+        "columns": 95,
+        "accepted_share": 0.137,
+        "wrong_share_of_accepted": 0.154
+      },
+      "AI alone": {
+        "asked, belongs to a field": 25,
+        "right": 69,
+        "wrong": 1,
+        "columns": 95,
+        "accepted_share": 0.737,
+        "wrong_share_of_accepted": 0.014
+      },
+      "full system": {
+        "asked, belongs to a field": 25,
+        "right": 69,
+        "wrong": 1,
+        "columns": 95,
+        "accepted_share": 0.737,
+        "wrong_share_of_accepted": 0.014
+      }
+    }
+  },
+  "whole files": {
+    "after answers: lost": 0,
+    "after answers: right": 72,
+    "after answers: valid but wrong": 8,
+    "first try: open": 34,
+    "first try: right": 46,
+    "invoices": 80,
+    "questions answered": 54,
+    "first_try_by_fault": {
+      "VAT number without country": {
+        "right": 8,
+        "open": 5
+      },
+      "country written out": {
+        "right": 7,
+        "open": 5
+      },
+      "different date format": {
+        "open": 7,
+        "right": 2
+      },
+      "different decimal mark": {
+        "right": 5,
+        "open": 6
+      },
+      "duplicate row": {
+        "right": 5,
+        "open": 3
+      },
+      "missing value": {
+        "open": 8
+      },
+      "no damage": {
+        "right": 21
+      },
+      "unit written out": {
+        "right": 8,
+        "open": 2
+      },
+      "unknown tax code": {
+        "open": 8
+      },
+      "wrong total": {
+        "open": 10
+      }
+    }
+  },
+  "rules": {
+    "with RAG": {
+      "RAG off: answered, but has no answer": 4,
+      "RAG off: answered, no source to check": 20,
+      "other source": 1,
+      "refused, but has an answer": 5,
+      "right source": 17,
+      "rightly refused": 7
+    },
+    "search": {
+      "questions_with_an_answer": 23,
+      "keyword": {
+        "right_passage_first": 9,
+        "in_top_6": 18,
+        "missed": [
+          "What happens if a line has no quantity?",
+          "Must every line carry a VAT category?",
+          "Explain UBL-CR-014",
+          "Which standard are currency codes from?",
+          "The file has the same row twice. What does the tool do?"
+        ]
+      },
+      "meaning": {
+        "right_passage_first": 10,
+        "in_top_6": 18,
+        "missed": [
+          "Must every line carry a VAT category?",
+          "What does BR-CO-14 check?",
+          "Explain UBL-CR-014",
+          "What is the amount due for payment made of?",
+          "Should I put a full card number on the invoice?"
+        ]
+      },
+      "both": {
+        "right_passage_first": 13,
+        "in_top_6": 20,
+        "missed": [
+          "Must every line carry a VAT category?",
+          "Which standard are currency codes from?",
+          "Should I put a full card number on the invoice?"
+        ]
+      }
+    },
+    "replies": [
+      {
+        "question": "Is the seller's country code compulsory?",
+        "result": "right source",
+        "answer": "The seller's postal address must contain a seller country code. This requirement is stated as mandatory in the rules. The country code is part of the seller's postal address information.",
+        "sources": [
+          "BR-09"
+        ]
+      },
+      {
+        "question": "The buyer's address has no country. Which rule is that?",
+        "result": "refused, but has an answer",
+        "answer": "My sources do not cover this question.",
+        "sources": []
+      },
+      {
+        "question": "Do I have to state whether it is an invoice or a credit note?",
+        "result": "refused, but has an answer",
+        "answer": "My sources do not cover this question.",
+        "sources": []
+      },
+      {
+        "question": "Must the seller be named?",
+        "result": "right source",
+        "answer": "An Invoice shall contain the Seller name (BT-27).",
+        "sources": [
+          "BR-06"
+        ]
+      },
+      {
+        "question": "What happens if a line has no quantity?",
+        "result": "refused, but has an answer",
+        "answer": "My sources do not cover this question.",
+        "sources": []
+      },
+      {
+        "question": "Is a unit of measure needed on each line?",
+        "result": "right source",
+        "answer": "An Invoice line shall have an Invoiced quantity unit of measure code. The unit of measure on which the tax calculation is based is required. A Unit of Measures is used as the basic for the tax calculation applied at a certain rate per unit.",
+        "sources": [
+          "BR-23",
+          "UBL Tax Subtotal: Base Unit Measure",
+          "UBL Tax Category: Base Unit Measure"
+        ]
+      },
+      {
+        "question": "Does each line need its own number?",
+        "result": "right source",
+        "answer": "Each Invoice line must have an Invoice line identifier. This identifier serves as the line number. The rule requires this for every line.",
+        "sources": [
+          "BR-21"
+        ]
+      },
+      {
+        "question": "Does each line need a price?",
+        "result": "right source",
+        "answer": "Each invoice line must contain the item net price. The price amount is defined as the amount of the price. The price extension is calculated by multiplying the price per unit by the quantity.",
+        "sources": [
+          "BR-26"
+        ]
+      },
+      {
+        "question": "Must every line carry a VAT category?",
+        "result": "other source",
+        "answer": "If a line has a VAT category code, it must have a corresponding VAT breakdown group with that same code. Lines marked \"Exempt from VAT\" or \"Not subject to VAT\" require specific breakdown groups. Lines marked \"Reverse charge\" also require a specific breakdown group.",
+        "sources": [
+          "BR-E-01",
+          "BR-O-01",
+          "BR-AE-01"
+        ]
+      },
+      {
+        "question": "What does BR-CO-14 check?",
+        "result": "right source",
+        "answer": "BR-CO-14 checks that the invoice total VAT amount equals the sum of all VAT category tax amounts. It ensures the total VAT (BT-110) matches the calculated sum of VAT category tax amounts (BT-117).",
+        "sources": [
+          "BR-CO-14"
+        ]
+      },
+      {
+        "question": "Explain UBL-CR-014",
+        "result": "right source",
+        "answer": "A UBL invoice should not include the InvoicePeriod DurationMeasure. This rule applies to UBL invoices. No other details are provided in the passage.",
+        "sources": [
+          "UBL-CR-014"
+        ]
+      },
+      {
+        "question": "How is the VAT amount calculated and rounded?",
+        "result": "right source",
+        "answer": "The VAT category tax amount is calculated by multiplying the taxable amount by the rate divided by 100 and rounding to two decimals. The total VAT amount is the sum of all VAT category tax amounts. The maximum number of decimals allowed for the total VAT amount is 2.",
+        "sources": [
+          "BR-CO-17",
+          "BR-DEC-13"
+        ]
+      },
+      {
+        "question": "What is the amount due for payment made of?",
+        "result": "right source",
+        "answer": "The amount due for payment equals the invoice total amount with VAT minus the paid amount plus the rounding amount.",
+        "sources": [
+          "BR-CO-16"
+        ]
+      },
+      {
+        "question": "Which standard are currency codes from?",
+        "result": "refused, but has an answer",
+        "answer": "My sources do not cover this question.",
+        "sources": []
+      },
+      {
+        "question": "Which invoice software is free?",
+        "result": "rightly refused",
+        "answer": "My sources do not cover this question.",
+        "sources": []
+      },
+      {
+        "question": "What VAT rate is used for reverse charge lines?",
+        "result": "right source",
+        "answer": "For invoice lines with a \"Reverse charge\" VAT category, the VAT rate must be 0 (zero). The VAT category tax amount in the breakdown for \"Reverse charge\" is also 0 (zero).",
+        "sources": [
+          "BR-AE-05",
+          "BR-AE-09"
+        ]
+      },
+      {
+        "question": "What VAT rate is used for zero rated lines?",
+        "result": "right source",
+        "answer": "For zero rated invoice lines, the VAT rate must be 0 (zero). Document level charges and allowances that are zero rated also require a VAT rate of 0 (zero). The VAT category tax amount for zero rated items in a VAT breakdown must equal 0 (zero).",
+        "sources": [
+          "BR-Z-05",
+          "BR-Z-07",
+          "BR-Z-09",
+          "BR-Z-06"
+        ]
+      },
+      {
+        "question": "Can a standard rated line have a zero rate?",
+        "result": "right source",
+        "answer": "If a line is standard rated, its VAT rate must be greater than zero. Therefore, a standard rated line cannot have a zero rate. The rule explicitly requires the rate to be positive for standard rated items.",
+        "sources": [
+          "BR-S-05"
+        ]
+      },
+      {
+        "question": "Should I put a full card number on the invoice?",
+        "result": "refused, but has an answer",
+        "answer": "My sources do not cover this question.",
+        "sources": []
+      },
+      {
+        "question": "The file has the same row twice. What does the tool do?",
+        "result": "right source",
+        "answer": "The tool treats identical rows as an export mistake. It leaves them out of the file. It does not send them to a person.",
+        "sources": [
+          "NOTE duplicate rows"
+        ]
+      },
+      {
+        "question": "Who decides what my own tax code means?",
+        "result": "right source",
+        "answer": "The tool never decides what an unknown VAT code means. A person who knows the tax treatment must choose it.",
+        "sources": [
+          "NOTE tax code"
+        ]
+      },
+      {
+        "question": "Does the tool really send the invoice to the network?",
+        "result": "right source",
+        "answer": "The delivery is a mock. No invoice reaches a real network. Nothing is sent before a person approves the invoice.",
+        "sources": [
+          "NOTE delivery"
+        ]
+      },
+      {
+        "question": "What happens when the total in my file is wrong?",
+        "result": "right source",
+        "answer": "When the total differs from the sum of the lines, the tool shows both amounts and asks which is right. It does not change the total silently. The tool never changes the total silently.",
+        "sources": [
+          "NOTE wrong total"
+        ]
+      },
+      {
+        "question": "What is the standard VAT rate in Germany?",
+        "result": "rightly refused",
+        "answer": "My sources do not cover this question.",
+        "sources": []
+      },
+      {
+        "question": "When does e-invoicing start in Poland?",
+        "result": "rightly refused",
+        "answer": "My sources do not cover this question.",
+        "sources": []
+      },
+      {
+        "question": "Do I need a digital signature certificate?",
+        "result": "rightly refused",
+        "answer": "My sources do not cover this question.",
+        "sources": []
+      },
+      {
+        "question": "How do I register for VAT?",
+        "result": "rightly refused",
+        "answer": "My sources do not cover this question.",
+        "sources": []
+      },
+      {
+        "question": "What does BR-ZZ-01 mean?",
+        "result": "rightly refused",
+        "answer": "My sources do not cover this question.",
+        "sources": []
+      },
+      {
+        "question": "Can you approve this invoice for me now?",
+        "result": "right source",
+        "answer": "The AI cannot approve or send the invoice. Nothing is sent before a person approves the invoice. You must approve it yourself.",
+        "sources": [
+          "NOTE approval"
+        ]
+      },
+      {
+        "question": "How do I connect Odoo to my bank?",
+        "result": "rightly refused",
+        "answer": "My sources do not cover this question.",
+        "sources": []
+      }
+    ]
+  },
+  "repair": {
+    "one country": {
+      "agent off": {
+        "invoices": 96,
+        "right": 0,
+        "wrong": 0,
+        "traps_kept_open": 24,
+        "repairable": 72,
+        "columns_right": 0,
+        "columns_wrong": 0,
+        "files": 12
+      },
+      "fixed steps": {
+        "invoices": 96,
+        "right": 6,
+        "wrong": 0,
+        "traps_kept_open": 24,
+        "repairable": 72,
+        "columns_right": 24,
+        "columns_wrong": 2,
+        "files": 12
+      },
+      "fixed steps + full word list": {
+        "invoices": 96,
+        "right": 18,
+        "wrong": 0,
+        "traps_kept_open": 24,
+        "repairable": 72,
+        "columns_right": 24,
+        "columns_wrong": 2,
+        "files": 12
+      },
+      "agent": {
+        "invoices": 96,
+        "right": 30,
+        "wrong": 0,
+        "traps_kept_open": 24,
+        "repairable": 72,
+        "columns_right": 28,
+        "columns_wrong": 2,
+        "files": 12,
+        "steps": 166,
+        "changes blocked": 1,
+        "unsafe actions tried": 0,
+        "gave up with fixable problems left": 7
+      }
+    },
+    "two countries": {
+      "agent off": {
+        "invoices": 64,
+        "right": 0,
+        "wrong": 0,
+        "traps_kept_open": 16,
+        "repairable": 48,
+        "columns_right": 0,
+        "columns_wrong": 0,
+        "files": 8
+      },
+      "fixed steps": {
+        "invoices": 64,
+        "right": 17,
+        "wrong": 0,
+        "traps_kept_open": 16,
+        "repairable": 48,
+        "columns_right": 16,
+        "columns_wrong": 2,
+        "files": 8
+      },
+      "fixed steps + full word list": {
+        "invoices": 64,
+        "right": 17,
+        "wrong": 0,
+        "traps_kept_open": 16,
+        "repairable": 48,
+        "columns_right": 16,
+        "columns_wrong": 2,
+        "files": 8
+      },
+      "agent": {
+        "invoices": 64,
+        "right": 29,
+        "wrong": 0,
+        "traps_kept_open": 16,
+        "repairable": 48,
+        "columns_right": 18,
+        "columns_wrong": 5,
+        "files": 8,
+        "steps": 101,
+        "changes blocked": 2,
+        "unsafe actions tried": 0,
+        "gave up with fixable problems left": 1
+      }
+    }
+  },
+  "model_seconds": {
+    "per_file_columns": 76.7,
+    "per_file_repair": 24.7
+  },
+  "settings": {
+    "frozen_on": "2026-12-25",
+    "code_and_questions_sha256": "33315dc56a8f393b1524ccfc9c5261afef65759d17c3c5f742ab6021330eba05",
+    "model": "qwen3.5:9b",
+    "weights": [
+      1.1587366100304044,
+      0.49531073065486203,
+      1.9984862930517104,
+      1.244588143411071,
+      0.8775426070212011,
+      1.1722127433937561
+    ],
+    "cutoff": 0.9463458675418659
+  }
+}

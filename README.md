@@ -4,7 +4,7 @@
 
 Turns a messy invoice export into valid European e-invoices, with a person approving every change.
 
-**Status:** Phase 4 done: AI suggestions, rule search and repair agent, using a free model on your own computer. These are tuning results. The locked test has not been opened. The web app is still the starter template.
+**Status:** Phase 5 done: the locked test was opened once. The web app is still the starter template.
 
 | Result | Source |
 |---|---|
@@ -14,18 +14,15 @@ Turns a messy invoice export into valid European e-invoices, with a person appro
 | Fuzzy matching on names it does not know: accepts 36% of columns, and 32% of those are wrong | `results/baselines.json` |
 
 
-### Does AI help? (tuning results)
-| Task | Without AI | With local AI (Qwen3.5 9B) |
+### Does AI help? (locked test, 10 invented customers)
+| Task | Without AI | With free local AI |
 |---|---|---|
-| Unknown column names accepted without review, 15 customers each held out | 2% | 85% |
-| Wrong among those accepted | 2 of 8 | 4 of 428 |
-| Repairable invoices finished | 7 of 96 | 71 of 96, none wrong |
-| Rule questions answered with the right source | not possible | 15 of 22 |
-| Unanswerable rule questions refused | not possible | 8 of 8 |
+| Columns accepted without review | 66% (3 of 228 wrong) | 82% (2 of 283 wrong) |
+| The same, for names the simple list does not have | 14% (2 of 13 wrong) | 74% (1 of 70 wrong) |
+| Repairable invoices finished | 23 of 120 | 59 of 120 |
+| Unanswerable rule questions refused | | 7 of 7 with sources, 3 of 7 without |
 
-The agent matched 2 of 48 columns wrongly by swapping the seller's and buyer's country. A person must review its changes.
-
-Source: `results/ai_comparison.json`. The customers are invented, and the repair files contain foreign words, which suits AI.
+**One target was clearly missed:** 8 of 80 invoices passed the official rules but held a wrong fact in the draft. [Full results and worst failures](docs/results.md).
 
 - [Plan](docs/plan.md): scope, AI limits and test design
 - [Interview kit](docs/discovery/interview_guide.md)
