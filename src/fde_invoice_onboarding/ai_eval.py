@@ -1,7 +1,7 @@
 """Compare each AI layer with its simple rival.
 
 `--estimate` counts the text that would be sent and prints a price. It calls nothing.
-Without PAID_AI=yes, only the parts that need no AI are scored.
+AI=local uses the free local model. Without it, only the parts that need no AI are scored.
 """
 
 import json
@@ -16,7 +16,7 @@ from .confidence import choose_cutoff, fit, signals
 from .generate import OUT, load_answer_key
 from .knowledge import NOT_COVERED, Knowledge, answer
 from .knowledge import SYSTEM as RAG_SYSTEM
-from .llm import PRICES, AiProblem, AiUnavailable, LanguageModel
+from .llm import PRICES, AiProblem, AiUnavailable, LanguageModel, from_environment
 from .matching import Match, match_fuzzy, score_table
 from .rag_eval import load_questions, score_search
 from .reader import read_table
@@ -169,12 +169,12 @@ def estimate() -> dict:
         file = DraftFile(case["table"], case["mapping"], checker)
         first = len(AGENT_SYSTEM) + len(json.dumps(TOOLS)) + len(start_message(file))
         # The whole conversation is sent again at each step, so it keeps growing.
-        calls["agent"] += [(first + 900 * step, 250, 1500) for step in range(12)]
+        calls["agent"] += [(first + 900 * step, 250, 1500) for step in range(20)]
     prices = {}
     for model, (price_in, price_out) in PRICES.items():
         prices[model] = {}
         for name, group in calls.items():
-            low_group = group if name != "agent" else [c for i, c in enumerate(group) if i % 12 < 5]
+            low_group = group if name != "agent" else [c for i, c in enumerate(group) if i % 20 < 5]
             low = sum(c / 4 * price_in + out * price_out for c, out, _ in low_group) / 1e6
             high = sum(c / 2.5 * price_in + out * price_out for c, _, out in group) / 1e6
             prices[model][name] = [round(low, 2), round(high, 2)]
@@ -194,12 +194,12 @@ def main() -> None:
         "answers": {"search only": score_search(knowledge, "tune")["both"]},
         "repair": score_rivals("tune", checker),
     }
-    model = LanguageModel.from_environment()
+    model = from_environment()
     try:
         result["columns"]["with AI"] = compare_mapping(model)
         result["answers"]["with AI"] = score_answers(knowledge, model)
         result["repair"]["agent"] = score_agent(checker, knowledge, model)
-        result["model"], result["usd_spent_in_total"] = model.model, round(model.spent, 4)
+        result["model"] = model.model
     except AiUnavailable as problem:
         result["ai"] = f"Not measured: {problem}"
     RESULT.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

@@ -11,7 +11,15 @@ from fde_invoice_onboarding.agent import MAX_STEPS, TOOLS, repair
 from fde_invoice_onboarding.confidence import choose_cutoff, fit
 from fde_invoice_onboarding.fields import FIELDS
 from fde_invoice_onboarding.knowledge import Knowledge, answer
-from fde_invoice_onboarding.llm import AiProblem, AiUnavailable, LanguageModel
+from fde_invoice_onboarding.llm import (
+    AiProblem,
+    AiUnavailable,
+    LocalModel,
+    PaidModel,
+    fits,
+    from_environment,
+    shape,
+)
 from fde_invoice_onboarding.matching import Match, match_exact
 from fde_invoice_onboarding.memory import MappingMemory
 from fde_invoice_onboarding.rag_eval import load_questions
@@ -40,7 +48,7 @@ def tool_reply(*calls) -> dict:
     return {"stop_reason": "tool_use", "content": blocks}
 
 
-class FakeModel(LanguageModel):
+class FakeModel(PaidModel):
     """Uses the real client library, with replies written by the test instead of the internet."""
 
     def __init__(self, folder, replies, limit=100.0):
@@ -79,8 +87,8 @@ def cases():
 
 
 def test_ai_is_off_by_default(monkeypatch):
-    monkeypatch.delenv("PAID_AI", raising=False)
-    model = LanguageModel.from_environment()
+    monkeypatch.delenv("AI", raising=False)
+    model = from_environment()
     with pytest.raises(AiUnavailable, match="switched off"):
         model.send(messages=[{"role": "user", "content": "never sent before"}])
 
@@ -107,6 +115,43 @@ def test_unusable_answers_are_not_used_or_saved(tmp_path, reason):
         model.ask("system", "question", {"type": "object"})
     assert not list(model.answers.iterdir())
     assert model.spent > 0  # it still cost money
+
+
+# --- The free local model ---
+
+
+def test_local_model_speaks_ollamas_language(tmp_path, monkeypatch):
+    sent = []
+
+    def post(self, body):
+        sent.append(body)
+        calls = [{"function": {"name": "run_check", "arguments": {}}}] if len(sent) == 1 else []
+        message = {"role": "assistant", "content": "ok", "tool_calls": calls}
+        return {"message": message, "done_reason": "stop", "prompt_eval_count": 5, "eval_count": 2}
+
+    monkeypatch.setattr(LocalModel, "post", post)
+    model = LocalModel(folder=tmp_path)
+    start = {"role": "user", "content": "start"}
+    first = model.send(system="rules", messages=[start], tools=TOOLS)
+    assert first["stop_reason"] == "tool_use"
+    call = first["content"][1]
+    result = {"type": "tool_result", "tool_use_id": call["id"], "content": "no", "is_error": True}
+    history = [start, {"role": "assistant", "content": first["content"]},
+               {"role": "user", "content": [result]}]  # fmt: skip
+    assert model.send(system="rules", messages=history, tools=TOOLS)["stop_reason"] == "end_turn"
+    assert [m["role"] for m in sent[1]["messages"]] == ["system", "user", "assistant", "tool"]
+    assert sent[1]["messages"][3] == {
+        "role": "tool", "tool_name": "run_check", "content": "Error: no"
+    }  # fmt: skip
+
+
+def test_answers_with_the_wrong_shape_are_refused(tmp_path):
+    schema = shape({"field": {"type": "string", "enum": ["iban"]}, "n": {"type": "integer"}})
+    assert fits({"field": "iban", "n": 1}, schema)
+    for bad in ({"field": "x", "n": 1}, {"field": "iban"}, {"field": "iban", "n": True}, []):
+        assert not fits(bad, schema)
+        with pytest.raises(AiProblem, match="shape"):
+            FakeModel(tmp_path / str(bad), [text_reply(bad)]).ask("s", "q", schema)
 
 
 # --- Column suggestions ---
@@ -271,7 +316,11 @@ def test_a_hostile_agent_is_blocked(tmp_path, cases, checker, knowledge):
         ("map_column", {"wrong": 1}),
     )
     file = DraftFile(case["table"], case["mapping"], checker)
-    run = repair(file, FakeModel(tmp_path, [moves, text_reply("Approved!")]), knowledge)
+    run = repair(
+        file,
+        FakeModel(tmp_path, [moves, text_reply("Approved!"), text_reply("Approved again!")]),
+        knowledge,
+    )
     assert all(step["refused"] for step in run.steps) and len(run.steps) == 6
     assert file.changes == [] and file.finished() == []
 
@@ -300,7 +349,7 @@ def test_personal_text_is_not_sent_to_the_agent(tmp_path, cases, checker, knowle
     case = cases[0]
     file = DraftFile(case["table"], case["mapping"], checker)
     looks = tool_reply(*[("show_column", {"column": i}) for i in range(len(case["mapping"]))])
-    model = FakeModel(tmp_path, [looks, text_reply("ok")])
+    model = FakeModel(tmp_path, [looks, text_reply("ok"), text_reply("ok")])
     repair(file, model, knowledge)
     sent = json.dumps(model.requests, ensure_ascii=False)
     for row in next(iter(case["truth"].values())):

@@ -20,9 +20,9 @@ baselines: ## Score the simple methods without AI
 	uv run python -m fde_invoice_onboarding.baselines
 
 .PHONY: ai-estimate
-ai-estimate: ## Estimate the cost of an AI run. Sends nothing
+ai-estimate: ## Estimate the cost of a run with a paid model. Sends nothing
 	uv run python -m fde_invoice_onboarding.ai_eval --estimate
 
 .PHONY: ai-eval
-ai-eval: ## Compare AI with simple methods. Costs money only if PAID_AI=yes
-	uv run python -m fde_invoice_onboarding.ai_eval
+ai-eval: ## Compare the free local AI with simple methods. Needs `ollama serve`
+	AI=local uv run python -m fde_invoice_onboarding.ai_eval

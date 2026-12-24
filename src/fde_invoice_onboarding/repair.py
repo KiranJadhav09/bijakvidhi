@@ -43,6 +43,14 @@ class NotAllowed(ValueError):
     """The change breaks a safety rule. The message goes back to the agent."""
 
 
+def understood(name: str, word: str) -> bool:
+    try:
+        read_value(name, word, {}, Style(None, "."))
+    except Unclear:
+        return False
+    return True
+
+
 @dataclass
 class DraftFile:
     table: Table
@@ -74,8 +82,8 @@ class DraftFile:
     def problems(self) -> list[dict]:
         """Open problems, grouped. Cell text is masked except for words that need a code."""
         found = [{"kind": "field has no column", "field": f} for f in self.missing_fields()]
-        if found:
-            return found  # every invoice would report the same thing
+        if found:  # no invoice can be built yet, so list only this and the unknown words
+            return found + self.unknown_words()
         groups = Counter()
         for draft in self.drafts():
             for issue in draft.issues:
@@ -91,6 +99,17 @@ class DraftFile:
             {"kind": kind, "field": name, "value": value, "times": times}
             for (kind, name, value), times in sorted(groups.items())
         ]
+
+    def unknown_words(self) -> list[dict]:
+        table, found = self.translated(), []
+        for index, match in enumerate(self.mapping):
+            if len(match.fields) == 1 and match.fields[0] in CODES:
+                for word in dict.fromkeys(column_values(table, index)):
+                    if not understood(match.fields[0], word):
+                        found.append(
+                            {"kind": "unknown word", "field": match.fields[0], "value": word[:20]}
+                        )
+        return found
 
     def finished(self) -> list[Draft]:
         """Invoices with no open question that pass both official checks."""
@@ -134,11 +153,7 @@ class DraftFile:
         }
         if word not in values:
             raise NotAllowed("This word is not in the file.")
-        try:
-            read_value(name, word, {}, Style(None, "."))
-        except Unclear:
-            pass
-        else:
+        if understood(name, word):
             raise NotAllowed("This value is already understood and may not be changed.")
         self.translations[name, word] = code
         self.changes.append({"change": "translate word", "field": name, "word": word, "code": code})
