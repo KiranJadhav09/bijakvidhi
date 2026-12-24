@@ -43,7 +43,56 @@
           "average_confidence": 0.772,
           "share_right": 0.882
         }
-      ]
+      ],
+      "build customers, each held out": {
+        "asked, belongs to a field": 460,
+        "asked, not an invoice field": 38,
+        "right": 6,
+        "wrong": 2,
+        "columns": 506,
+        "accepted_share": 0.016,
+        "wrong_share_of_accepted": 0.25,
+        "customers": 15,
+        "with_a_mistake": 1
+      }
+    },
+    "with AI": {
+      "every guess": {
+        "asked, belongs to a field": 7,
+        "asked, not an invoice field": 14,
+        "right": 151,
+        "columns": 172,
+        "accepted_share": 0.878,
+        "wrong_share_of_accepted": 0.0
+      },
+      "only confident guesses": {
+        "asked, belongs to a field": 7,
+        "asked, not an invoice field": 14,
+        "right": 151,
+        "columns": 172,
+        "accepted_share": 0.878,
+        "wrong_share_of_accepted": 0.0
+      },
+      "cutoff": 0.946,
+      "calibration": [
+        {
+          "group": "90% to 100%",
+          "columns": 151,
+          "average_confidence": 0.991,
+          "share_right": 1.0
+        }
+      ],
+      "build customers, each held out": {
+        "asked, belongs to a field": 42,
+        "asked, not an invoice field": 36,
+        "right": 424,
+        "wrong": 4,
+        "columns": 506,
+        "accepted_share": 0.846,
+        "wrong_share_of_accepted": 0.009,
+        "customers": 15,
+        "with_a_mistake": 4
+      }
     }
   },
   "answers": {
@@ -55,6 +104,13 @@
         "Do I have to say how the invoice should be paid?",
         "Will the software fill in a missing VAT number for me?"
       ]
+    },
+    "with AI": {
+      "right_source": 15,
+      "wrong_source": 1,
+      "wrongly_refused": 6,
+      "rightly_refused": 8,
+      "should_have_refused": 0
     }
   },
   "repair": {
@@ -77,7 +133,24 @@
       "columns_right": 34,
       "columns_wrong": 3,
       "files": 16
+    },
+    "agent": {
+      "invoices": 128,
+      "right": 71,
+      "wrong": 0,
+      "traps_kept_open": 32,
+      "repairable": 96,
+      "columns_right": 46,
+      "columns_wrong": 2,
+      "files": 16,
+      "steps": 168,
+      "changes_blocked_by_safety_rules": 0
     }
   },
-  "ai": "Not measured: AI is switched off and this answer was not saved."
+  "model": "qwen3.5:9b",
+  "model_seconds": {
+    "per_file_columns": 53.6,
+    "per_question": 2.6,
+    "per_file_repair": 20.1
+  }
 }

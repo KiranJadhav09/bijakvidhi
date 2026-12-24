@@ -37,6 +37,7 @@ CODES = {
     "seller_country": set(COUNTRIES),
     "buyer_country": set(COUNTRIES),
 }
+UNIT_MEANINGS = ", ".join(f"{code} = {names[0]}" for code, names in UNITS.items())
 
 
 class NotAllowed(ValueError):
@@ -144,7 +145,8 @@ class DraftFile:
         if name not in CODES:
             raise NotAllowed("Words in this field may not be translated. Ask the person.")
         if code not in CODES[name]:
-            raise NotAllowed(f"Use one of these codes: {', '.join(sorted(CODES[name]))}.")
+            allowed = UNIT_MEANINGS if name == "unit" else ", ".join(sorted(CODES[name]))
+            raise NotAllowed(f"Use one of these codes: {allowed}.")
         values = {
             value
             for index, match in enumerate(self.mapping)

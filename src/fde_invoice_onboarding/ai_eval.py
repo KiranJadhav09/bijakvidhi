@@ -6,6 +6,7 @@ AI=local uses the free local model. Without it, only the parts that need no AI a
 
 import json
 import sys
+from collections import Counter
 
 import numpy as np
 
@@ -93,7 +94,37 @@ def compare_mapping(model: LanguageModel | None) -> dict:
     result = {name: with_rates(count) for name, count in totals.items()}
     result["cutoff"] = round(confidence.cutoff, 3)
     result["calibration"] = calibration(chance[has_guess], right[has_guess])
+    result["build customers, each held out"] = check_unseen_customers(model)
     return result
+
+
+def check_unseen_customers(model: LanguageModel | None) -> dict:
+    """Test each build customer with weights and cutoff learned only from the others.
+
+    This is fairer than the tune score, where the cutoff was chosen on the same customers.
+    """
+    group = customers("build")
+    found = [evidence([customer], model) for customer in group]
+    total, files_with_mistakes = Counter(), 0
+    for i, one in enumerate(found):
+        others = [f for j, f in enumerate(found) if j != i]
+        rows = [
+            (signal, right)
+            for f in others
+            for signal, right, match in zip(f["signals"], f["right"], f["matches"][0], strict=True)
+            if match.fields
+        ]
+        known_signals, known_right = zip(*rows, strict=True)
+        confidence = fit(known_signals, known_right)
+        cutoff = choose_cutoff(confidence.probability(known_signals), known_right)
+        sure = [
+            Match(m.header, m.fields if p >= cutoff else [], float(p), m.part)
+            for m, p in zip(one["matches"][0], confidence.probability(one["signals"]), strict=True)
+        ]
+        count = score(sure, one["truth"][0])
+        files_with_mistakes += count["wrong"] > 0
+        total += count
+    return with_rates(total) | {"customers": len(group), "with_a_mistake": files_with_mistakes}
 
 
 def calibration(chance: np.ndarray, right: np.ndarray) -> list[dict]:
@@ -196,10 +227,18 @@ def main() -> None:
     }
     model = from_environment()
     try:
+        customers_used = len(customers("build") + customers("tune"))
+        evidence(customers("build") + customers("tune"), model)
+        seconds = {"per_file_columns": round(model.seconds / customers_used, 1)}
         result["columns"]["with AI"] = compare_mapping(model)
+        model.seconds = 0
         result["answers"]["with AI"] = score_answers(knowledge, model)
+        seconds["per_question"] = round(model.seconds / len(load_questions("tune")), 1)
+        model.seconds = 0
         result["repair"]["agent"] = score_agent(checker, knowledge, model)
+        seconds["per_file_repair"] = round(model.seconds / len(load_cases("tune")), 1)
         result["model"] = model.model
+        result["model_seconds"] = seconds
     except AiUnavailable as problem:
         result["ai"] = f"Not measured: {problem}"
     RESULT.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

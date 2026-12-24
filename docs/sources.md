@@ -30,3 +30,5 @@ Real invoices, real customer names, personal data.
 `make data` also downloads 15 UBL 2.1 schema files from OASIS (docs.oasis-open.org), used to check XML structure.
 
 It also downloads [potion-base-8M](https://huggingface.co/minishlab/potion-base-8M) (31 MB, MIT licence), a small model used to search by meaning.
+
+The local language model is [Qwen3.5 9B](https://huggingface.co/Qwen/Qwen3.5-9B) (Apache 2.0), run with [Ollama](https://github.com/ollama/ollama) (MIT).

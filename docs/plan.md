@@ -79,6 +79,9 @@ Targets are goals, not results.
 - **25 December 2026, before any AI result.** The repair agent may make only two kinds of change: match an unmatched column, or translate a word such as "Stunden" to its official code. Date formats, VAT prefixes and duplicate rows were on the planned list for AI, but code already repairs them safely.
 - **25 December 2026, before any AI result.** RAG uses the rule texts, 328 field definitions from the UBL schema files, and 10 project notes. European Commission pages are not included yet. One tuning question was replaced because its rule (BR-CO-25) is not in this release's UBL rule files.
 - **25 December 2026, before any AI result.** The simple matcher now also gets a calibrated cutoff, so the LLM is compared with it fairly.
+- **25 December 2026.** The paid model was replaced by a free one, Qwen3.5 9B, run on this computer with Ollama. Reason: no budget. It also keeps all data on the machine.
+- **25 December 2026, after first tuning results.** On tuning examples only: the rule assistant now quotes before it judges, the agent sees which columns are still free, gets one reminder, may take 20 steps, and is told what each unit code means. The last change raised finished invoices from 47 to 71 of 96. The locked test is still closed.
+- **25 December 2026, after first tuning results.** Added a check that holds out each build customer in turn. It found 4 wrong matches in 428, while the tuning customers showed none.
 
 ## Known limits
 - Day and month are only questioned on the issue date. If a file swaps both the issue date and the due date, the tool may miss it.
@@ -87,3 +90,7 @@ Targets are goals, not results.
 - The repair test files contain foreign words and hidden columns, which suit a language model. I designed them, so an AI win there shows it can do this task, not how common the task is.
 - The cutoff is chosen and scored on the same five tuning customers, so its score is optimistic. The locked test gives the fair one.
 - A quote check proves that the cited words exist in the source. It does not prove that the explanation is right.
+- The simple repair rival knows only English unit and country words. A word list in four languages would narrow the gap to the agent.
+- The local model needs about 8 GB of memory and takes about a minute per file for column matching.
+- Repeated runs should agree because the model always picks the most likely word, but a different model version or computer may give different answers.
+- In one of 16 tuning files the agent swapped the seller's and buyer's country columns. In the test data both companies are always in the same country, so the official rules cannot notice this. The approval screen must show such changes clearly, and Phase 5 needs invoices between two countries.

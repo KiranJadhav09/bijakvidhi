@@ -43,6 +43,7 @@ class LanguageModel:
     def __init__(self, model: str = "none", folder: Path = FOLDER):
         self.model, self.answers = model, folder / "answers"
         self.answers.mkdir(parents=True, exist_ok=True)
+        self.seconds = 0.0  # time spent by the local model, also counted for saved answers
 
     def call(self, request: dict) -> dict:
         raise AiUnavailable("AI is switched off.")
@@ -52,8 +53,11 @@ class LanguageModel:
         text = json.dumps(request, sort_keys=True, ensure_ascii=False)
         saved = self.answers / f"{hashlib.sha256(text.encode()).hexdigest()}.json"
         if saved.exists():
-            return json.loads(saved.read_text(encoding="utf-8"))
+            answer = json.loads(saved.read_text(encoding="utf-8"))
+            self.seconds += answer.get("seconds", 0)
+            return answer
         answer = self.call(request)
+        self.seconds += answer.get("seconds", 0)
         # A refused or cut-off answer is not saved, so it can be tried again.
         if answer["stop_reason"] in ("end_turn", "tool_use"):
             saved.write_text(json.dumps(answer, ensure_ascii=False), encoding="utf-8")

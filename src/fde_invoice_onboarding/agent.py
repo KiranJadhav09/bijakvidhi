@@ -11,7 +11,7 @@ from .fields import FIELDS
 from .knowledge import Knowledge
 from .llm import AiProblem, AiUnavailable, LanguageModel, shape
 from .matching import column_values
-from .repair import CODES, DraftFile, NotAllowed
+from .repair import CODES, UNIT_MEANINGS, DraftFile, NotAllowed
 from .suggest import MEANINGS, mask
 
 MAX_STEPS = 20
@@ -52,7 +52,8 @@ TOOLS = [
     tool("map_column", "Match a column that has no field yet to a field that has no column yet.",
          column={"type": "integer"}, field={"type": "string", "enum": [*FIELDS]}),
     tool("translate_word", "Say which official code a word in the file stands for. "
-         "Example: field unit, word 'dozen', code DZN. The word must be copied exactly.",
+         f"The word must be copied exactly. Unit codes: {UNIT_MEANINGS}. "
+         "Countries use two letters and currencies three.",
          field={"type": "string", "enum": [*CODES]}, word={"type": "string"},
          code={"type": "string"}),
     tool("run_check", "Convert the draft, run the official rules and list the open problems."),
