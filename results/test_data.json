@@ -57,6 +57,25 @@
         "wrong total": 10
       },
       "sha256": "3087bdff3c89daf7776100b564dcf476842f5886b66625db13dd553aed99f9ee"
+    },
+    "sealed2": {
+      "customers": 10,
+      "item_names": 54,
+      "columns": 345,
+      "invoices": 80,
+      "undamaged_invoices_that_pass_the_rules": 80,
+      "invoices_with_each_fault": {
+        "VAT number without country": 9,
+        "country written out": 11,
+        "different date format": 11,
+        "different decimal mark": 12,
+        "duplicate row": 5,
+        "missing value": 10,
+        "unit written out": 11,
+        "unknown tax code": 8,
+        "wrong total": 15
+      },
+      "sha256": "0e355cc1ed5ab7650b1715673e4db323b203afa397576f5a40968f896f36df81"
     }
   }
 }

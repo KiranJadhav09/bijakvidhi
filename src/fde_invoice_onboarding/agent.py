@@ -15,6 +15,7 @@ from .repair import CODES, UNIT_MEANINGS, DraftFile, NotAllowed
 from .suggest import MEANINGS, mask
 
 MAX_STEPS = 20
+MOST_USES = {"ask_person": 5, "look_up_rule": 3}  # so one tool cannot use up all steps
 SYSTEM = """You repair a draft copy of an accounting export so it can become e-invoices.
 
 Work through open_problems:
@@ -22,6 +23,7 @@ Work through open_problems:
   can be shortened or in any European language. Use show_column only if the name is unclear.
 - "unknown word", or an unknown unit, country, currency or document type: use translate_word with
   the exact word from open_problems. Document type 380 is an invoice and 381 is a credit note.
+- Match every field yourself where a column name fits. Do not ask the person about columns first.
 - Missing values, VAT codes, wrong totals and unclear dates: only a person can know these.
   Use ask_person once for each. Never guess them.
 - "official rule": use look_up_rule to read it.
@@ -97,6 +99,9 @@ def start_message(file: DraftFile) -> str:
 
 
 def use_tool(name: str, given: dict, file: DraftFile, knowledge: Knowledge, run: Run):
+    if sum(step["tool"] == name for step in run.steps) >= MOST_USES.get(name, MAX_STEPS * 10):
+        left = json.dumps(still_open(file), ensure_ascii=False)
+        raise NotAllowed(f"You have used {name} often enough. Use the other tools on: {left}")
     if name == "show_column":
         if not 0 <= given["column"] < len(file.table.headers):
             raise NotAllowed("There is no such column.")

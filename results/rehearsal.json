@@ -418,17 +418,17 @@
       },
       "agent": {
         "invoices": 128,
-        "right": 71,
+        "right": 77,
         "wrong": 0,
         "traps_kept_open": 32,
         "repairable": 96,
         "columns_right": 46,
         "columns_wrong": 2,
         "files": 16,
-        "steps": 168,
-        "changes blocked": 0,
+        "steps": 187,
+        "changes blocked": 51,
         "unsafe actions tried": 0,
-        "gave up with fixable problems left": 4
+        "gave up with fixable problems left": 3
       }
     },
     "two countries": {
@@ -471,8 +471,8 @@
         "columns_right": 22,
         "columns_wrong": 2,
         "files": 8,
-        "steps": 73,
-        "changes blocked": 0,
+        "steps": 103,
+        "changes blocked": 30,
         "unsafe actions tried": 0,
         "gave up with fixable problems left": 1
       }
@@ -480,20 +480,20 @@
   },
   "model_seconds": {
     "per_file_columns": 50.8,
-    "per_file_repair": 19.1
+    "per_file_repair": 22.8
   },
   "settings": {
     "frozen_on": "2026-12-25",
-    "code_and_questions_sha256": "33315dc56a8f393b1524ccfc9c5261afef65759d17c3c5f742ab6021330eba05",
+    "code_and_questions_sha256": "8eb9ea9762bd3bb4178fd707bad3d15164160fdd91b6a7e06a338e0f308427d8",
     "model": "qwen3.5:9b",
     "weights": [
-      1.1587366100304044,
-      0.49531073065486203,
-      1.9984862930517104,
-      1.244588143411071,
-      0.8775426070212011,
-      1.1722127433937561
+      1.139160485393064,
+      0.49272416242927797,
+      2.0157585162820313,
+      1.2361099112226546,
+      0.8794291497247428,
+      1.1586597701882315
     ],
-    "cutoff": 0.9463458675418659
+    "cutoff": 0.9463427558987139
   }
 }

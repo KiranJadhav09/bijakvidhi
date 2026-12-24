@@ -18,6 +18,7 @@ from .generate import OUT, load_answer_key
 from .knowledge import NOT_COVERED, Knowledge, answer
 from .knowledge import SYSTEM as RAG_SYSTEM
 from .llm import PRICES, AiProblem, AiUnavailable, LanguageModel, from_environment
+from .matcher import suggest_or_ask
 from .matching import Match, match_fuzzy, score_table
 from .rag_eval import load_questions, score_search
 from .reader import read_table
@@ -25,7 +26,7 @@ from .repair import DraftFile
 from .repair_cases import add_up, load_cases, score_case, score_rivals
 from .rules import RuleChecker
 from .sources import ROOT
-from .suggest import SCHEMA, drop_clashes, question, suggest
+from .suggest import SCHEMA, drop_clashes, question
 from .suggest import SYSTEM as MAP_SYSTEM
 
 RESULT = ROOT / "results/ai_comparison.json"
@@ -57,16 +58,6 @@ def evidence(group: list[tuple], model: LanguageModel | None) -> dict:
         found["matches"].append(guesses)
         found["truth"].append(truth)
     return found
-
-
-def suggest_or_ask(table, model: LanguageModel):
-    """One refused or unreadable answer counts as "ask a person" for that file."""
-    try:
-        return suggest(table, model)
-    except AiUnavailable:
-        raise
-    except AiProblem:
-        return [Match(h, []) for h in table.headers], [{"alternatives": []}] * len(table.headers)
 
 
 def learn(model: LanguageModel | None):

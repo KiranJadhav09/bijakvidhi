@@ -1,8 +1,9 @@
 import pytest
 
 from fde_invoice_onboarding import final_eval
-from fde_invoice_onboarding.final_eval import add_known_names, person_completes, ranges
+from fde_invoice_onboarding.final_eval import person_completes, ranges
 from fde_invoice_onboarding.generate import load_answer_key
+from fde_invoice_onboarding.matcher import add_known_names
 from fde_invoice_onboarding.matching import Match
 from fde_invoice_onboarding.reader import Table
 

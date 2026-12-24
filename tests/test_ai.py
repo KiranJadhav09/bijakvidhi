@@ -360,3 +360,12 @@ def test_personal_text_is_not_sent_to_the_agent(tmp_path, cases, checker, knowle
 def test_exact_matching_still_works():
     assert match_exact(Table(["IBAN"], []))[0].fields == ["iban"]
     assert len(FIELDS) == 33
+
+
+@needs_data
+def test_agent_cannot_waste_all_steps_on_questions(tmp_path, cases, checker, knowledge):
+    case = cases[0]
+    file = DraftFile(case["table"], case["mapping"], checker)
+    ask = tool_reply(("ask_person", {"question": "Which column is it?"}))
+    run = repair(file, FakeModel(tmp_path, [ask] * 50), knowledge)
+    assert len(run.questions) == 5

@@ -24,7 +24,8 @@ from .sources import RAW, ROOT
 from .ubl import to_ubl
 
 SEED = 20261225
-SPLITS = {"build": 15, "tune": 5, "locked": 10}
+SPLITS = {"build": 15, "tune": 5, "locked": 10, "sealed2": 10}  # sealed2 was added in Phase 6
+SEALED = ("locked", "sealed2")
 INVOICES_PER_CUSTOMER = 8
 OUT = ROOT / "data/customers"
 SUMMARY = ROOT / "results/test_data.json"
@@ -75,12 +76,12 @@ def read_items() -> dict[str, list[dict]]:
             if 3 < len(name) < 80 and "[" not in name and 0 < price < 5000:
                 unit = unit if unit in UNIT_NAMES else "C62"
                 items.setdefault(name, {"name": name, "price": price, "unit": unit})
-    pools = {split: [] for split in SPLITS}
+    pools = {split: [] for split in ("build", "tune", "locked")}
     for name, item in items.items():
-        slot = int(hashlib.sha256(name.encode()).hexdigest(), 16) % sum(SPLITS.values())
+        slot = int(hashlib.sha256(name.encode()).hexdigest(), 16) % 30
         split = "build" if slot < 15 else "tune" if slot < 20 else "locked"
         pools[split].append(item)
-    return pools
+    return pools | {"sealed2": pools["locked"]}
 
 
 def make_party(rng, country) -> Party:
@@ -316,7 +317,7 @@ def make_customer(number, split, items, abroad=False) -> dict:
     optional = ["buyer_reference", "order_reference", "item_code", "line_net", "total_tax"]
     dropped = set(rng.sample(optional, rng.randint(0, 2)))
     present = [f for f in FIELDS if f not in dropped]
-    columns, header_style = make_headers(rng, language, split == "locked", present)
+    columns, header_style = make_headers(rng, language, split in SEALED, present)
 
     invoices, rows, clean, faults, truth_rows = [], [], [], [], []
     for offset in range(INVOICES_PER_CUSTOMER):
@@ -355,8 +356,8 @@ def save(customer, folder: Path) -> None:
 
 def load_answer_key(split: str, customer: str) -> dict:
     """Read an answer key. The locked ones need a deliberate extra step."""
-    if split == "locked" and os.environ.get("OPEN_LOCKED_TEST") != "yes":
-        raise PermissionError("The locked test is opened once, in Phase 5.")
+    if split in SEALED and os.environ.get("OPEN_LOCKED_TEST") != "yes":
+        raise PermissionError("A sealed test is opened once, after settings are frozen.")
     return json.loads((OUT / split / customer / "answer_key.json").read_text(encoding="utf-8"))
 
 

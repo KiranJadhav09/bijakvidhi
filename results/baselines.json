@@ -52,13 +52,13 @@
         "mistakes": {}
       },
       "fuzzy names and values": {
-        "asked, belongs to a field": 286,
+        "asked, belongs to a field": 284,
         "asked, not an invoice field": 37,
-        "right": 127,
+        "right": 129,
         "wrong": 56,
         "columns": 506,
-        "accepted_share": 0.362,
-        "wrong_share_of_accepted": 0.306,
+        "accepted_share": 0.366,
+        "wrong_share_of_accepted": 0.303,
         "mistakes": {
           "due_date: chose issue_date, should be due_date": 1,
           "customer_country: chose buyer_city, should be buyer_country": 1,
@@ -124,13 +124,13 @@
         "mistakes": {}
       },
       "fuzzy names and values": {
-        "asked, belongs to a field": 94,
+        "asked, belongs to a field": 91,
         "asked, not an invoice field": 14,
-        "right": 40,
+        "right": 43,
         "wrong": 24,
         "columns": 172,
-        "accepted_share": 0.372,
-        "wrong_share_of_accepted": 0.375,
+        "accepted_share": 0.39,
+        "wrong_share_of_accepted": 0.358,
         "mistakes": {
           "TOTAAL EXCL. BTW: chose total_tax, should be total_net": 1,
           "VERKOPER: chose seller_street, should be seller_name": 1,

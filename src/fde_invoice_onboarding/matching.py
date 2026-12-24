@@ -24,6 +24,7 @@ PATTERNS = {
     "tax_rate": r"\d{1,2}([.,]\d+)? ?%?",
     "tax_category": r"[A-Z]{1,2}\d{0,2}",
     "line_id": r"\d{1,4}",
+    "exemption_reason": r"(?=(.*[^\W\d_]){5}).*",  # words, not a code such as "S"
     "unit": r"[A-Z0-9]{2,3}|[a-z]{1,8}",
 } | {
     field: pattern

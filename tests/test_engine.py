@@ -9,7 +9,14 @@ import pytest
 from openpyxl import Workbook
 
 from fde_invoice_onboarding.baselines import right_mapping, same_facts
-from fde_invoice_onboarding.convert import Style, Unclear, convert, read_date, read_number
+from fde_invoice_onboarding.convert import (
+    Style,
+    Unclear,
+    convert,
+    read_date,
+    read_number,
+    read_value,
+)
 from fde_invoice_onboarding.explain import explain
 from fde_invoice_onboarding.fields import FIELDS
 from fde_invoice_onboarding.generate import make_customer, read_items
@@ -243,3 +250,11 @@ def test_structure_check_catches_wrong_order(customers, checker):
     assert checker.structure(xml) == []
     moved = xml.replace("cbc:IssueDate", "cbc:IssueDay")
     assert checker.structure(moved)
+
+
+def test_a_code_is_not_an_exemption_reason():
+    with pytest.raises(Unclear, match="looks like a code"):
+        read_value("exemption_reason", "S", {}, Style(None, "."))
+    assert read_value("exemption_reason", "Exempt from VAT", {}, Style(None, "."))[1]
+    table = Table(["Tax Note"], [["S"], ["E"]])
+    assert match_fuzzy(table, accept=0.5)[0].fields != ["exemption_reason"]

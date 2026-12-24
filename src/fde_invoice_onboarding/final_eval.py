@@ -2,7 +2,8 @@
 
 python -m fde_invoice_onboarding.final_eval rehearse   # same steps on tuning files
 python -m fde_invoice_onboarding.final_eval freeze     # record code and settings
-OPEN_LOCKED_TEST=yes python -m fde_invoice_onboarding.final_eval locked
+OPEN_LOCKED_TEST=yes python -m fde_invoice_onboarding.final_eval locked    # used in Phase 5
+    OPEN_LOCKED_TEST=yes python -m fde_invoice_onboarding.final_eval sealed2   # used in Phase 6
 """
 
 import hashlib
@@ -13,28 +14,31 @@ from datetime import date
 
 import numpy as np
 
-from .ai_eval import learn, suggest_or_ask
+from .ai_eval import learn
 from .baselines import same_facts, score, with_rates
-from .confidence import Confidence, signals
+from .confidence import Confidence
 from .convert import convert
 from .fields import names
 from .generate import OUT, load_answer_key
 from .knowledge import SYSTEM as RAG_SYSTEM
 from .knowledge import Knowledge, answer
 from .llm import AiProblem, AiUnavailable, LanguageModel, from_environment, shape
-from .matching import KNOWN, Match, match_exact, match_fuzzy, plain, score_table
+from .matcher import FROZEN, full_system, load_confidence
+from .matching import Match, match_exact, match_fuzzy, plain
 from .rag_eval import load_questions, score_search
-from .reader import Table, read_table
+from .reader import read_table
 from .repair import DraftFile
 from .repair_cases import WORDS, add_up, fixed_repair, load_cases, score_case
 from .rules import RuleChecker
 from .sources import ROOT
-from .suggest import drop_clashes
 from .ubl import to_ubl
 
-FROZEN = ROOT / "results/frozen_settings.json"
 CODE = ROOT / "src/fde_invoice_onboarding"
-RESULTS = {"tune": ROOT / "results/rehearsal.json", "locked": ROOT / "results/locked_test.json"}
+RESULTS = {
+    "tune": ROOT / "results/rehearsal.json",
+    "locked": ROOT / "results/locked_test.json",
+    "sealed2": ROOT / "results/second_sealed_test.json",
+}
 
 
 def fingerprint() -> str:
@@ -57,30 +61,6 @@ def load(split: str) -> list[dict]:
 # --- Columns ---
 
 
-def full_system(table: Table, model: LanguageModel, confidence: Confidence):
-    """Everything the product does: AI suggestion, calibrated confidence, known names, or ask."""
-    guesses, answers = suggest_or_ask(table, model)
-    other, scores = match_fuzzy(table, KNOWN, accept=0), score_table(table, KNOWN)
-    chance = confidence.probability(signals(table, guesses, scores, KNOWN, other, answers))
-    sure = [
-        Match(m.header, m.fields if p >= confidence.cutoff else [], float(p), m.part)
-        for m, p in zip(guesses, chance, strict=True)
-    ]
-    return guesses, add_known_names(table, guesses, drop_clashes(sure))
-
-
-def add_known_names(table: Table, guesses: list[Match], sure: list[Match]) -> list[Match]:
-    """Use an exactly known name where the AI was silent or agreed but was unsure."""
-    taken = {field for match in sure for field in match.fields}
-    result = []
-    for guess, match, exact in zip(guesses, sure, match_exact(table), strict=True):
-        agrees = not guess.fields or guess.fields == exact.fields
-        if not match.fields and exact.fields and agrees and not taken & set(exact.fields):
-            match = exact
-        result.append(match)
-    return result
-
-
 def is_unseen(column: dict, language: str) -> bool:
     """True if this column uses a name that the simple matcher does not have in its list."""
     if not column["fields"]:
@@ -91,7 +71,7 @@ def is_unseen(column: dict, language: str) -> bool:
     return not any(header.startswith(n) or n.startswith(header) for n in seen)
 
 
-def test_columns(customers: list[dict], model: LanguageModel, confidence: Confidence) -> dict:
+def evaluate_columns(customers: list[dict], model: LanguageModel, confidence: Confidence) -> dict:
     counts, unseen, mistakes = defaultdict(list), defaultdict(Counter), defaultdict(list)
     accepted = {}
     for customer in customers:
@@ -165,7 +145,7 @@ def person_completes(columns: list[dict], accepted: list[Match]) -> list[Match]:
     return result
 
 
-def test_files(customers: list[dict], accepted: dict, checker: RuleChecker) -> dict:
+def evaluate_files(customers: list[dict], accepted: dict, checker: RuleChecker) -> dict:
     """Follow each damaged invoice to the end, with a simulated person answering questions."""
     count, by_fault = Counter(), defaultdict(Counter)
     for customer in customers:
@@ -225,7 +205,7 @@ def person_answers(drafts, truth) -> dict:
 # --- Rules ---
 
 
-def test_rules(split: str, knowledge: Knowledge, model: LanguageModel) -> dict:
+def evaluate_rules(split: str, knowledge: Knowledge, model: LanguageModel) -> dict:
     count, replies = Counter(), []
     for item in load_questions(split):
         try:
@@ -281,7 +261,7 @@ def word_list_repair(file: DraftFile) -> None:
             file.translate_word(problem["field"], problem["value"], codes[problem["value"]])
 
 
-def test_repair(split: str, checker, knowledge, model: LanguageModel) -> tuple[dict, list]:
+def evaluate_repair(split: str, checker, knowledge, model: LanguageModel) -> tuple[dict, list]:
     result, runs = {}, []
     for title, abroad in (("one country", False), ("two countries", True)):
         scores = defaultdict(list)
@@ -346,16 +326,17 @@ def freeze(model: LanguageModel) -> None:
 
 def run(split: str, model: LanguageModel) -> dict:
     settings = json.loads(FROZEN.read_text())
-    confidence = Confidence(np.array(settings["weights"]), settings["cutoff"])
+    confidence = load_confidence(FROZEN)
     checker, knowledge, customers = RuleChecker(), Knowledge(), load(split)
     model.seconds = 0
-    columns, accepted = test_columns(customers, model, confidence)
+    columns, accepted = evaluate_columns(customers, model, confidence)
     seconds = {"per_file_columns": round(model.seconds / len(customers), 1)}
     result = {"split": split, "columns": columns}
-    result["whole files"] = test_files(customers, accepted, checker)
-    result["rules"] = test_rules(split, knowledge, model)
+    result["whole files"] = evaluate_files(customers, accepted, checker)
+    if split != "sealed2":  # the rule assistant did not change, and its questions are used up
+        result["rules"] = evaluate_rules(split, knowledge, model)
     model.seconds = 0
-    result["repair"], runs = test_repair(split, checker, knowledge, model)
+    result["repair"], runs = evaluate_repair(split, checker, knowledge, model)
     seconds["per_file_repair"] = round(model.seconds / len(runs), 1)
     folder = ROOT / "data/ai/runs"
     folder.mkdir(parents=True, exist_ok=True)
@@ -369,10 +350,10 @@ def main() -> None:
     if step == "freeze":
         freeze(model)
         return
-    split = {"rehearse": "tune", "locked": "locked"}[step]
-    if split == "locked":
-        if RESULTS["locked"].exists():
-            raise SystemExit("The locked test was already opened. It may only be used once.")
+    split = {"rehearse": "tune", "locked": "locked", "sealed2": "sealed2"}[step]
+    if split != "tune":
+        if RESULTS[split].exists():
+            raise SystemExit("This sealed test was already opened. It may only be used once.")
         if json.loads(FROZEN.read_text())["code_and_questions_sha256"] != fingerprint():
             raise SystemExit(
                 "Code or questions changed after the freeze. Rehearse and freeze again."

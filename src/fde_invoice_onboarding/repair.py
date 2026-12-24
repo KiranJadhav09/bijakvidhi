@@ -75,10 +75,10 @@ class DraftFile:
         used = {name for match in self.mapping for name in match.fields}
         return [name for name in REQUIRED if name not in used]
 
-    def drafts(self) -> list[Draft]:
+    def drafts(self, answers: dict | None = None) -> list[Draft]:
         if "invoice_number" in self.missing_fields():
             return []  # rows cannot be grouped into invoices yet
-        return convert(self.translated(), self.mapping)
+        return convert(self.translated(), self.mapping, answers)
 
     def problems(self) -> list[dict]:
         """Open problems, grouped. Cell text is masked except for words that need a code."""

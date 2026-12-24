@@ -136,6 +136,8 @@ def read_value(name: str, text: str, record: dict, style: Style):
         return read_date(text, style)
     if name in AMOUNTS:
         return read_number(text, style)
+    if name == "exemption_reason" and len(re.findall(r"[^\W\d_]", text)) < 5:
+        raise Unclear("unclear exemption reason", f"“{text}” looks like a code, not a reason.")
     if name == "tax_rate":
         value, _ = read_number(text.rstrip("% "), style)
         if not 0 <= value <= 100:
