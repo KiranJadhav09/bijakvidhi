@@ -26,3 +26,5 @@ EUPL is a share-alike licence. Keep these files separate and unmodified, with th
 
 ## Never used
 Real invoices, real customer names, personal data.
+
+`make data` also downloads 15 UBL 2.1 schema files from OASIS (docs.oasis-open.org), used to check XML structure.

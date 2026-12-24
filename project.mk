@@ -14,3 +14,7 @@ data: ## Download official files, run their test cases and build the test custom
 	uv run python -m fde_invoice_onboarding.sources
 	uv run python -m fde_invoice_onboarding.official_cases
 	uv run python -m fde_invoice_onboarding.generate
+
+.PHONY: baselines
+baselines: ## Score the simple methods without AI
+	uv run python -m fde_invoice_onboarding.baselines

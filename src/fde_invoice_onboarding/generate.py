@@ -207,8 +207,8 @@ def add_faults(rng, rows, truth, style) -> list[dict]:
     def other_date():
         day = truth[0]["issue_date"]
         other = "%d/%m/%Y" if style["date"] != "%d/%m/%Y" else "%m/%d/%Y"
-        # With a day of 12 or less, nobody can tell day from month.
-        repair = "safe" if day.day > 12 else "ask"
+        # With a day of 12 or less, nobody can tell day from month (except 03/03).
+        repair = "safe" if day.day > 12 or day.day == day.month else "ask"
         change("different date format", "issue_date", lambda _: day.strftime(other), repair)
 
     def other_decimal():
@@ -314,11 +314,12 @@ def make_customer(number, split, items) -> dict:
     present = [f for f in FIELDS if f not in dropped]
     columns, header_style = make_headers(rng, language, split == "locked", present)
 
-    invoices, rows, faults, truth_rows = [], [], [], []
+    invoices, rows, clean, faults, truth_rows = [], [], [], [], []
     for offset in range(INVOICES_PER_CUSTOMER):
         invoice = make_invoice(rng, seller, iban, f"INV-2026-{first + offset:04d}", items)
         truth = flatten(invoice)
         text = [{f: as_text(v, style) for f, v in row.items()} for row in truth]
+        clean += [dict(row) for row in text]
         faults += add_faults(rng, text, truth, style)
         invoices.append(invoice)
         rows += text
@@ -328,6 +329,7 @@ def make_customer(number, split, items) -> dict:
         "delimiter": ";" if decimal == "," else rng.choice([",", ";"]),
         "columns": columns,
         "rows": [[cell(c, row, rng) for c in columns] for row in rows],
+        "clean_rows": [[cell(c, row, random.Random(0)) for c in columns] for row in clean],
         "faults": faults,
         "truth": truth_rows,
         "invoices": invoices,

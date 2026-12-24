@@ -74,3 +74,10 @@ Targets are goals, not results.
 ## Change log
 - **25 December 2026, before any AI result.** The answer key was going to be flattened official samples. Instead, each test invoice is invented, using item names, units and prices from official samples, and must pass the official rules before it is damaged. Reason: the official samples are few, some repeat, and many use features outside this scope. Item names are never shared between splits.
 - **25 December 2026.** Every third column name is kept for locked customers only, so the locked test includes names the system was not built on.
+- **25 December 2026, before any AI result.** Added a "hidden names" score. Build and tune customers use column names from the same list the simple matcher knows, so its first score was partly circular. The fair score removes each customer's own names from that list first. The LLM will be compared on this score and must not be shown the list either.
+- **25 December 2026, before any AI result.** Corrected one answer-key label: a swapped date such as 03/03 reads the same both ways, so it needs no person. This changed the locked files. They were rebuilt by the program and have not been opened.
+
+## Known limits
+- Day and month are only questioned on the issue date. If a file swaps both the issue date and the due date, the tool may miss it.
+- The fault types and the repairs were written by the same author. Perfect scores here show the code does what was planned, not that it handles every real file.
+- Joined postcode and city columns are only understood for four- and five-digit postcodes.

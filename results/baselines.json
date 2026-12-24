@@ -1,0 +1,209 @@
+{
+  "mapping_known_names": {
+    "build": {
+      "exact names": {
+        "asked, belongs to a field": 89,
+        "asked, not an invoice field": 38,
+        "right": 379,
+        "columns": 506,
+        "accepted_share": 0.749,
+        "wrong_share_of_accepted": 0.0,
+        "mistakes": {}
+      },
+      "fuzzy names and values": {
+        "asked, belongs to a field": 4,
+        "asked, not an invoice field": 38,
+        "right": 464,
+        "columns": 506,
+        "accepted_share": 0.917,
+        "wrong_share_of_accepted": 0.0,
+        "mistakes": {}
+      }
+    },
+    "tune": {
+      "exact names": {
+        "asked, belongs to a field": 18,
+        "asked, not an invoice field": 14,
+        "right": 140,
+        "columns": 172,
+        "accepted_share": 0.814,
+        "wrong_share_of_accepted": 0.0,
+        "mistakes": {}
+      },
+      "fuzzy names and values": {
+        "asked, belongs to a field": 3,
+        "asked, not an invoice field": 14,
+        "right": 155,
+        "columns": 172,
+        "accepted_share": 0.901,
+        "wrong_share_of_accepted": 0.0,
+        "mistakes": {}
+      }
+    }
+  },
+  "mapping_hidden_names": {
+    "build": {
+      "exact names": {
+        "asked, belongs to a field": 468,
+        "asked, not an invoice field": 38,
+        "columns": 506,
+        "accepted_share": 0.0,
+        "wrong_share_of_accepted": null,
+        "mistakes": {}
+      },
+      "fuzzy names and values": {
+        "asked, belongs to a field": 286,
+        "asked, not an invoice field": 37,
+        "right": 127,
+        "wrong": 56,
+        "columns": 506,
+        "accepted_share": 0.362,
+        "wrong_share_of_accepted": 0.306,
+        "mistakes": {
+          "due_date: chose issue_date, should be due_date": 1,
+          "customer_country: chose buyer_city, should be buyer_country": 1,
+          "billing_city: chose buyer_country, should be buyer_city": 1,
+          "NETTOTAL: chose line_net, should be total_net": 1,
+          "DOCDATE: chose due_date, should be issue_date": 1,
+          "INVOICETYP: chose total_gross, should be type_code": 1,
+          "RUE VENDEUR: chose seller_name, should be seller_street": 1,
+          "FOURNISSEUR: chose seller_street, should be seller_name": 1,
+          "TOTAL TTC: chose total_net, should be total_gross": 1,
+          "MONTANT HT: chose total_gross, should be total_net": 1,
+          "CUSTOMER COUNTRY: chose seller_country, should be buyer_country": 1,
+          "TOTAL EXCL VAT: chose total_gross, should be total_net": 2,
+          "BILL TO: chose invoice_number, should be buyer_name": 2,
+          "LINE TOTAL: chose total_net, should be line_net": 2,
+          "ISSUE DATE: chose due_date, should be issue_date": 1,
+          "ADRES LEVERANCIER: chose seller_name, should be seller_street": 1,
+          "ARTIKEL: chose item_code, should be item_name": 1,
+          "VERKOPER: chose seller_street, should be seller_name": 1,
+          "PLAATS LEVERANCIER: chose seller_country, should be seller_city": 1,
+          "LAND VERKOPER: chose seller_city, should be seller_country": 1,
+          "LEVERANCIE: chose seller_street, should be seller_name": 1,
+          "VERKOPERCO: chose seller_name, should be nothing": 1,
+          "BTWKOPER: chose seller_vat, should be buyer_vat": 1,
+          "LANDKLANT: chose buyer_city, should be buyer_country": 2,
+          "SELLERCITY: chose seller_country, should be seller_city": 1,
+          "CUSTOMERNA: chose buyer_street, should be buyer_name": 1,
+          "LINETOTAL: chose total_gross, should be line_net": 1,
+          "DUEDATE: chose issue_date, should be due_date": 1,
+          "CUSTOMERCI: chose buyer_name, should be buyer_postcode+buyer_city": 1,
+          "SUPPLIERNA: chose seller_street, should be seller_name": 1,
+          "SELLERSTRE: chose seller_name, should be seller_street": 1,
+          "SUPPLIERCO: chose seller_city, should be seller_country": 1,
+          "TOTAALBTW: chose total_gross, should be total_tax": 1,
+          "Customer Country: chose seller_country, should be buyer_country": 1,
+          "Supplier Name: chose seller_street, should be seller_name": 1,
+          "Due Date: chose issue_date, should be due_date": 2,
+          "Line Total: chose total_gross, should be line_net": 1,
+          "total_ht: chose total_tax, should be total_net": 1,
+          "SELLER COUNTRY: chose seller_city, should be seller_country": 1,
+          "SUPPLIER CITY: chose seller_country, should be seller_city": 1,
+          "DATE: chose due_date, should be issue_date": 1,
+          "KUNDENNAME: chose buyer_street, should be buyer_name": 1,
+          "DUE DATE: chose issue_date, should be due_date": 1,
+          "CUSTOMER NAME: chose buyer_street, should be buyer_name": 1,
+          "SUPPLIER ADDRESS: chose seller_name, should be seller_street": 1,
+          "verkoper: chose seller_street, should be seller_name": 1,
+          "adres_leverancier: chose seller_name, should be seller_street": 1,
+          "Supplier Country: chose seller_city, should be seller_country": 1,
+          "Invoice Total: chose line_net, should be total_gross": 1,
+          "Customer City: chose buyer_name, should be buyer_city": 1,
+          "Seller City: chose seller_country, should be seller_city": 1
+        }
+      }
+    },
+    "tune": {
+      "exact names": {
+        "asked, belongs to a field": 158,
+        "asked, not an invoice field": 14,
+        "columns": 172,
+        "accepted_share": 0.0,
+        "wrong_share_of_accepted": null,
+        "mistakes": {}
+      },
+      "fuzzy names and values": {
+        "asked, belongs to a field": 94,
+        "asked, not an invoice field": 14,
+        "right": 40,
+        "wrong": 24,
+        "columns": 172,
+        "accepted_share": 0.372,
+        "wrong_share_of_accepted": 0.375,
+        "mistakes": {
+          "TOTAAL EXCL. BTW: chose total_tax, should be total_net": 1,
+          "VERKOPER: chose seller_street, should be seller_name": 1,
+          "ADRES LEVERANCIER: chose seller_name, should be seller_street": 1,
+          "SUPPLIER NAME: chose seller_street, should be seller_name": 1,
+          "PAYMENT DUE: chose total_gross, should be due_date": 1,
+          "INVOICE TOTAL: chose line_net, should be total_gross": 1,
+          "SUPPLIER CITY: chose seller_country, should be seller_city": 1,
+          "SELLER COUNTRY: chose seller_city, should be seller_country": 1,
+          "ort_lieferant: chose seller_country, should be seller_city": 1,
+          "gesamtbetrag: chose total_tax, should be total_gross": 1,
+          "land_verkäufer: chose seller_city, should be seller_country": 1,
+          "DUEDATE: chose issue_date, should be due_date": 1,
+          "CUSTOMERCO: chose buyer_city, should be buyer_country": 1,
+          "SELLERCITY: chose seller_country, should be seller_city": 1,
+          "BILLINGCIT: chose buyer_country, should be buyer_city": 1,
+          "TOTALEXCLV: chose total_gross, should be total_net": 1,
+          "SUPPLIERCO: chose seller_city, should be seller_country": 1,
+          "BILLTO: chose invoice_number, should be buyer_name": 1,
+          "VATTOTAL: chose total_net, should be total_tax": 1,
+          "LAND VERKOPER: chose seller_city, should be seller_country": 1,
+          "PLAATS LEVERANCIER: chose seller_country, should be seller_city": 1,
+          "LEVERANCIER: chose seller_street, should be seller_name": 1,
+          "STRAAT VERKOPER: chose seller_name, should be seller_street": 1,
+          "TOTAAL BTW: chose total_gross, should be total_tax": 1
+        }
+      }
+    }
+  },
+  "mapping_erp_names_only": {
+    "exact names": {
+      "asked, belongs to a field": 28,
+      "asked, not an invoice field": 23,
+      "right": 11,
+      "wrong": 2,
+      "columns": 64,
+      "accepted_share": 0.203,
+      "wrong_share_of_accepted": 0.154
+    },
+    "fuzzy names and values": {
+      "asked, belongs to a field": 23,
+      "asked, not an invoice field": 23,
+      "right": 13,
+      "wrong": 5,
+      "columns": 64,
+      "accepted_share": 0.281,
+      "wrong_share_of_accepted": 0.278
+    }
+  },
+  "conversion": {
+    "build": {
+      "clean": {
+        "finished, valid and right": 117,
+        "stopped without need": 3,
+        "faults_missed": {}
+      },
+      "damaged": {
+        "finished, valid and right": 68,
+        "stopped without need": 1,
+        "stopped, as it should": 51,
+        "faults_missed": {}
+      }
+    },
+    "tune": {
+      "clean": {
+        "finished, valid and right": 40,
+        "faults_missed": {}
+      },
+      "damaged": {
+        "finished, valid and right": 27,
+        "stopped, as it should": 13,
+        "faults_missed": {}
+      }
+    }
+  }
+}
