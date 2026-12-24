@@ -1,0 +1,28 @@
+# Sources and licences
+
+Checked on 25 December 2026. Not legal advice. Nothing is downloaded into this project yet; Phase 2 adds checksums.
+
+## Used
+| Source | Use | Licence |
+|---|---|---|
+| [EU validation files](https://github.com/ConnectingEurope/eInvoicing-EN16931), release 1.3.17 | Rule check, test cases, samples, rule texts for RAG | EUPL 1.2: "use the Work in any circumstance and for all usage" |
+| [XRechnung test suite](https://github.com/itplr-kosit/xrechnung-testsuite) | More valid samples | Apache 2.0 |
+| [UBL 2.1](https://docs.oasis-open.org/ubl/os-UBL-2.1/UBL-2.1.html) | Field meanings for RAG | OASIS: "may be copied and furnished to others", provided its notice is kept |
+| [European Commission pages](https://commission.europa.eu/legal-notice_en) | Background for RAG | CC BY 4.0 "unless otherwise indicated"; give credit and state changes. Check each page |
+
+EUPL is a share-alike licence. Keep these files separate and unmodified, with their notices, and recheck its terms before publishing.
+
+## Needs a check before use
+| Source | Question |
+|---|---|
+| [ERPNext](https://github.com/frappe/erpnext) (GPL 3) and [Odoo](https://github.com/odoo/odoo) (LGPL 3) field names | Outside test only. Check licence effects before publishing any copied list |
+
+## Link only, never copy
+| Source | Reason |
+|---|---|
+| CEN standard EN 16931 text | Not confirmed as free to reuse |
+| [Peppol BIS Billing files](https://github.com/OpenPEPPOL/peppol-bis-invoice-3) | No licence found in the repository |
+| [Belgian e-invoicing site](https://einvoice.belgium.be/en) | Reuse terms not found |
+
+## Never used
+Real invoices, real customer names, personal data.

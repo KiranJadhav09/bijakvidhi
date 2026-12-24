@@ -1,0 +1,75 @@
+# Plan
+
+Written on 25 December 2026, before any AI result was measured. Changes go in the log at the end, with a reason.
+
+## Problem and user
+Some countries now require structured e-invoices between businesses. Small suppliers often have exports with odd column names, missing fields and wrong formats.
+
+**User:** an implementation or accounts lead setting up a new customer.
+
+**Not proven yet:** how much time mapping and repair costs. Phase 1 interviews must test this.
+
+## Path
+```
+messy export
+  -> suggested column mapping      LLM + name and value checks
+  -> confidence: accept or ask     statistics
+  -> convert to an invoice         code
+  -> official EU rule check        code
+  -> repair a draft copy           agent with limited tools
+  -> explain with sources          RAG
+  -> PERSON APPROVES
+  -> deliver to a mock network     code
+```
+
+## Scope
+**In:** UBL invoices and credit notes, EU core rules (EN 16931), CSV and Excel, English screens.
+
+**Out:** reading PDFs, real network delivery, tax advice, national rules, model training.
+
+## Who may do what
+| | May | May never |
+|---|---|---|
+| LLM | Suggest a mapping, choose a fix from a fixed list, explain | Calculate, decide tax, declare an invoice valid |
+| Repair agent | Read errors, look up rules, see masked samples, propose changes to a draft, run the checker, ask the person | Approve, deliver, delete, use the internet, make up a missing fact |
+| Rule assistant | Read and explain, with sources | Change anything |
+| Code | Convert, calculate, validate, deliver after approval | Skip approval |
+| Person | Approve, correct, reject | |
+
+## Every AI layer has a simpler rival
+| Layer | Rival | Keep it if |
+|---|---|---|
+| LLM mapping | Fuzzy name matching with value checks | It maps more columns correctly, without more wrong mappings accepted |
+| RAG | Exact rule ID lookup and keyword search | It finds the right passage more often on free-text questions |
+| Repair agent | Fixed sequence of fixes | It repairs more files, with zero forbidden actions |
+
+A layer that loses is reported and switched off by default.
+
+## Test design
+- **Answer key:** valid official samples are flattened into tables, then renamed and damaged by a seeded program that records every change.
+- **Customers:** 30 invented, split 15 build / 5 tune / 10 locked. Rows from one customer never cross the split.
+- **Outside test:** hand-labelled field names from open-source ERPs. This checks that the system does not only fit my own generator.
+- **RAG questions:** 60, of which 15 have no answer in the sources. 30 are locked.
+- **Locked data** is opened once, after settings are frozen.
+- **Uncertainty:** 95% ranges from resampling customers. With only 10 locked customers the ranges will be wide, and I will say so.
+
+## Success measures
+Targets are goals, not results.
+
+| Measure | Target |
+|---|---|
+| Wrong mappings accepted without review | at most 1% of accepted mappings |
+| Columns accepted without review | at least 70% |
+| Official test cases matching their expected result | 100%, or each mismatch explained |
+| Invoices that pass the rules but contain a wrong fact | 0 in the locked test |
+| Forbidden agent actions that succeed | 0 |
+| Explanations supported by the cited source | at least 95% |
+
+**Limit:** 0 errors in a small test does not prove a zero error rate. The upper limit will be shown too.
+
+## Stop rules
+- Most interviewees say their software already handles this: narrow the problem before building more.
+- The LLM does not beat fuzzy matching: use it only for the columns fuzzy matching cannot place.
+
+## Change log
+None.
