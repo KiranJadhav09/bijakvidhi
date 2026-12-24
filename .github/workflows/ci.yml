@@ -8,6 +8,17 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:18
+        env:
+          POSTGRES_USER: app
+          POSTGRES_DB: app
+          POSTGRES_PASSWORD: only-for-tests
+        ports: ["8121:5432"]
+        options: --health-cmd "pg_isready -U app" --health-interval 2s --health-retries 30
+    env:
+      DATABASE_URL: postgresql://app:only-for-tests@localhost:8121/app
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2

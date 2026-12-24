@@ -11,4 +11,4 @@ RUN uv sync --locked
 
 RUN useradd --create-home app && mkdir -p data && chown app data
 USER app
-CMD ["sh", "-c", ".venv/bin/uvicorn fde_invoice_onboarding.app:app --host 0.0.0.0 --port ${PORT:-8000}"]
+CMD ["sh", "-c", ".venv/bin/uvicorn fde_invoice_onboarding.app:app --no-access-log --host 0.0.0.0 --port ${PORT:-8000}"]

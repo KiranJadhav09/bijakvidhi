@@ -98,3 +98,6 @@ Targets are goals, not results.
 - The local model needs about 8 GB of memory and takes about a minute per file for column matching.
 - Repeated runs should agree because the model always picks the most likely word, but a different model version or computer may give different answers.
 - In one of 16 tuning files the agent swapped the seller's and buyer's country columns. In the test data both companies are always in the same country, so the official rules cannot notice this. The approval screen must show such changes clearly, and Phase 5 needs invoices between two countries.
+- The service has no login yet. `person` is only a name that the caller gives. Phase 7 decides what the public demo needs.
+- A person can answer questions, but cannot edit a value that nobody questioned. That is corrected in the source file.
+- The Docker image does not include the official rule files yet, so it cannot run the service. This belongs to deployment.

@@ -3,60 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>fde-invoice-onboarding</title>
-  <style>
-    body { font: 16px/1.5 system-ui; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-    label { display: block; margin-top: 1rem; }
-    input, textarea { width: 100%; box-sizing: border-box; font: inherit; padding: .5rem; }
-    button { margin-top: 1rem; font: inherit; padding: .5rem 1rem; }
-  </style>
+  <title>BijakVidhi</title>
+  <style>body { font: 16px/1.5 system-ui; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }</style>
 </head>
 <body>
-  <h1>Requests</h1>
-  <form id="form">
-    <label>Customer <input name="customer" required maxlength="200"></label>
-    <label>Details <textarea name="details" required maxlength="5000"></textarea></label>
-    <button>Save</button>
-  </form>
-  <p id="message" role="status"></p>
-  <ul id="list"></ul>
-  <script>
-    const form = document.getElementById("form");
-    const message = document.getElementById("message");
-    const list = document.getElementById("list");
-
-    async function call(options) {
-      const response = await fetch("/api/requests", options);
-      if (!response.ok) throw new Error("Something went wrong. Please try again.");
-      return response.json();
-    }
-
-    async function show() {
-      const rows = await call();
-      list.replaceChildren(...rows.map((row) => {
-        const item = document.createElement("li");
-        item.textContent = `${row.customer}: ${row.details}`;
-        return item;
-      }));
-    }
-
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      try {
-        await call({
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(Object.fromEntries(new FormData(form))),
-        });
-        form.reset();
-        message.textContent = "Saved.";
-        await show();
-      } catch (error) {
-        message.textContent = error.message;
-      }
-    });
-
-    show().catch((error) => { message.textContent = error.message; });
-  </script>
+  <h1>BijakVidhi</h1>
+  <p>The service is running. The full screens come in a later phase.</p>
+  <p><a href="/docs">Try every step of the service</a></p>
+  <p>All customers are invented, and the delivery network is a mock. Not tax or legal advice.</p>
 </body>
 </html>

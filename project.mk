@@ -1,7 +1,7 @@
 
 .PHONY: run db stop
 run: ## Start the app
-	$(RUN) sh -c 'uvicorn fde_invoice_onboarding.app:app --reload --port $$APP_PORT'
+	$(RUN) sh -c 'uvicorn fde_invoice_onboarding.app:app --reload --no-access-log --port $$APP_PORT'
 
 db: ## Start the database
 	docker compose up -d --wait
@@ -26,3 +26,10 @@ ai-estimate: ## Estimate the cost of a run with a paid model. Sends nothing
 .PHONY: ai-eval
 ai-eval: ## Compare the free local AI with simple methods. Needs `ollama serve`
 	AI=local uv run python -m fde_invoice_onboarding.ai_eval
+
+.PHONY: worker demo
+worker: ## Send approved invoices to the mock network, with repeats
+	$(RUN) python -m fde_invoice_onboarding.worker
+
+demo: ## Walk one invented customer through every step. Needs `make db`
+	$(RUN) python -m fde_invoice_onboarding.demo
