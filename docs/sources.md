@@ -1,6 +1,6 @@
 # Sources and licences
 
-Checked on 25 December 2026. Not legal advice. Nothing is downloaded into this project yet; Phase 2 adds checksums.
+Checked on 25 December 2026. Not legal advice. `make data` downloads the files into `data/raw/` (not in Git) and compares them with `results/source_checksums.json`.
 
 ## Used
 | Source | Use | Licence |
@@ -15,7 +15,7 @@ EUPL is a share-alike licence. Keep these files separate and unmodified, with th
 ## Needs a check before use
 | Source | Question |
 |---|---|
-| [ERPNext](https://github.com/frappe/erpnext) (GPL 3) and [Odoo](https://github.com/odoo/odoo) (LGPL 3) field names | Outside test only. Check licence effects before publishing any copied list |
+| [ERPNext](https://github.com/frappe/erpnext) (GPL 3) and [Odoo](https://github.com/odoo/odoo) (LGPL 3) field names | 64 field labels are in `evals/erp_headers.csv`, matched by a language model and not yet reviewed by a person. Check licence effects before making this file public |
 
 ## Link only, never copy
 | Source | Reason |

@@ -1,4 +1,4 @@
-# Plan
+# BijakVidhi: plan
 
 Written on 25 December 2026, before any AI result was measured. Changes go in the log at the end, with a reason.
 
@@ -72,4 +72,5 @@ Targets are goals, not results.
 - The LLM does not beat fuzzy matching: use it only for the columns fuzzy matching cannot place.
 
 ## Change log
-None.
+- **25 December 2026, before any AI result.** The answer key was going to be flattened official samples. Instead, each test invoice is invented, using item names, units and prices from official samples, and must pass the official rules before it is damaged. Reason: the official samples are few, some repeat, and many use features outside this scope. Item names are never shared between splits.
+- **25 December 2026.** Every third column name is kept for locked customers only, so the locked test includes names the system was not built on.

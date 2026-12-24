@@ -1,0 +1,65 @@
+source,header,accepted_fields
+erpnext,Series,none
+erpnext,Is Return (Credit Note),type_code
+erpnext,Customer,buyer_name
+erpnext,Customer Name,buyer_name
+erpnext,Tax Id,buyer_vat
+erpnext,Company,seller_name
+erpnext,Company Tax ID,seller_vat
+erpnext,Posting Date,issue_date
+erpnext,Posting Time,none
+erpnext,Payment Due Date,due_date
+erpnext,Customer's Purchase Order,order_reference
+erpnext,Customer's Purchase Order Date,none
+erpnext,Customer Address,buyer_street
+erpnext,Company Address,seller_street
+erpnext,Shipping Address,none
+erpnext,Currency,currency
+erpnext,Exchange Rate,none
+erpnext,Net Total,total_net
+erpnext,Net Total (Company Currency),none
+erpnext,Total Taxes and Charges,total_tax
+erpnext,Grand Total,total_gross
+erpnext,Outstanding Amount,none
+erpnext,Total Quantity,none
+erpnext,Cost Center,none
+erpnext,Item,item_code
+erpnext,Item Name,item_name
+erpnext,Description,item_name
+erpnext,Quantity,quantity
+erpnext,UOM,unit
+erpnext,Stock UOM,none
+erpnext,Rate,unit_price
+erpnext,Price List Rate,none
+erpnext,Amount,line_net
+erpnext,Item Tax Rate,tax_rate
+erpnext,Warehouse,none
+erpnext,Batch No,none
+odoo,Number,invoice_number
+odoo,Status,none
+odoo,Type,type_code
+odoo,Journal,none
+odoo,Company,seller_name
+odoo,Invoice/Bill Date,issue_date
+odoo,Due Date,due_date
+odoo,Delivery Date,none
+odoo,Recipient Bank,iban
+odoo,Payment Reference,none
+odoo,Currency,currency
+odoo,Company Currency,none
+odoo,Untaxed Amount,total_net
+odoo,Tax,total_tax
+odoo,Total,total_gross
+odoo,Amount Due,none
+odoo,Payment Status,none
+odoo,Salesperson,none
+odoo,Incoterm,none
+odoo,Product,item_name|item_code
+odoo,Label,item_name
+odoo,Quantity,quantity
+odoo,Unit of Measure,unit
+odoo,Unit Price,unit_price
+odoo,Discount (%),none
+odoo,Subtotal,line_net
+odoo,Taxes,tax_category|tax_rate
+odoo,Account,none

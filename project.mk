@@ -8,3 +8,9 @@ db: ## Start the database
 
 stop: ## Stop the database and keep its data
 	docker compose down
+
+.PHONY: data
+data: ## Download official files, run their test cases and build the test customers
+	uv run python -m fde_invoice_onboarding.sources
+	uv run python -m fde_invoice_onboarding.official_cases
+	uv run python -m fde_invoice_onboarding.generate

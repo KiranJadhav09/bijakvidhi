@@ -1,0 +1,62 @@
+{
+  "seed": 20261225,
+  "splits": {
+    "build": {
+      "customers": 15,
+      "item_names": 85,
+      "columns": 506,
+      "invoices": 120,
+      "undamaged_invoices_that_pass_the_rules": 120,
+      "invoices_with_each_fault": {
+        "VAT number without country": 11,
+        "country written out": 12,
+        "different date format": 13,
+        "different decimal mark": 11,
+        "duplicate row": 11,
+        "missing value": 9,
+        "unit written out": 17,
+        "unknown tax code": 22,
+        "wrong total": 21
+      },
+      "sha256": "f856bebaa0a3196594eb0a7ed703af5add6e6f68f0efd9700e5305c82527c08f"
+    },
+    "tune": {
+      "customers": 5,
+      "item_names": 34,
+      "columns": 172,
+      "invoices": 40,
+      "undamaged_invoices_that_pass_the_rules": 40,
+      "invoices_with_each_fault": {
+        "VAT number without country": 3,
+        "country written out": 4,
+        "different date format": 5,
+        "different decimal mark": 8,
+        "duplicate row": 5,
+        "missing value": 4,
+        "unit written out": 5,
+        "unknown tax code": 3,
+        "wrong total": 7
+      },
+      "sha256": "a2f4b52c0a0b211249df2357deb15e474487d88ecf2b04ae9ead5e1a3034a9b4"
+    },
+    "locked": {
+      "customers": 10,
+      "item_names": 54,
+      "columns": 346,
+      "invoices": 80,
+      "undamaged_invoices_that_pass_the_rules": 80,
+      "invoices_with_each_fault": {
+        "VAT number without country": 13,
+        "country written out": 12,
+        "different date format": 9,
+        "different decimal mark": 11,
+        "duplicate row": 8,
+        "missing value": 8,
+        "unit written out": 10,
+        "unknown tax code": 8,
+        "wrong total": 10
+      },
+      "sha256": "3e7c183a06b15812a79351d711691a8dffc3a48a2ebdcb1d0df5abcab056bdf5"
+    }
+  }
+}
