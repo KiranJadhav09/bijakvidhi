@@ -5,6 +5,7 @@ costs money. Both take and return the same kind of data, so nothing else in the
 project needs to know which one is used. Every answer is saved and reused.
 """
 
+import fcntl
 import hashlib
 import json
 import os
@@ -205,20 +206,33 @@ class PaidModel(LanguageModel):
         price_in, price_out = PRICES[self.model]
         return (tokens_in * price_in + tokens_out * price_out) / 1_000_000
 
+    def book(self, amount: float) -> None:
+        """Add to the ledger. The lock lets only one thread or program do this at a time."""
+        with open(self.ledger.with_suffix(".lock"), "w") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            total = self.spent + amount
+            if amount > 0 and not total <= self.limit:  # written so that "nan" also stops here
+                raise AiUnavailable(f"This call could pass the ${self.limit:.2f} spending limit.")
+            self.ledger.write_text(json.dumps({"usd": total}))
+
     def call(self, request: dict) -> dict:
         size = len(json.dumps(request, ensure_ascii=False).encode())
         # One token per byte is far more than real text uses, so this is a true upper limit.
-        if self.spent + self.cost(size, request["max_tokens"]) > self.limit:
-            raise AiUnavailable(f"This call could pass the ${self.limit:.2f} spending limit.")
+        # It is booked before the call and corrected afterwards, so parallel calls cannot overspend.
+        highest = self.cost(size, request["max_tokens"])
+        self.book(highest)
         try:
             answer = self.client.messages.create(**request).to_dict()
+        except anthropic.APIConnectionError as error:  # it may still be billed, so stay booked
+            raise AiUnavailable("Could not reach the AI service.") from error
         except anthropic.APIStatusError as error:
+            self.book(-highest)
             raise AiUnavailable(f"The AI service returned error {error.status_code}.") from error
         except (anthropic.AnthropicError, TypeError) as error:
+            self.book(-highest)
             raise AiUnavailable("Could not reach the AI service. Check the sign-in.") from error
         used = answer["usage"]
-        total = self.spent + self.cost(used["input_tokens"], used["output_tokens"])
-        self.ledger.write_text(json.dumps({"usd": total}))
+        self.book(self.cost(used["input_tokens"], used["output_tokens"]) - highest)
         return answer
 
 
@@ -230,7 +244,8 @@ def from_environment() -> LanguageModel:
         )
     if choice == "paid":
         limit = float(os.environ.get("AI_LIMIT_USD", "0"))
-        return PaidModel(anthropic.Anthropic(), os.environ.get("LLM_MODEL", PAID_MODEL), limit)
+        client = anthropic.Anthropic(max_retries=0)  # a hidden repeat could be billed twice
+        return PaidModel(client, os.environ.get("LLM_MODEL", PAID_MODEL), limit)
     return LanguageModel()
 
 

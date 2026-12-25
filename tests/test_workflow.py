@@ -2,76 +2,23 @@
 
 import json
 import logging
-import os
 import threading
-import uuid
 from datetime import timedelta
 
 import psycopg
 import pytest
+from conftest import READY
 
-from fde_invoice_onboarding.checker import CheckerProcess
 from fde_invoice_onboarding.delivery import MockNetwork
 from fde_invoice_onboarding.generate import OUT, load_answer_key
-from fde_invoice_onboarding.knowledge import Knowledge
 from fde_invoice_onboarding.llm import LanguageModel
 from fde_invoice_onboarding.reader import FileProblem
-from fde_invoice_onboarding.store import Store
 from fde_invoice_onboarding.workflow import (
     MAX_ATTEMPTS,
     Problem,
-    Workflow,
     check_answer,
     put_saved_first,
 )
-
-URL = os.environ.get("DATABASE_URL") or next(
-    (
-        line.partition("=")[2].strip()
-        for line in ((OUT.parents[1] / ".env").read_text().splitlines())
-        if line.startswith("DATABASE_URL=")
-    )
-    if (OUT.parents[1] / ".env").exists()
-    else iter(()),
-    "",
-)
-
-
-def database_works() -> bool:
-    try:
-        psycopg.connect(URL, connect_timeout=2).close()
-        return bool(URL)
-    except psycopg.OperationalError:
-        return False
-
-
-READY = database_works() and (OUT / "build").exists()
-assert READY or not os.environ.get("CI"), "The database tests must not be skipped in CI"
-pytestmark = pytest.mark.skipif(not READY, reason="run `make db` and `make data` first")
-
-
-@pytest.fixture(scope="module")
-def parts():
-    checker = CheckerProcess()
-    yield checker, Knowledge()
-    checker.close()
-
-
-@pytest.fixture
-def flow(tmp_path, parts):
-    """A workflow without AI. This also proves that everything works when AI is down."""
-    schema = f"test_{uuid.uuid4().hex}"
-    with psycopg.connect(URL) as db:
-        db.execute(f"CREATE SCHEMA {schema}")
-    store = Store(URL, schema)
-    store.create_tables()
-    workflow = Workflow(store, LanguageModel(folder=tmp_path), *parts)
-    workflow.network.mood = lambda key, attempt: "fine"
-    workflow.first_wait = 0
-    yield workflow
-    with psycopg.connect(URL) as db:
-        db.execute(f"DROP SCHEMA {schema} CASCADE")
-
 
 KEY = load_answer_key("build", "C01") if READY else {}
 CONTENT = (OUT / "build/C01/export.csv").read_bytes() if READY else b""

@@ -28,5 +28,11 @@ Logs are one JSON line per event. They hold file numbers and counts, never invoi
 **Cause:** another person changed the file, or the button was pressed twice.
 **Do:** load the file again, look at it and repeat the step if it is still needed.
 
+## Also useful
+- **401 or 403:** the key is missing, removed or belongs to another customer. Make a new one with `make key`.
+- **429:** a use limit was reached or AI is busy. The message says how long to wait. The limits are in `access.py`.
+- **A key was lost or shared:** `make remove-key CUSTOMER=... PERSON=...`, then make a new one.
+- **"unexpected error" in the log:** it names the error type and the place in the code, never the contents.
+
 ## If a wrong invoice was delivered
 Do not edit it. Read its events to see who or what set the wrong value. The seller corrects it with a credit note, following their own accountant's advice. Then add the case to the tests.

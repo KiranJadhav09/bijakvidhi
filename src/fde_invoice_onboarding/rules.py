@@ -14,6 +14,12 @@ SCHEMAS = RAW / "ubl-xsd/maindoc"
 SVRL = "{http://purl.oclc.org/dsdl/svrl}"
 
 
+def refuse_doctype(xml: str) -> None:
+    """Without a DOCTYPE, XML cannot define entities that load files or grow without end."""
+    if "<!DOCTYPE" in xml:
+        raise ValueError("DOCTYPE is not allowed in an invoice")
+
+
 @dataclass(frozen=True)
 class Failure:
     rule: str
@@ -30,8 +36,7 @@ class RuleChecker:
         self.sheet = compiler.compile_stylesheet(stylesheet_file=str(rules))
 
     def check(self, xml: str) -> list[Failure]:
-        if "<!DOCTYPE" in xml:
-            raise ValueError("DOCTYPE is not allowed in an invoice")  # blocks XML entity attacks
+        refuse_doctype(xml)
         report = self.sheet.transform_to_string(xdm_node=self.saxon.parse_xml(xml_text=xml))
         return [
             Failure(
@@ -45,6 +50,7 @@ class RuleChecker:
 
     def structure(self, xml: str) -> list[str]:
         """Check element names and order, which the business rules do not cover."""
+        refuse_doctype(xml)
         parser = etree.XMLParser(resolve_entities=False, no_network=True)
         document = etree.fromstring(xml.encode(), parser)
         kind = etree.QName(document).localname

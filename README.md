@@ -4,7 +4,7 @@
 
 Turns a messy invoice export into valid European e-invoices, with a person approving every change.
 
-**Status:** Phase 6 done. The service runs locally: upload, column review, questions, approval, audit trail and a **mock** delivery network. The screens are not built yet. Try it with `make db` and `make demo`.
+**Status:** Phase 7 done. The service runs locally with access keys: upload, column review, questions, approval, audit trail and a **mock** delivery network. The screens are not built yet. Try it with `make db` and `make demo`.
 
 | Result | Source |
 |---|---|
@@ -25,6 +25,7 @@ Turns a messy invoice export into valid European e-invoices, with a person appro
 **What went wrong:** in this test, 8 of 80 invoices passed the official rules but held a wrong fact in the draft. After a fix, a second sealed test had 0 of 80, but the repair agent then made 11 wrong drafts by using a code as a company name. [Full results and worst failures](docs/results.md).
 
 - [Runbook](docs/runbook.md) and [customer handover guide](docs/handover.md)
+- [Security](docs/security.md): threats, attack tests and what is not covered
 - [Plan](docs/plan.md): scope, AI limits and test design
 - [Interview kit](docs/discovery/interview_guide.md)
 - [Sources](docs/sources.md): data and licences
@@ -48,6 +49,6 @@ ollama serve               # keep this running in its own window
 ollama pull qwen3.5:9b     # 7.6 GB, once
 make ai-eval               # about 30 minutes the first time
 ```
-To run the starter app, open Docker Desktop, then use `make db` and `make run`. It opens at http://localhost:8120.
+To run the starter app, open Docker Desktop, then use `make db` and `make run`. It opens at http://localhost:8120. Every customer needs a key: `make key CUSTOMER=acme PERSON=Asha`. In `/docs`, press "Authorize" to enter it.
 
-**There is no login.** Use invented data only. This is not tax or legal advice.
+Use invented data only. This is not tax or legal advice.

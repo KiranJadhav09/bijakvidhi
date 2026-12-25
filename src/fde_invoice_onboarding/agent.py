@@ -5,6 +5,7 @@ it does not repair stays an open question for a person.
 """
 
 import json
+import time
 from dataclasses import dataclass, field
 
 from .fields import FIELDS
@@ -15,6 +16,7 @@ from .repair import CODES, UNIT_MEANINGS, DraftFile, NotAllowed
 from .suggest import MEANINGS, mask
 
 MAX_STEPS = 20
+MAX_SECONDS = 600
 MOST_USES = {"ask_person": 5, "look_up_rule": 3}  # so one tool cannot use up all steps
 SYSTEM = """You repair a draft copy of an accounting export so it can become e-invoices.
 
@@ -126,8 +128,12 @@ def use_tool(name: str, given: dict, file: DraftFile, knowledge: Knowledge, run:
 
 def repair(file: DraftFile, model: LanguageModel, knowledge: Knowledge) -> Run:
     run, last_check, reminded = Run(), None, False
+    started = time.monotonic()
     messages = [{"role": "user", "content": start_message(file)}]
     for _ in range(MAX_STEPS):
+        if time.monotonic() - started > MAX_SECONDS:
+            run.stopped = "reached the time limit"
+            return run
         try:
             reply = model.send(
                 system=SYSTEM,

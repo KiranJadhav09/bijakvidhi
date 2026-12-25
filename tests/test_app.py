@@ -1,10 +1,10 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from fde_invoice_onboarding.app import app, get_workflow
+from fde_invoice_onboarding.app import app, check_key, get_workflow
 from fde_invoice_onboarding.workflow import Problem
 
-BODY = {"person": "Asha", "revision": 1}
+BODY = {"revision": 1}
 
 
 class FakeWorkflow:
@@ -22,6 +22,7 @@ class FakeWorkflow:
 @pytest.fixture
 def client():
     app.dependency_overrides[get_workflow] = FakeWorkflow
+    app.dependency_overrides[check_key] = lambda: "Asha"
     yield TestClient(app)
     app.dependency_overrides.clear()
 
@@ -32,14 +33,14 @@ def test_page_and_health(client):
 
 
 def test_upload_sends_the_file_as_the_body(client):
-    url = "/api/customers/acme/files?name=a.csv&person=Asha"
+    url = "/api/customers/acme/files?name=a.csv"
     assert client.post(url, content=b"A,B\n1,2\n").json()["id"] == 1
 
 
 def test_large_upload_is_stopped(client):
-    url = "/api/customers/acme/files?name=a.csv&person=Asha"
+    url = "/api/customers/acme/files?name=a.csv"
     reply = client.post(url, content=b"x" * 5_000_001)
-    assert (reply.status_code, reply.json()["detail"]) == (422, "The file is larger than 5 MB.")
+    assert (reply.status_code, reply.json()["detail"]) == (413, "The limit is 5 MB.")
 
 
 def test_problem_becomes_a_clear_answer(client):
@@ -48,11 +49,6 @@ def test_problem_becomes_a_clear_answer(client):
     assert (reply.status_code, "Load it again" in reply.json()["detail"]) == (409, True)
 
 
-def test_approval_needs_a_person(client):
-    url = "/api/customers/acme/files/1/approve"
-    assert client.post(url, json={"revision": 1, "invoices": ["1"]}).status_code == 422
-    assert client.post(url, json=BODY | {"person": "", "invoices": ["1"]}).status_code == 422
-
-
 def test_strange_customer_name_is_refused(client):
+    app.dependency_overrides.pop(check_key)
     assert client.get("/api/customers/Acme%20Ltd/files").status_code == 422

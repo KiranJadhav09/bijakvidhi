@@ -10,13 +10,16 @@ import hashlib
 import json
 import logging
 import time
+from contextlib import contextmanager
 from dataclasses import asdict
 from datetime import timedelta
 from decimal import Decimal
+from threading import Lock
 
 import psycopg
 from psycopg.types.json import Jsonb
 
+from .access import allowed
 from .agent import repair
 from .checker import CheckerProcess
 from .convert import Style, Unclear, read_value, to_records
@@ -58,7 +61,24 @@ class Workflow:
         self.knowledge = knowledge or Knowledge()
         self.network = MockNetwork(store)
         self.confidence = load_confidence()
+        self.ai_lock = Lock()
         self.first_wait = 30  # seconds before the second delivery attempt, then twice as long
+
+    @contextmanager
+    def ai_turn(self, customer: str):
+        """Every use of AI goes through here: one at a time, and a limited number of times."""
+        if self.model.model == "none":
+            raise AiUnavailable("AI is switched off.")
+        if not self.ai_lock.acquire(blocking=False):
+            raise Problem("AI is busy with another file. Try again in a few minutes.", 429)
+        try:
+            for who, what in ((customer, "ai"), ("everyone", "ai, all customers")):
+                if not allowed(self.store, who, what):
+                    record("AI limit reached")
+                    raise AiUnavailable("The AI limit is reached.")
+            yield
+        finally:
+            self.ai_lock.release()
 
     # --- Reading ---
 
@@ -109,6 +129,8 @@ class Workflow:
     # --- 1. Upload ---
 
     def upload(self, customer: str, name: str, content: bytes, person: str) -> dict:
+        if not allowed(self.store, customer, "upload"):
+            raise Problem("Too many uploads. Try again in an hour.", 429)
         table = read_table(content, name)
         digest = hashlib.sha256(content).hexdigest()
         with self.store.connect() as db:
@@ -151,7 +173,8 @@ class Workflow:
         else:
             started, spent = time.monotonic(), getattr(self.model, "spent", 0.0)
             try:  # no database lock is held here, because this can take minutes
-                guesses, sure = full_system(table, self.model, self.confidence)
+                with self.ai_turn(customer):
+                    guesses, sure = full_system(table, self.model, self.confidence)
                 ai = "used"
             except AiUnavailable:
                 guesses = sure = match_fuzzy(table)
@@ -193,8 +216,12 @@ class Workflow:
         table = Table(file["headers"], file["rows"])
         draft = DraftFile(table, sure, self.checker, words)
         started, spent = time.monotonic(), getattr(self.model, "spent", 0.0)
-        run = repair(draft, self.model, self.knowledge)
-        if run.unavailable:
+        try:
+            with self.ai_turn(customer):
+                run = repair(draft, self.model, self.knowledge)
+        except AiUnavailable:
+            run = None
+        if not run or run.unavailable:
             raise Problem("AI is not available. You can still fill in the columns yourself.", 503)
         for column, before, after in zip(suggestion["columns"], sure, draft.mapping, strict=True):
             if after.fields != before.fields:
@@ -431,14 +458,16 @@ class Workflow:
 
     # --- 6. Deliver to the mock network ---
 
-    def deliver_due(self, limit: int = 100) -> dict:
-        """Send what is waiting. Two workers can run this at once without sending twice."""
+    def deliver_due(self, customer: str | None = None, limit: int = 100) -> dict:
+        """Send what is waiting, for one customer or for all. Two workers never send twice."""
         count = {"delivered": 0, "waiting": 0, "failed": 0}
         for _ in range(limit):
             with self.store.connect() as db:
                 invoice = db.execute(
                     "SELECT * FROM invoices WHERE state = 'validated' AND next_try <= now() "
-                    "ORDER BY next_try LIMIT 1 FOR UPDATE SKIP LOCKED"
+                    "AND customer = coalesce(%s, customer) "
+                    "ORDER BY next_try LIMIT 1 FOR UPDATE SKIP LOCKED",
+                    (customer,),
                 ).fetchone()
                 if not invoice:
                     break

@@ -75,6 +75,19 @@ CREATE OR REPLACE FUNCTION keep_events() RETURNS trigger LANGUAGE plpgsql AS
     $$ BEGIN RAISE EXCEPTION 'The audit trail cannot be changed'; END $$;
 CREATE OR REPLACE TRIGGER events_are_final BEFORE UPDATE OR DELETE OR TRUNCATE ON events
     EXECUTE FUNCTION keep_events();
+CREATE TABLE IF NOT EXISTS access_keys (
+    fingerprint text PRIMARY KEY,    -- the key itself is never stored
+    customer text NOT NULL,
+    person text NOT NULL,
+    made_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS uses (    -- counts for the use limits
+    who text NOT NULL,
+    what text NOT NULL,
+    used int NOT NULL DEFAULT 1,
+    since timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (who, what)
+);
 -- This table plays the outside network. It is a mock: nothing leaves this computer.
 CREATE TABLE IF NOT EXISTS mock_network (
     key text PRIMARY KEY,

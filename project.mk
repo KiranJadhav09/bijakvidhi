@@ -33,3 +33,14 @@ worker: ## Send approved invoices to the mock network, with repeats
 
 demo: ## Walk one invented customer through every step. Needs `make db`
 	$(RUN) python -m fde_invoice_onboarding.demo
+
+.PHONY: key remove-key
+key: ## Make an access key: make key CUSTOMER=acme PERSON=Asha
+	@$(RUN) python -m fde_invoice_onboarding.access add "$(CUSTOMER)" "$(PERSON)"
+
+remove-key: ## Remove a person's keys: make remove-key CUSTOMER=acme PERSON=Asha
+	@$(RUN) python -m fde_invoice_onboarding.access remove "$(CUSTOMER)" "$(PERSON)"
+
+.PHONY: attacks
+attacks: ## Give files with planted instructions to the local AI. Needs `make db` and `ollama serve`
+	$(RUN) python -m fde_invoice_onboarding.attacks

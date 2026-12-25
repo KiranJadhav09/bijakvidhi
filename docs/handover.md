@@ -9,6 +9,8 @@
 4. **Approve** the invoices you have checked. Only a person can do this.
 5. **Watch the delivery.** An invoice ends as delivered or failed, with the reason.
 
+Keep your access key like a password. Everything done with it is recorded under your name.
+
 ## Next month
 If the columns are the same, step 2 is done for you. If they changed, you get a warning and check them again.
 

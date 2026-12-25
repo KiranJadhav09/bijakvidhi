@@ -2,16 +2,24 @@
 
 import csv
 import io
+import re
 import zipfile
 from dataclasses import dataclass
 from datetime import date, datetime
 
-from openpyxl import load_workbook
+from openpyxl import DEFUSEDXML, load_workbook
 
 MAX_BYTES = 5_000_000
 MAX_UNZIPPED = 50_000_000
 MAX_ROWS = 10_000
 MAX_COLUMNS = 200
+MAX_CELL = 1_000
+# Characters that XML does not allow, and marks that show text in a different order than it is.
+HIDDEN = re.compile(
+    "[^\t\n\r\x20-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]|[\u202a-\u202e\u2066-\u2069]"
+)
+if not DEFUSEDXML:
+    raise ImportError("Install defusedxml, so Excel files cannot use harmful XML.")
 
 
 class FileProblem(ValueError):
@@ -46,6 +54,11 @@ def read_table(content: bytes, filename: str) -> Table:
     for number, row in enumerate(rows[1:], start=2):
         if len(row) != len(headers):
             raise FileProblem(f"Row {number} has {len(row)} cells, but there are {len(headers)}.")
+    for number, row in enumerate(rows, start=1):
+        if any(len(cell) > MAX_CELL for cell in row):
+            raise FileProblem(f"Row {number} has a cell with more than {MAX_CELL:,} characters.")
+        if any(HIDDEN.search(cell) for cell in row):
+            raise FileProblem(f"Row {number} has a hidden control character. Remove it first.")
     return Table(headers, rows[1:])
 
 
@@ -73,7 +86,9 @@ def read_xlsx(content: bytes) -> list[list[str]]:
         # data_only reads saved values. Formulas are never run.
         book = load_workbook(io.BytesIO(content), read_only=True, data_only=True)
         rows = []
-        for row in book.worksheets[0].iter_rows(max_col=MAX_COLUMNS + 1, values_only=True):
+        sheet = next(s for s in book.worksheets if s.sheet_state == "visible")
+        sheet.reset_dimensions()  # the size written in the file can be wrong and hide rows
+        for row in sheet.iter_rows(max_col=MAX_COLUMNS + 1, values_only=True):
             rows.append([cell_text(cell) for cell in row])
             if len(rows) > MAX_ROWS + 1:
                 break
