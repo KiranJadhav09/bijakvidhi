@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BijakVidhi preview B</title>
+<style>
+@font-face{font-family:Archivo;src:url(fonts/Archivo.woff2);font-weight:400 800;font-stretch:75% 125%}
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#101114);--ink:light-dark(#111216,#f0f1f4);--soft:light-dark(#575a63,#a9adb8);
+--blue:light-dark(#1d3fe0,#2946d8);--link:light-dark(#1d3fe0,#9db0ff);--line:light-dark(#d5d7de,#33363f);
+--paper:light-dark(#fff,#1a1c21);
+--pass:light-dark(#17693a,#7ed39c);--review:light-dark(#8a5200,#f2bd63);--fail:light-dark(#b3201a,#ff9a90)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:auto;padding:0 max(4vw,16px)}
+.top{background:var(--blue);color:#fff;padding-bottom:210px}
+header{display:flex;flex-wrap:wrap;gap:0 28px;align-items:center;padding-block:14px}
+header a{color:#fff;text-decoration:none;padding:11px 0}
+header nav{display:flex;gap:24px;margin-left:auto}
+.brand{font-weight:800;font-size:20px}
+.pitch{display:grid;grid-template-columns:1.25fr 1fr;gap:24px 56px;align-items:end;padding-top:clamp(24px,4vw,52px)}
+h1{font-weight:800;font-size:clamp(38px,5.6vw,68px);line-height:1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.pitch p{margin:0 0 20px;font-size:18px}
+.button{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:8px;background:#fff;color:#1432c4;font-weight:700;text-decoration:none}
+:focus-visible{outline:3px solid #f2bd63;outline-offset:3px}
+.bench{margin-top:-160px;position:relative}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px #0b124033;overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.bar strong{margin-right:auto}
+.switch{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.switch button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border:0;background:none;color:inherit;cursor:pointer}
+.switch button[aria-pressed=true]{background:var(--blue);color:#fff}
+.heads,.row{display:grid;grid-template-columns:1fr 1.15fr 1.25fr;gap:0 64px;padding:0 20px}
+.heads{font-weight:700;padding-block:14px 6px}
+.row{position:relative;padding-block:6px;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.cell{border:1.5px solid var(--line);border-radius:8px;padding:9px 14px;position:relative;background:var(--paper)}
+.cell span{display:block;font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.cell b{font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}
+.cell+.cell::before{content:"";position:absolute;right:calc(100% + 1.5px);top:50%;width:65px;border-top:2px solid var(--line)}
+.row[aria-pressed=true] .cell,.row[aria-pressed=true] .cell::before{border-color:var(--link)}
+.pass{color:var(--pass)}.review{color:var(--review)}.fail{color:var(--fail)}
+.cell b.pass,.cell b.review,.cell b.fail{font-size:16px}
+.row.fail-row .cell:last-child,.row.fail-row .cell:last-child::before{border-color:var(--fail)}
+.why{margin:10px 20px 20px;padding:16px 18px;border-radius:8px;background:color-mix(in srgb,var(--blue) 9%,var(--paper));min-height:84px}
+.note{font-size:14px;color:var(--soft);margin:14px 0 0}
+.results{padding-block:72px 56px}
+h2{font-weight:800;font-size:clamp(28px,3.4vw,40px);line-height:1.05;margin:0 0 28px}
+.stat{display:grid;grid-template-columns:minmax(0,17ch) 1fr;gap:4px 24px;align-items:center;margin-bottom:22px}
+.stat strong{font-size:18px}
+.track{height:34px;background:color-mix(in srgb,var(--ink) 9%,transparent);border-radius:4px;position:relative}
+.track i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.stat p{grid-column:2;margin:0;color:var(--soft)}
+.stat p b{color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:24px 0 44px;font-size:14px;color:var(--soft)}
+@media(max-width:760px){
+header nav{margin-left:0;gap:20px}
+.pitch,.stat{grid-template-columns:1fr}.stat p{grid-column:1}
+.heads{display:none}
+.row{grid-template-columns:1fr;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.cell+.cell::before{right:auto;left:22px;top:auto;bottom:calc(100% + 1.5px);width:0;height:17px;border-top:0;border-left:2px solid var(--line)}
+.why{margin-inline:16px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<header><a class="brand" href="#">BijakVidhi</a><nav><a href="#results">Results</a><a href="#bench">How it works</a><a href="#results">Case study</a></nav></header>
+<div class="pitch">
+<h1>Which column is the total?</h1>
+<div><p>Every accounting system names it differently. European e-invoices accept one form only. BijakVidhi matches the columns, checks the official rules, and asks a person when it isn't sure.</p>
+<a class="button" href="#bench">Try the two-minute demo</a></div>
+</div></div></div>
+<main>
+<section class="wrap bench" id="bench" aria-label="One invoice, from export to official rules">
+<div class="panel">
+<div class="bar"><strong>Invoice INV-2026-0351</strong><span id="status"></span>
+<div class="switch"><button id="s0">As exported</button><button id="s1">After one answer</button></div></div>
+<div class="heads"><div>Column in the export</div><div>Field on the invoice</div><div>Official rule</div></div>
+<div id="rows"></div>
+<div class="why" id="why" aria-live="polite"></div>
+</div>
+<p class="note">A practice invoice from an invented German customer. Choose a row to see what happened to it.</p>
+</section>
+<section class="wrap results" id="results">
+<h2>What it got right and wrong on invented customers it had not seen</h2>
+<div class="stat"><strong>Columns accepted</strong><div class="track"><i style="width:78%"></i></div><p><b>78%</b> without review. 1.1% of those were wrong, just over the 1% target.</p></div>
+<div class="stat"><strong>Invoices right</strong><div class="track"><i style="width:98.75%"></i></div><p><b>79 of 80</b> after a simulated person answered 89 questions.</p></div>
+<div class="stat"><strong>Repairs finished</strong><div class="track"><i style="width:55%"></i></div><p><b>66 of 120</b> by the agent. It also made 11 wrong drafts, so a person must confirm each one.</p></div>
+</section>
+</main>
+<footer><div class="wrap">Preview B. All customers are invented and delivery is a mock. Not tax or legal advice.</div></footer>
+<script>
+{
+const rows=[
+['rechnungsnummer_a + _b','INV-2026 + 0351','Invoice number','INV-2026-0351','BR-02: an invoice needs a number','The number was split over two columns. The program joined them.'],
+['datum','20/04/2026','Issue date','2026-04-20','BR-03: an invoice needs an issue date','Other invoices in this file write the date as 04.11.2026. This one uses slashes, and 20 can only be the day, so the program changed the format safely.'],
+['kunde','Granit Demo Services 86','Buyer name','Granit Demo Services 86','BR-07: an invoice needs a buyer name','“Kunde” is German for customer. The value was not changed.'],
+['gesamtbetrag','2203,69','Total with VAT','2,203.69','BR-CO-15: net + VAT = total','1,817.49 + 345.20 is 2,162.69, but the export says 2,203.69. The program never decides which is right. It asks a person.']];
+const $=s=>document.querySelector(s);let fixed=false,at=3;
+function show(){
+  $('#rows').innerHTML=rows.map((r,i)=>{const bad=i==3&&!fixed;
+   return `<button class="row${bad?' fail-row':''}" aria-pressed="${i==at}"><div class="cell"><span>${r[0]}</span><b>${r[1]}</b></div><div class="cell"><span>${r[2]}</span><b>${i==3&&fixed?'2,162.69':r[3]}</b></div><div class="cell"><span>${r[4]}</span><b class="${bad?'fail':'pass'}">${bad?'✕ Not met':'✓ Met'}</b></div></button>`}).join('');
+  [...$('#rows').children].forEach((b,i)=>b.onclick=()=>{at=i;show();$('#rows').children[i].focus()});
+  $('#why').textContent=at==3&&fixed?'A person answered 2,162.69. The audit trail keeps the old value, the new value and who changed it.':rows[at][5];
+  $('#status').innerHTML=fixed?'<b class="pass">✓ Rules met, ready for approval</b>':'<b class="review">? 1 question for a person</b>';
+  $('#s0').setAttribute('aria-pressed',!fixed);$('#s1').setAttribute('aria-pressed',fixed);
+}
+$('#s0').onclick=()=>{fixed=false;at=3;show()};$('#s1').onclick=()=>{fixed=true;at=3;show()};show();
+}
+</script>
+</body>
+</html>
