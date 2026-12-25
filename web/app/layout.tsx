@@ -27,7 +27,8 @@ export default function Layout({ children }: { children: ReactNode }) {
         <footer className="mt-16 border-t border-line py-8 text-sm text-soft">
           <p className="wrap">
             A portfolio project. All customers are invented, delivery is a mock and the demo is a recorded run.
-            Not tax or legal advice.
+            Not tax or legal advice.{' '}
+            <a className="underline underline-offset-4" href="/licences.txt">Sources and licences</a>
           </p>
         </footer>
       </body>

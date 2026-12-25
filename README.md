@@ -26,6 +26,7 @@ Turns a messy invoice export into valid European e-invoices, with a person appro
 
 - [Runbook](docs/runbook.md) and [customer handover guide](docs/handover.md)
 - [Security](docs/security.md): threats, attack tests and what is not covered
+- [Deployment](docs/deployment.md): hosting choice, terms and steps
 - [Plan](docs/plan.md): scope, AI limits and test design
 - [Interview kit](docs/discovery/interview_guide.md)
 - [Sources](docs/sources.md): data and licences
