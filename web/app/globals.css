@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+
+/* Every colour is one pair: light, dark. The browser picks by the system setting. */
+@theme {
+  --color-page: light-dark(#ffffff, #0d1416);
+  --color-ink: light-dark(#14161a, #e8eeee);
+  --color-soft: light-dark(#565d63, #a3b0b2);
+  --color-line: light-dark(#cfd4d6, #2b383b);
+  --color-sheet: light-dark(#eef3f3, #142023);
+  --color-teal: light-dark(#0b5d63, #6cc5c9);
+  --color-on-teal: light-dark(#ffffff, #0d1416);
+  --color-pass: light-dark(#1c6b3a, #7fd09a);
+  --color-review: light-dark(#8a5200, #f2bd63);
+  --color-fail: light-dark(#a8261c, #ff9d90);
+  --font-serif: var(--font-caslon), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+@layer base {
+  html { color-scheme: light dark; scroll-behavior: smooth; }
+  body { @apply bg-page text-ink font-sans text-base leading-relaxed; overflow-x: clip; }
+  h1, h2, h3 { @apply font-serif font-normal; text-wrap: balance; }
+  h1 { @apply text-[clamp(34px,5vw,56px)] leading-[1.08]; }
+  h2 { @apply text-[clamp(26px,3vw,34px)] leading-tight; }
+  h3 { @apply text-xl leading-snug; }
+  a:not([class]) { @apply text-teal underline underline-offset-4; }
+  :focus-visible { outline: 3px solid var(--color-teal); outline-offset: 3px; }
+  ::selection { background: var(--color-teal); color: var(--color-on-teal); }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; opacity: 0.45; }
+}
+
+@utility wrap { @apply mx-auto w-full max-w-[1160px] px-[max(5vw,16px)]; }
+@utility btn {
+  @apply inline-flex min-h-[46px] items-center justify-center rounded-[3px] border border-teal bg-teal px-[22px] py-2 font-semibold text-on-teal no-underline;
+}
+@utility btn-plain {
+  @apply inline-flex min-h-[46px] items-center justify-center rounded-[3px] border border-teal px-[22px] py-2 font-semibold text-teal no-underline;
+}
+@utility num { font-variant-numeric: tabular-nums; }
+
+/* The only motion on the site: a thread is drawn from the column to the field to the rule. */
+.thread { fill: none; stroke: var(--color-teal); stroke-width: 1.5; stroke-dasharray: 1; animation: draw 0.9s ease-out both; }
+.thread.bad { stroke: var(--color-fail); stroke-width: 2.5; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .thread { animation: none; }
+  html { scroll-behavior: auto; }
+}

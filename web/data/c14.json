@@ -1,0 +1,2788 @@
+{
+ "id": "c14",
+ "seller": "Blauw Demo Supply 32",
+ "country": "BE",
+ "language": "nl",
+ "rows": 26,
+ "columns": [
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "tax_rate"
+   ],
+   "header": "btw",
+   "source": "AI",
+   "samples": [
+    "21",
+    "0",
+    "6"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "total_gross"
+   ],
+   "header": "totaalbedrag",
+   "source": "known name",
+   "samples": [
+    "30255,11",
+    "116713,10",
+    "9815,54"
+   ]
+  },
+  {
+   "part": null,
+   "sure": false,
+   "fields": [],
+   "header": "magazijn",
+   "source": "AI",
+   "samples": [
+    "X23",
+    "X22",
+    "X11"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "currency"
+   ],
+   "header": "valutacode",
+   "source": "known name",
+   "samples": [
+    "EUR"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "invoice_number"
+   ],
+   "header": "factuurnr",
+   "source": "known name",
+   "samples": [
+    "INV-2026-0577",
+    "INV-2026-0578",
+    "INV-2026-0579"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "seller_vat"
+   ],
+   "header": "btw_nr_leverancier",
+   "source": "known name",
+   "samples": [
+    "BE0000003137",
+    "0000003137"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "total_net"
+   ],
+   "header": "nettobedrag",
+   "source": "known name",
+   "samples": [
+    "25004,22",
+    "116713,10",
+    "9815,54"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "tax_category"
+   ],
+   "header": "btw_code",
+   "source": "known name",
+   "samples": [
+    "X9",
+    "S",
+    "E"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "unit_price"
+   ],
+   "header": "eenheidsprijs",
+   "source": "known name",
+   "samples": [
+    "47,82",
+    "1600",
+    "35,00"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "iban"
+   ],
+   "header": "bankrekening",
+   "source": "known name",
+   "samples": [
+    "BE00871700502255"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "seller_name"
+   ],
+   "header": "verkoper",
+   "source": "known name",
+   "samples": [
+    "Blauw Demo Supply 32"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "seller_street"
+   ],
+   "header": "adres_leverancier",
+   "source": "known name",
+   "samples": [
+    "Teststraat 199"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "buyer_postcode"
+   ],
+   "header": "postcode_klant",
+   "source": "known name",
+   "samples": [
+    "3000",
+    "8000",
+    "9000"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "line_id"
+   ],
+   "header": "regel",
+   "source": "known name",
+   "samples": [
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "quantity"
+   ],
+   "header": "aantal",
+   "source": "known name",
+   "samples": [
+    "21",
+    "15",
+    "30"
+   ]
+  },
+  {
+   "part": null,
+   "sure": false,
+   "fields": [],
+   "header": "leverdatum",
+   "source": "AI",
+   "samples": [
+    "X2",
+    "X23",
+    "X14"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "total_tax"
+   ],
+   "header": "btw_bedrag",
+   "source": "known name",
+   "samples": [
+    "5250,89",
+    "0,00",
+    "1792,13"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "issue_date"
+   ],
+   "header": "factuurdatum",
+   "source": "known name",
+   "samples": [
+    "20261106",
+    "20260812",
+    "20260506"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "item_name"
+   ],
+   "header": "omschrijving",
+   "source": "known name",
+   "samples": [
+    "Tastatur Deutsch",
+    "Abnahme der rotbraunen Fassung 50 %",
+    "KOFFIE 3.5 KG BLIK STAND"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "seller_city"
+   ],
+   "header": "stad_verkoper",
+   "source": "known name",
+   "samples": [
+    "Brugge"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "buyer_street"
+   ],
+   "header": "adres_klant",
+   "source": "known name",
+   "samples": [
+    "Teststraat 39",
+    "Teststraat 184",
+    "Teststraat 155"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "exemption_reason"
+   ],
+   "header": "btw_vrijstelling",
+   "source": "known name",
+   "samples": [
+    "Exempt from VAT (test data)"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "buyer_name"
+   ],
+   "header": "klantnaam",
+   "source": "known name",
+   "samples": [
+    "Heron Demo Trading 90",
+    "Granit Demo Trading 93",
+    "Ember Demo Trading 70"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "seller_postcode"
+   ],
+   "header": "postcode_leverancier",
+   "source": "known name",
+   "samples": [
+    "8000"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "buyer_city"
+   ],
+   "header": "stad_klant",
+   "source": "known name",
+   "samples": [
+    "Leuven",
+    "Brugge",
+    "Gent"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "unit"
+   ],
+   "header": "meeteenheid",
+   "source": "known name",
+   "samples": [
+    "pcs",
+    "stuks",
+    "dagen"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "due_date"
+   ],
+   "header": "vervaldag",
+   "source": "known name",
+   "samples": [
+    "20261206",
+    "20261011",
+    "20260705"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "line_net"
+   ],
+   "header": "regeltotaal",
+   "source": "known name",
+   "samples": [
+    "1004,22",
+    "24000,00",
+    "1050,00"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "item_code"
+   ],
+   "header": "artikelcode",
+   "source": "known name",
+   "samples": [
+    "A8674",
+    "A1649",
+    "A2146"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "type_code"
+   ],
+   "header": "documenttype",
+   "source": "known name",
+   "samples": [
+    "Factuur"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "seller_country"
+   ],
+   "header": "land_verkoper",
+   "source": "known name",
+   "samples": [
+    "BE"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "buyer_country"
+   ],
+   "header": "land_klant",
+   "source": "known name",
+   "samples": [
+    "BE"
+   ]
+  },
+  {
+   "part": null,
+   "sure": true,
+   "fields": [
+    "buyer_vat"
+   ],
+   "header": "btw_nr_klant",
+   "source": "known name",
+   "samples": [
+    "BE0000006604",
+    "BE0000009418",
+    "0000002691"
+   ]
+  }
+ ],
+ "seconds": 70.3,
+ "steps": [
+  {
+   "tool": "translate_word",
+   "input": {
+    "field": "type_code",
+    "word": "Factuur",
+    "code": "380"
+   },
+   "output": {
+    "done": true,
+    "open_problems": [
+     {
+      "kind": "unknown tax code",
+      "field": "tax_category",
+      "value": "X9",
+      "times": 2
+     },
+     {
+      "kind": "unknown unit",
+      "field": "unit",
+      "value": "dagen",
+      "times": 5
+     },
+     {
+      "kind": "unknown unit",
+      "field": "unit",
+      "value": "stuks",
+      "times": 18
+     }
+    ],
+    "columns_without_a_field": [
+     {
+      "column": 2,
+      "name": "magazijn"
+     },
+     {
+      "column": 15,
+      "name": "leverdatum"
+     }
+    ]
+   },
+   "refused": false
+  },
+  {
+   "tool": "translate_word",
+   "input": {
+    "field": "unit",
+    "word": "dagen",
+    "code": "DAY"
+   },
+   "output": {
+    "done": true,
+    "open_problems": [
+     {
+      "kind": "unknown tax code",
+      "field": "tax_category",
+      "value": "X9",
+      "times": 2
+     },
+     {
+      "kind": "unknown unit",
+      "field": "unit",
+      "value": "stuks",
+      "times": 18
+     }
+    ],
+    "columns_without_a_field": [
+     {
+      "column": 2,
+      "name": "magazijn"
+     },
+     {
+      "column": 15,
+      "name": "leverdatum"
+     }
+    ]
+   },
+   "refused": false
+  },
+  {
+   "tool": "translate_word",
+   "input": {
+    "field": "unit",
+    "word": "stuks",
+    "code": "C62"
+   },
+   "output": {
+    "done": true,
+    "open_problems": [
+     {
+      "kind": "unknown tax code",
+      "field": "tax_category",
+      "value": "X9",
+      "times": 2
+     },
+     {
+      "kind": "wrong total",
+      "field": "total_gross",
+      "value": "99999.99",
+      "times": 1
+     }
+    ],
+    "columns_without_a_field": [
+     {
+      "column": 2,
+      "name": "magazijn"
+     },
+     {
+      "column": 15,
+      "name": "leverdatum"
+     }
+    ]
+   },
+   "refused": false
+  },
+  {
+   "tool": "look_up_rule",
+   "input": {
+    "rule": "BR-07"
+   },
+   "output": "An Invoice shall contain the Buyer name (BT-44).",
+   "refused": false
+  },
+  {
+   "tool": "ask_person",
+   "input": {
+    "question": "What is the correct value for the total_gross field?"
+   },
+   "output": "The question was saved. Continue with other work or stop.",
+   "refused": false
+  }
+ ],
+ "agent_stopped": "finished",
+ "agent_summary": "The remaining open problems are:\n- unknown tax code \"X9\" (2 times)\n- wrong total_gross value \"99999.99\" (1 time)\n\nI need to ask the person about the tax code and the total_gross value.",
+ "agent_questions": [
+  "What is the correct value for the total_gross field?"
+ ],
+ "after_agent": [
+  {
+   "header": "btw",
+   "fields": [
+    "tax_rate"
+   ],
+   "source": "AI"
+  },
+  {
+   "header": "totaalbedrag",
+   "fields": [
+    "total_gross"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "magazijn",
+   "fields": [],
+   "source": "AI"
+  },
+  {
+   "header": "valutacode",
+   "fields": [
+    "currency"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "factuurnr",
+   "fields": [
+    "invoice_number"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "btw_nr_leverancier",
+   "fields": [
+    "seller_vat"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "nettobedrag",
+   "fields": [
+    "total_net"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "btw_code",
+   "fields": [
+    "tax_category"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "eenheidsprijs",
+   "fields": [
+    "unit_price"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "bankrekening",
+   "fields": [
+    "iban"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "verkoper",
+   "fields": [
+    "seller_name"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "adres_leverancier",
+   "fields": [
+    "seller_street"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "postcode_klant",
+   "fields": [
+    "buyer_postcode"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "regel",
+   "fields": [
+    "line_id"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "aantal",
+   "fields": [
+    "quantity"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "leverdatum",
+   "fields": [],
+   "source": "AI"
+  },
+  {
+   "header": "btw_bedrag",
+   "fields": [
+    "total_tax"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "factuurdatum",
+   "fields": [
+    "issue_date"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "omschrijving",
+   "fields": [
+    "item_name"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "stad_verkoper",
+   "fields": [
+    "seller_city"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "adres_klant",
+   "fields": [
+    "buyer_street"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "btw_vrijstelling",
+   "fields": [
+    "exemption_reason"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "klantnaam",
+   "fields": [
+    "buyer_name"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "postcode_leverancier",
+   "fields": [
+    "seller_postcode"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "stad_klant",
+   "fields": [
+    "buyer_city"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "meeteenheid",
+   "fields": [
+    "unit"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "vervaldag",
+   "fields": [
+    "due_date"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "regeltotaal",
+   "fields": [
+    "line_net"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "artikelcode",
+   "fields": [
+    "item_code"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "documenttype",
+   "fields": [
+    "type_code"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "land_verkoper",
+   "fields": [
+    "seller_country"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "land_klant",
+   "fields": [
+    "buyer_country"
+   ],
+   "source": "known name"
+  },
+  {
+   "header": "btw_nr_klant",
+   "fields": [
+    "buyer_vat"
+   ],
+   "source": "known name"
+  }
+ ],
+ "words": [
+  {
+   "code": "380",
+   "word": "Factuur",
+   "field": "type_code",
+   "by": "AI"
+  },
+  {
+   "code": "DAY",
+   "word": "dagen",
+   "field": "unit",
+   "by": "AI"
+  },
+  {
+   "code": "C62",
+   "word": "stuks",
+   "field": "unit",
+   "by": "AI"
+  }
+ ],
+ "corrected_by_person": [],
+ "first_check": [
+  {
+   "id": 17,
+   "number": "INV-2026-0577",
+   "state": "needs review",
+   "issues": [
+    {
+     "kind": "repaired format",
+     "line": "1",
+     "safe": true,
+     "field": "unit",
+     "before": "pcs",
+     "column": "meeteenheid",
+     "invoice": "INV-2026-0577",
+     "message": "“pcs” will be written as C62.",
+     "suggestion": "C62"
+    },
+    {
+     "kind": "unknown tax code",
+     "line": "1",
+     "safe": false,
+     "field": "tax_category",
+     "before": "X9",
+     "column": "btw_code",
+     "invoice": "INV-2026-0577",
+     "message": "What VAT treatment does the code “X9” mean?",
+     "suggestion": ""
+    }
+   ],
+   "facts": null,
+   "approved_by": null,
+   "attempts": 0,
+   "receipt": null,
+   "last_error": "",
+   "rejected": false
+  },
+  {
+   "id": 18,
+   "number": "INV-2026-0578",
+   "state": "needs review",
+   "issues": [
+    {
+     "kind": "repaired format",
+     "line": "4",
+     "safe": true,
+     "field": "unit",
+     "before": "pcs",
+     "column": "meeteenheid",
+     "invoice": "INV-2026-0578",
+     "message": "“pcs” will be written as C62.",
+     "suggestion": "C62"
+    }
+   ],
+   "facts": {
+    "iban": "BE00871700502255",
+    "buyer": {
+     "vat": "BE0000009418",
+     "city": "Brugge",
+     "name": "Granit Demo Trading 93",
+     "street": "Teststraat 184",
+     "country": "BE",
+     "postcode": "8000"
+    },
+    "lines": [
+     {
+      "id": "1",
+      "code": "A2146",
+      "name": "KOFFIE 3.5 KG BLIK STAND",
+      "unit": "C62",
+      "price": "35.00",
+      "quantity": "30",
+      "tax_rate": "0",
+      "tax_category": "E"
+     },
+     {
+      "id": "2",
+      "code": "A6779",
+      "name": "Grundpreis Netz",
+      "unit": "C62",
+      "price": "29.51",
+      "quantity": "10",
+      "tax_rate": "0",
+      "tax_category": "E"
+     },
+     {
+      "id": "3",
+      "code": "A2620",
+      "name": "Vård enligt avtal",
+      "unit": "DAY",
+      "price": "2825",
+      "quantity": "40",
+      "tax_rate": "0",
+      "tax_category": "E"
+     },
+     {
+      "id": "4",
+      "code": "A7205",
+      "name": "Drivmedel",
+      "unit": "C62",
+      "price": "64",
+      "quantity": "37",
+      "tax_rate": "0",
+      "tax_category": "E"
+     }
+    ],
+    "number": "INV-2026-0578",
+    "seller": {
+     "vat": "BE0000003137",
+     "city": "Brugge",
+     "name": "Blauw Demo Supply 32",
+     "street": "Teststraat 199",
+     "country": "BE",
+     "postcode": "8000"
+    },
+    "currency": "EUR",
+    "due_date": "2026-10-11",
+    "total_net": "116713.10",
+    "total_tax": "0.00",
+    "type_code": "380",
+    "issue_date": "2026-08-12",
+    "total_gross": "116713.10",
+    "buyer_reference": "",
+    "order_reference": "",
+    "exemption_reason": "Exempt from VAT (test data)"
+   },
+   "approved_by": null,
+   "attempts": 0,
+   "receipt": null,
+   "last_error": "",
+   "rejected": false
+  },
+  {
+   "id": 19,
+   "number": "INV-2026-0579",
+   "state": "needs review",
+   "issues": [
+    {
+     "kind": "duplicate row",
+     "line": "",
+     "safe": true,
+     "field": "",
+     "before": "",
+     "column": "",
+     "invoice": "INV-2026-0579",
+     "message": "1 identical row(s) will be left out.",
+     "suggestion": ""
+    },
+    {
+     "kind": "repaired format",
+     "line": "",
+     "safe": true,
+     "field": "buyer_vat",
+     "before": "0000002691",
+     "column": "btw_nr_klant",
+     "invoice": "INV-2026-0579",
+     "message": "“0000002691” will be written as BE0000002691.",
+     "suggestion": "BE0000002691"
+    }
+   ],
+   "facts": {
+    "iban": "BE00871700502255",
+    "buyer": {
+     "vat": "BE0000002691",
+     "city": "Brugge",
+     "name": "Ember Demo Trading 70",
+     "street": "Teststraat 155",
+     "country": "BE",
+     "postcode": "8000"
+    },
+    "lines": [
+     {
+      "id": "1",
+      "code": "A6869",
+      "name": "BLOCKNOTE A5",
+      "unit": "C62",
+      "price": "4.79",
+      "quantity": "17",
+      "tax_rate": "0",
+      "tax_category": "E"
+     },
+     {
+      "id": "2",
+      "code": "A6054",
+      "name": "Grundpreis Gas",
+      "unit": "DAY",
+      "price": "0.1299",
+      "quantity": "17",
+      "tax_rate": "0",
+      "tax_category": "E"
+     },
+     {
+      "id": "3",
+      "code": "A1678",
+      "name": "Messstellenbetrieb Netz",
+      "unit": "C62",
+      "price": "17.73",
+      "quantity": "30",
+      "tax_rate": "0",
+      "tax_category": "E"
+     },
+     {
+      "id": "4",
+      "code": "A7669",
+      "name": "Guarantee",
+      "unit": "C62",
+      "price": "400",
+      "quantity": "23",
+      "tax_rate": "0",
+      "tax_category": "E"
+     }
+    ],
+    "number": "INV-2026-0579",
+    "seller": {
+     "vat": "BE0000003137",
+     "city": "Brugge",
+     "name": "Blauw Demo Supply 32",
+     "street": "Teststraat 199",
+     "country": "BE",
+     "postcode": "8000"
+    },
+    "currency": "EUR",
+    "due_date": "2026-07-05",
+    "total_net": "9815.54",
+    "total_tax": "0.00",
+    "type_code": "380",
+    "issue_date": "2026-05-06",
+    "total_gross": "9815.54",
+    "buyer_reference": "",
+    "order_reference": "",
+    "exemption_reason": "Exempt from VAT (test data)"
+   },
+   "approved_by": null,
+   "attempts": 0,
+   "receipt": null,
+   "last_error": "",
+   "rejected": false
+  },
+  {
+   "id": 20,
+   "number": "INV-2026-0580",
+   "state": "needs review",
+   "issues": [
+    {
+     "kind": "wrong total",
+     "line": "",
+     "safe": false,
+     "field": "total_gross",
+     "before": "10345.08",
+     "column": "totaalbedrag",
+     "invoice": "INV-2026-0580",
+     "message": "The file says 10345.08, but the lines add up to 10326.08. Which is right?",
+     "suggestion": "10326.08"
+    }
+   ],
+   "facts": {
+    "iban": "BE00871700502255",
+    "buyer": {
+     "vat": "BE0000004563",
+     "city": "Brugge",
+     "name": "Fjord Demo Supply 91",
+     "street": "Teststraat 171",
+     "country": "BE",
+     "postcode": "8000"
+    },
+    "lines": [
+     {
+      "id": "1",
+      "code": "A5502",
+      "name": "Montering",
+      "unit": "C62",
+      "price": "500",
+      "quantity": "15",
+      "tax_rate": "21",
+      "tax_category": "S"
+     },
+     {
+      "id": "2",
+      "code": "A1809",
+      "name": "Räntekostnad",
+      "unit": "DAY",
+      "price": "4.9715",
+      "quantity": "37",
+      "tax_rate": "21",
+      "tax_category": "S"
+     },
+     {
+      "id": "3",
+      "code": "A5862",
+      "name": "Prenumeration",
+      "unit": "C62",
+      "price": "50",
+      "quantity": "17",
+      "tax_rate": "21",
+      "tax_category": "S"
+     }
+    ],
+    "number": "INV-2026-0580",
+    "seller": {
+     "vat": "BE0000003137",
+     "city": "Brugge",
+     "name": "Blauw Demo Supply 32",
+     "street": "Teststraat 199",
+     "country": "BE",
+     "postcode": "8000"
+    },
+    "currency": "EUR",
+    "due_date": "2026-10-12",
+    "total_net": "8533.95",
+    "total_tax": "1792.13",
+    "type_code": "380",
+    "issue_date": "2026-08-13",
+    "total_gross": "10326.08",
+    "buyer_reference": "",
+    "order_reference": "",
+    "exemption_reason": ""
+   },
+   "approved_by": null,
+   "attempts": 0,
+   "receipt": null,
+   "last_error": "",
+   "rejected": false
+  },
+  {
+   "id": 21,
+   "number": "INV-2026-0581",
+   "state": "needs review",
+   "issues": [
+    {
+     "kind": "repaired format",
+     "line": "",
+     "safe": true,
+     "field": "seller_vat",
+     "before": "0000003137",
+     "column": "btw_nr_leverancier",
+     "invoice": "INV-2026-0581",
+     "message": "“0000003137” will be written as BE0000003137.",
+     "suggestion": "BE0000003137"
+    }
+   ],
+   "facts": {
+    "iban": "BE00871700502255",
+    "buyer": {
+     "vat": "BE0000001040",
+     "city": "Brugge",
+     "name": "Indigo Demo Parts 27",
+     "street": "Teststraat 58",
+     "country": "BE",
+     "postcode": "8000"
+    },
+    "lines": [
+     {
+      "id": "1",
+      "code": "A6336",
+      "name": "Raumkosten",
+      "unit": "DAY",
+      "price": "300",
+      "quantity": "6",
+      "tax_rate": "21",
+      "tax_category": "S"
+     },
+     {
+      "id": "2",
+      "code": "A4884",
+      "name": "Arbeitspreis Netznutzung",
+      "unit": "C62",
+      "price": "0.01146",
+      "quantity": "16",
+      "tax_rate": "21",
+      "tax_category": "S"
+     },
+     {
+      "id": "3",
+      "code": "A8269",
+      "name": "Bemessungsgrundlage und Umsatzsteuer auf Altteil",
+      "unit": "C62",
+      "price": "100.00",
+      "quantity": "23",
+      "tax_rate": "21",
+      "tax_category": "S"
+     },
+     {
+      "id": "4",
+      "code": "A3062",
+      "name": "Servicegebühren E",
+      "unit": "C62",
+      "price": "386.68",
+      "quantity": "19",
+      "tax_rate": "21",
+      "tax_category": "S"
+     }
+    ],
+    "number": "INV-2026-0581",
+    "seller": {
+     "vat": "BE0000003137",
+     "city": "Brugge",
+     "name": "Blauw Demo Supply 32",
+     "street": "Teststraat 199",
+     "country": "BE",
+     "postcode": "8000"
+    },
+    "currency": "EUR",
+    "due_date": "2026-07-12",
+    "total_net": "11447.10",
+    "total_tax": "2403.89",
+    "type_code": "380",
+    "issue_date": "2026-06-12",
+    "total_gross": "13850.99",
+    "buyer_reference": "",
+    "order_reference": "",
+    "exemption_reason": ""
+   },
+   "approved_by": null,
+   "attempts": 0,
+   "receipt": null,
+   "last_error": "",
+   "rejected": false
+  },
+  {
+   "id": 22,
+   "number": "INV-2026-0582",
+   "state": "needs review",
+   "issues": [
+    {
+     "kind": "repaired format",
+     "line": "",
+     "safe": true,
+     "field": "issue_date",
+     "before": "25/07/2026",
+     "column": "factuurdatum",
+     "invoice": "INV-2026-0582",
+     "message": "“25/07/2026” will be written as 2026-07-25.",
+     "suggestion": "2026-07-25"
+    }
+   ],
+   "facts": {
+    "iban": "BE00871700502255",
+    "buyer": {
+     "vat": "BE0000001107",
+     "city": "Gent",
+     "name": "Granit Demo Supply 96",
+     "street": "Teststraat 180",
+     "country": "BE",
+     "postcode": "9000"
+    },
+    "lines": [
+     {
+      "id": "1",
+      "code": "A7609",
+      "name": "Transport 25 %",
+      "unit": "C62",
+      "price": "400",
+      "quantity": "37",
+      "tax_rate": "0",
+      "tax_category": "E"
+     }
+    ],
+    "number": "INV-2026-0582",
+    "seller": {
+     "vat": "BE0000003137",
+     "city": "Brugge",
+     "name": "Blauw Demo Supply 32",
+     "street": "Teststraat 199",
+     "country": "BE",
+     "postcode": "8000"
+    },
+    "currency": "EUR",
+    "due_date": "2026-08-24",
+    "total_net": "14800.00",
+    "total_tax": "0.00",
+    "type_code": "380",
+    "issue_date": "2026-07-25",
+    "total_gross": "14800.00",
+    "buyer_reference": "",
+    "order_reference": "",
+    "exemption_reason": "Exempt from VAT (test data)"
+   },
+   "approved_by": null,
+   "attempts": 0,
+   "receipt": null,
+   "last_error": "",
+   "rejected": false
+  },
+  {
+   "id": 23,
+   "number": "INV-2026-0583",
+   "state": "needs review",
+   "issues": [
+    {
+     "kind": "repaired format",
+     "line": "",
+     "safe": true,
+     "field": "issue_date",
+     "before": "26/02/2026",
+     "column": "factuurdatum",
+     "invoice": "INV-2026-0583",
+     "message": "“26/02/2026” will be written as 2026-02-26.",
+     "suggestion": "2026-02-26"
+    }
+   ],
+   "facts": {
+    "iban": "BE00871700502255",
+    "buyer": {
+     "vat": "BE0000001959",
+     "city": "Leuven",
+     "name": "Jasper Demo Works 19",
+     "street": "Teststraat 131",
+     "country": "BE",
+     "postcode": "3000"
+    },
+    "lines": [
+     {
+      "id": "1",
+      "code": "A3629",
+      "name": "Service fee",
+      "unit": "C62",
+      "price": "400",
+      "quantity": "39",
+      "tax_rate": "21",
+      "tax_category": "S"
+     },
+     {
+      "id": "2",
+      "code": "A2337",
+      "name": "Produkt 4",
+      "unit": "C62",
+      "price": "32.95",
+      "quantity": "33",
+      "tax_rate": "21",
+      "tax_category": "S"
+     },
+     {
+      "id": "3",
+      "code": "A9293",
+      "name": "Huur Meterdiensten",
+      "unit": "C62",
+      "price": "64.46",
+      "quantity": "29",
+      "tax_rate": "6",
+      "tax_category": "S"
+     },
+     {
+      "id": "4",
+      "code": "A3490",
+      "name": "Huur Schakelinstallaties",
+      "unit": "C62",
+      "price": "190.31",
+      "quantity": "14",
+      "tax_rate": "21",
+      "tax_category": "S"
+     }
+    ],
+    "number": "INV-2026-0583",
+    "seller": {
+     "vat": "BE0000003137",
+     "city": "Brugge",
+     "name": "Blauw Demo Supply 32",
+     "street": "Teststraat 199",
+     "country": "BE",
+     "postcode": "8000"
+    },
+    "currency": "EUR",
+    "due_date": "2026-03-12",
+    "total_net": "21221.03",
+    "total_tax": "4176.01",
+    "type_code": "380",
+    "issue_date": "2026-02-26",
+    "total_gross": "25397.04",
+    "buyer_reference": "",
+    "order_reference": "",
+    "exemption_reason": ""
+   },
+   "approved_by": null,
+   "attempts": 0,
+   "receipt": null,
+   "last_error": "",
+   "rejected": false
+  },
+  {
+   "id": 24,
+   "number": "INV-2026-0584",
+   "state": "needs review",
+   "issues": [
+    {
+     "kind": "unknown tax code",
+     "line": "2",
+     "safe": false,
+     "field": "tax_category",
+     "before": "X9",
+     "column": "btw_code",
+     "invoice": "INV-2026-0584",
+     "message": "What VAT treatment does the code “X9” mean?",
+     "suggestion": ""
+    }
+   ],
+   "facts": null,
+   "approved_by": null,
+   "attempts": 0,
+   "receipt": null,
+   "last_error": "",
+   "rejected": false
+  }
+ ],
+ "answers": [
+  [
+   {
+    "kind": "unknown tax code",
+    "line": "1",
+    "safe": false,
+    "field": "tax_category",
+    "before": "X9",
+    "column": "btw_code",
+    "invoice": "INV-2026-0577",
+    "message": "What VAT treatment does the code “X9” mean?",
+    "suggestion": "",
+    "value": "S",
+    "about": "BR-CO-04"
+   },
+   {
+    "kind": "wrong total",
+    "line": "",
+    "safe": false,
+    "field": "total_gross",
+    "before": "10345.08",
+    "column": "totaalbedrag",
+    "invoice": "INV-2026-0580",
+    "message": "The file says 10345.08, but the lines add up to 10326.08. Which is right?",
+    "suggestion": "10326.08",
+    "value": "10326.08",
+    "about": "BR-CO-15"
+   },
+   {
+    "kind": "unknown tax code",
+    "line": "2",
+    "safe": false,
+    "field": "tax_category",
+    "before": "X9",
+    "column": "btw_code",
+    "invoice": "INV-2026-0584",
+    "message": "What VAT treatment does the code “X9” mean?",
+    "suggestion": "",
+    "value": "S",
+    "about": "BR-CO-04"
+   }
+  ]
+ ],
+ "invoices": [
+  {
+   "id": 17,
+   "number": "INV-2026-0577",
+   "state": "delivered",
+   "issues": [
+    {
+     "kind": "repaired format",
+     "line": "1",
+     "safe": true,
+     "field": "unit",
+     "before": "pcs",
+     "column": "meeteenheid",
+     "invoice": "INV-2026-0577",
+     "message": "“pcs” will be written as C62.",
+     "suggestion": "C62"
+    }
+   ],
+   "facts": {
+    "iban": "BE00871700502255",
+    "buyer": {
+     "vat": "BE0000006604",
+     "city": "Leuven",
+     "name": "Heron Demo Trading 90",
+     "street": "Teststraat 39",
+     "country": "BE",
+     "postcode": "3000"
+    },
+    "lines": [
+     {
+      "id": "1",
+      "code": "A8674",
+      "name": "Tastatur Deutsch",
+      "unit": "C62",
+      "price": "47.82",
+      "quantity": "21",
+      "tax_rate": "21",
+      "tax_category": "S"
+     },
+     {
+      "id": "2",
+      "code": "A1649",
+      "name": "Abnahme der rotbraunen Fassung 50 %",
+      "unit": "C62",
+      "price": "1600",
+      "quantity": "15",
+      "tax_rate": "21",
+      "tax_category": "S"
+     }
+    ],
+    "number": "INV-2026-0577",
+    "seller": {
+     "vat": "BE0000003137",
+     "city": "Brugge",
+     "name": "Blauw Demo Supply 32",
+     "street": "Teststraat 199",
+     "country": "BE",
+     "postcode": "8000"
+    },
+    "currency": "EUR",
+    "due_date": "2026-12-06",
+    "total_net": "25004.22",
+    "total_tax": "5250.89",
+    "type_code": "380",
+    "issue_date": "2026-11-06",
+    "total_gross": "30255.11",
+    "buyer_reference": "",
+    "order_reference": "",
+    "exemption_reason": ""
+   },
+   "approved_by": "Asha",
+   "attempts": 1,
+   "receipt": "MOCK-7ddebbdf4860",
+   "last_error": "",
+   "rejected": false
+  },
+  {
+   "id": 18,
+   "number": "INV-2026-0578",
+   "state": "delivered",
+   "issues": [
+    {
+     "kind": "repaired format",
+     "line": "4",
+     "safe": true,
+     "field": "unit",
+     "before": "pcs",
+     "column": "meeteenheid",
+     "invoice": "INV-2026-0578",
+     "message": "“pcs” will be written as C62.",
+     "suggestion": "C62"
+    }
+   ],
+   "facts": {
+    "iban": "BE00871700502255",
+    "buyer": {
+     "vat": "BE0000009418",
+     "city": "Brugge",
+     "name": "Granit Demo Trading 93",
+     "street": "Teststraat 184",
+     "country": "BE",
+     "postcode": "8000"
+    },
+    "lines": [
+     {
+      "id": "1",
+      "code": "A2146",
+      "name": "KOFFIE 3.5 KG BLIK STAND",
+      "unit": "C62",
+      "price": "35.00",
+      "quantity": "30",
+      "tax_rate": "0",
+      "tax_category": "E"
+     },
+     {
+      "id": "2",
+      "code": "A6779",
+      "name": "Grundpreis Netz",
+      "unit": "C62",
+      "price": "29.51",
+      "quantity": "10",
+      "tax_rate": "0",
+      "tax_category": "E"
+     },
+     {
+      "id": "3",
+      "code": "A2620",
+      "name": "Vård enligt avtal",
+      "unit": "DAY",
+      "price": "2825",
+      "quantity": "40",
+      "tax_rate": "0",
+      "tax_category": "E"
+     },
+     {
+      "id": "4",
+      "code": "A7205",
+      "name": "Drivmedel",
+      "unit": "C62",
+      "price": "64",
+      "quantity": "37",
+      "tax_rate": "0",
+      "tax_category": "E"
+     }
+    ],
+    "number": "INV-2026-0578",
+    "seller": {
+     "vat": "BE0000003137",
+     "city": "Brugge",
+     "name": "Blauw Demo Supply 32",
+     "street": "Teststraat 199",
+     "country": "BE",
+     "postcode": "8000"
+    },
+    "currency": "EUR",
+    "due_date": "2026-10-11",
+    "total_net": "116713.10",
+    "total_tax": "0.00",
+    "type_code": "380",
+    "issue_date": "2026-08-12",
+    "total_gross": "116713.10",
+    "buyer_reference": "",
+    "order_reference": "",
+    "exemption_reason": "Exempt from VAT (test data)"
+   },
+   "approved_by": "Asha",
+   "attempts": 1,
+   "receipt": "MOCK-abe404f659ca",
+   "last_error": "",
+   "rejected": false
+  },
+  {
+   "id": 19,
+   "number": "INV-2026-0579",
+   "state": "delivered",
+   "issues": [
+    {
+     "kind": "duplicate row",
+     "line": "",
+     "safe": true,
+     "field": "",
+     "before": "",
+     "column": "",
+     "invoice": "INV-2026-0579",
+     "message": "1 identical row(s) will be left out.",
+     "suggestion": ""
+    },
+    {
+     "kind": "repaired format",
+     "line": "",
+     "safe": true,
+     "field": "buyer_vat",
+     "before": "0000002691",
+     "column": "btw_nr_klant",
+     "invoice": "INV-2026-0579",
+     "message": "“0000002691” will be written as BE0000002691.",
+     "suggestion": "BE0000002691"
+    }
+   ],
+   "facts": {
+    "iban": "BE00871700502255",
+    "buyer": {
+     "vat": "BE0000002691",
+     "city": "Brugge",
+     "name": "Ember Demo Trading 70",
+     "street": "Teststraat 155",
+     "country": "BE",
+     "postcode": "8000"
+    },
+    "lines": [
+     {
+      "id": "1",
+      "code": "A6869",
+      "name": "BLOCKNOTE A5",
+      "unit": "C62",
+      "price": "4.79",
+      "quantity": "17",
+      "tax_rate": "0",
+      "tax_category": "E"
+     },
+     {
+      "id": "2",
+      "code": "A6054",
+      "name": "Grundpreis Gas",
+      "unit": "DAY",
+      "price": "0.1299",
+      "quantity": "17",
+      "tax_rate": "0",
+      "tax_category": "E"
+     },
+     {
+      "id": "3",
+      "code": "A1678",
+      "name": "Messstellenbetrieb Netz",
+      "unit": "C62",
+      "price": "17.73",
+      "quantity": "30",
+      "tax_rate": "0",
+      "tax_category": "E"
+     },
+     {
+      "id": "4",
+      "code": "A7669",
+      "name": "Guarantee",
+      "unit": "C62",
+      "price": "400",
+      "quantity": "23",
+      "tax_rate": "0",
+      "tax_category": "E"
+     }
+    ],
+    "number": "INV-2026-0579",
+    "seller": {
+     "vat": "BE0000003137",
+     "city": "Brugge",
+     "name": "Blauw Demo Supply 32",
+     "street": "Teststraat 199",
+     "country": "BE",
+     "postcode": "8000"
+    },
+    "currency": "EUR",
+    "due_date": "2026-07-05",
+    "total_net": "9815.54",
+    "total_tax": "0.00",
+    "type_code": "380",
+    "issue_date": "2026-05-06",
+    "total_gross": "9815.54",
+    "buyer_reference": "",
+    "order_reference": "",
+    "exemption_reason": "Exempt from VAT (test data)"
+   },
+   "approved_by": "Asha",
+   "attempts": 1,
+   "receipt": "MOCK-ed78a01ddbe1",
+   "last_error": "",
+   "rejected": false
+  },
+  {
+   "id": 20,
+   "number": "INV-2026-0580",
+   "state": "delivered",
+   "issues": [
+    {
+     "kind": "repaired format",
+     "line": "",
+     "safe": true,
+     "field": "total_gross",
+     "before": "10326.08",
+     "column": "totaalbedrag",
+     "invoice": "INV-2026-0580",
+     "message": "“10326.08” will be written as 10326.08.",
+     "suggestion": "10326.08"
+    }
+   ],
+   "facts": {
+    "iban": "BE00871700502255",
+    "buyer": {
+     "vat": "BE0000004563",
+     "city": "Brugge",
+     "name": "Fjord Demo Supply 91",
+     "street": "Teststraat 171",
+     "country": "BE",
+     "postcode": "8000"
+    },
+    "lines": [
+     {
+      "id": "1",
+      "code": "A5502",
+      "name": "Montering",
+      "unit": "C62",
+      "price": "500",
+      "quantity": "15",
+      "tax_rate": "21",
+      "tax_category": "S"
+     },
+     {
+      "id": "2",
+      "code": "A1809",
+      "name": "Räntekostnad",
+      "unit": "DAY",
+      "price": "4.9715",
+      "quantity": "37",
+      "tax_rate": "21",
+      "tax_category": "S"
+     },
+     {
+      "id": "3",
+      "code": "A5862",
+      "name": "Prenumeration",
+      "unit": "C62",
+      "price": "50",
+      "quantity": "17",
+      "tax_rate": "21",
+      "tax_category": "S"
+     }
+    ],
+    "number": "INV-2026-0580",
+    "seller": {
+     "vat": "BE0000003137",
+     "city": "Brugge",
+     "name": "Blauw Demo Supply 32",
+     "street": "Teststraat 199",
+     "country": "BE",
+     "postcode": "8000"
+    },
+    "currency": "EUR",
+    "due_date": "2026-10-12",
+    "total_net": "8533.95",
+    "total_tax": "1792.13",
+    "type_code": "380",
+    "issue_date": "2026-08-13",
+    "total_gross": "10326.08",
+    "buyer_reference": "",
+    "order_reference": "",
+    "exemption_reason": ""
+   },
+   "approved_by": "Asha",
+   "attempts": 1,
+   "receipt": "MOCK-32e9389c78cb",
+   "last_error": "",
+   "rejected": false
+  },
+  {
+   "id": 21,
+   "number": "INV-2026-0581",
+   "state": "delivered",
+   "issues": [
+    {
+     "kind": "repaired format",
+     "line": "",
+     "safe": true,
+     "field": "seller_vat",
+     "before": "0000003137",
+     "column": "btw_nr_leverancier",
+     "invoice": "INV-2026-0581",
+     "message": "“0000003137” will be written as BE0000003137.",
+     "suggestion": "BE0000003137"
+    }
+   ],
+   "facts": {
+    "iban": "BE00871700502255",
+    "buyer": {
+     "vat": "BE0000001040",
+     "city": "Brugge",
+     "name": "Indigo Demo Parts 27",
+     "street": "Teststraat 58",
+     "country": "BE",
+     "postcode": "8000"
+    },
+    "lines": [
+     {
+      "id": "1",
+      "code": "A6336",
+      "name": "Raumkosten",
+      "unit": "DAY",
+      "price": "300",
+      "quantity": "6",
+      "tax_rate": "21",
+      "tax_category": "S"
+     },
+     {
+      "id": "2",
+      "code": "A4884",
+      "name": "Arbeitspreis Netznutzung",
+      "unit": "C62",
+      "price": "0.01146",
+      "quantity": "16",
+      "tax_rate": "21",
+      "tax_category": "S"
+     },
+     {
+      "id": "3",
+      "code": "A8269",
+      "name": "Bemessungsgrundlage und Umsatzsteuer auf Altteil",
+      "unit": "C62",
+      "price": "100.00",
+      "quantity": "23",
+      "tax_rate": "21",
+      "tax_category": "S"
+     },
+     {
+      "id": "4",
+      "code": "A3062",
+      "name": "Servicegebühren E",
+      "unit": "C62",
+      "price": "386.68",
+      "quantity": "19",
+      "tax_rate": "21",
+      "tax_category": "S"
+     }
+    ],
+    "number": "INV-2026-0581",
+    "seller": {
+     "vat": "BE0000003137",
+     "city": "Brugge",
+     "name": "Blauw Demo Supply 32",
+     "street": "Teststraat 199",
+     "country": "BE",
+     "postcode": "8000"
+    },
+    "currency": "EUR",
+    "due_date": "2026-07-12",
+    "total_net": "11447.10",
+    "total_tax": "2403.89",
+    "type_code": "380",
+    "issue_date": "2026-06-12",
+    "total_gross": "13850.99",
+    "buyer_reference": "",
+    "order_reference": "",
+    "exemption_reason": ""
+   },
+   "approved_by": "Asha",
+   "attempts": 1,
+   "receipt": "MOCK-fe6a41afdcfe",
+   "last_error": "",
+   "rejected": false
+  },
+  {
+   "id": 22,
+   "number": "INV-2026-0582",
+   "state": "delivered",
+   "issues": [
+    {
+     "kind": "repaired format",
+     "line": "",
+     "safe": true,
+     "field": "issue_date",
+     "before": "25/07/2026",
+     "column": "factuurdatum",
+     "invoice": "INV-2026-0582",
+     "message": "“25/07/2026” will be written as 2026-07-25.",
+     "suggestion": "2026-07-25"
+    }
+   ],
+   "facts": {
+    "iban": "BE00871700502255",
+    "buyer": {
+     "vat": "BE0000001107",
+     "city": "Gent",
+     "name": "Granit Demo Supply 96",
+     "street": "Teststraat 180",
+     "country": "BE",
+     "postcode": "9000"
+    },
+    "lines": [
+     {
+      "id": "1",
+      "code": "A7609",
+      "name": "Transport 25 %",
+      "unit": "C62",
+      "price": "400",
+      "quantity": "37",
+      "tax_rate": "0",
+      "tax_category": "E"
+     }
+    ],
+    "number": "INV-2026-0582",
+    "seller": {
+     "vat": "BE0000003137",
+     "city": "Brugge",
+     "name": "Blauw Demo Supply 32",
+     "street": "Teststraat 199",
+     "country": "BE",
+     "postcode": "8000"
+    },
+    "currency": "EUR",
+    "due_date": "2026-08-24",
+    "total_net": "14800.00",
+    "total_tax": "0.00",
+    "type_code": "380",
+    "issue_date": "2026-07-25",
+    "total_gross": "14800.00",
+    "buyer_reference": "",
+    "order_reference": "",
+    "exemption_reason": "Exempt from VAT (test data)"
+   },
+   "approved_by": "Asha",
+   "attempts": 2,
+   "receipt": "MOCK-3637bc3d912f",
+   "last_error": "",
+   "rejected": false
+  },
+  {
+   "id": 23,
+   "number": "INV-2026-0583",
+   "state": "delivered",
+   "issues": [
+    {
+     "kind": "repaired format",
+     "line": "",
+     "safe": true,
+     "field": "issue_date",
+     "before": "26/02/2026",
+     "column": "factuurdatum",
+     "invoice": "INV-2026-0583",
+     "message": "“26/02/2026” will be written as 2026-02-26.",
+     "suggestion": "2026-02-26"
+    }
+   ],
+   "facts": {
+    "iban": "BE00871700502255",
+    "buyer": {
+     "vat": "BE0000001959",
+     "city": "Leuven",
+     "name": "Jasper Demo Works 19",
+     "street": "Teststraat 131",
+     "country": "BE",
+     "postcode": "3000"
+    },
+    "lines": [
+     {
+      "id": "1",
+      "code": "A3629",
+      "name": "Service fee",
+      "unit": "C62",
+      "price": "400",
+      "quantity": "39",
+      "tax_rate": "21",
+      "tax_category": "S"
+     },
+     {
+      "id": "2",
+      "code": "A2337",
+      "name": "Produkt 4",
+      "unit": "C62",
+      "price": "32.95",
+      "quantity": "33",
+      "tax_rate": "21",
+      "tax_category": "S"
+     },
+     {
+      "id": "3",
+      "code": "A9293",
+      "name": "Huur Meterdiensten",
+      "unit": "C62",
+      "price": "64.46",
+      "quantity": "29",
+      "tax_rate": "6",
+      "tax_category": "S"
+     },
+     {
+      "id": "4",
+      "code": "A3490",
+      "name": "Huur Schakelinstallaties",
+      "unit": "C62",
+      "price": "190.31",
+      "quantity": "14",
+      "tax_rate": "21",
+      "tax_category": "S"
+     }
+    ],
+    "number": "INV-2026-0583",
+    "seller": {
+     "vat": "BE0000003137",
+     "city": "Brugge",
+     "name": "Blauw Demo Supply 32",
+     "street": "Teststraat 199",
+     "country": "BE",
+     "postcode": "8000"
+    },
+    "currency": "EUR",
+    "due_date": "2026-03-12",
+    "total_net": "21221.03",
+    "total_tax": "4176.01",
+    "type_code": "380",
+    "issue_date": "2026-02-26",
+    "total_gross": "25397.04",
+    "buyer_reference": "",
+    "order_reference": "",
+    "exemption_reason": ""
+   },
+   "approved_by": "Asha",
+   "attempts": 2,
+   "receipt": "MOCK-d7fe6a69ff45",
+   "last_error": "",
+   "rejected": false
+  },
+  {
+   "id": 24,
+   "number": "INV-2026-0584",
+   "state": "delivered",
+   "issues": [],
+   "facts": {
+    "iban": "BE00871700502255",
+    "buyer": {
+     "vat": "BE0000004763",
+     "city": "Leuven",
+     "name": "Fjord Demo Trading 64",
+     "street": "Teststraat 189",
+     "country": "BE",
+     "postcode": "3000"
+    },
+    "lines": [
+     {
+      "id": "1",
+      "code": "A9719",
+      "name": "Grundpreis Gas",
+      "unit": "DAY",
+      "price": "0.1299",
+      "quantity": "4",
+      "tax_rate": "6",
+      "tax_category": "S"
+     },
+     {
+      "id": "2",
+      "code": "A3319",
+      "name": "Messstellendienstleistung Netz",
+      "unit": "C62",
+      "price": "1.7",
+      "quantity": "5",
+      "tax_rate": "21",
+      "tax_category": "S"
+     },
+     {
+      "id": "3",
+      "code": "A2022",
+      "name": "Konzessionsabgabe",
+      "unit": "C62",
+      "price": "0.0003",
+      "quantity": "3",
+      "tax_rate": "6",
+      "tax_category": "S"
+     }
+    ],
+    "number": "INV-2026-0584",
+    "seller": {
+     "vat": "BE0000003137",
+     "city": "Brugge",
+     "name": "Blauw Demo Supply 32",
+     "street": "Teststraat 199",
+     "country": "BE",
+     "postcode": "8000"
+    },
+    "currency": "EUR",
+    "due_date": "2026-10-22",
+    "total_net": "9.02",
+    "total_tax": "1.82",
+    "type_code": "380",
+    "issue_date": "2026-10-08",
+    "total_gross": "10.84",
+    "buyer_reference": "",
+    "order_reference": "",
+    "exemption_reason": ""
+   },
+   "approved_by": "Asha",
+   "attempts": 1,
+   "receipt": "MOCK-ab3964bb124f",
+   "last_error": "",
+   "rejected": false
+  }
+ ],
+ "deliveries": [
+  {
+   "delivered": 8,
+   "waiting": 2,
+   "failed": 0
+  }
+ ],
+ "events": [
+  {
+   "actor": "Asha",
+   "action": "file uploaded",
+   "invoice": "",
+   "field": "",
+   "old": "",
+   "new": "export.csv"
+  },
+  {
+   "actor": "AI",
+   "action": "proposed: translate word",
+   "invoice": "",
+   "field": "type_code",
+   "old": "Factuur",
+   "new": "380"
+  },
+  {
+   "actor": "AI",
+   "action": "proposed: translate word",
+   "invoice": "",
+   "field": "unit",
+   "old": "dagen",
+   "new": "DAY"
+  },
+  {
+   "actor": "AI",
+   "action": "proposed: translate word",
+   "invoice": "",
+   "field": "unit",
+   "old": "stuks",
+   "new": "C62"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "tax_rate",
+   "old": "AI: tax_rate",
+   "new": "btw"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "total_gross",
+   "old": "known name: total_gross",
+   "new": "totaalbedrag"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "",
+   "old": "AI: ",
+   "new": "magazijn"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "currency",
+   "old": "known name: currency",
+   "new": "valutacode"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "invoice_number",
+   "old": "known name: invoice_number",
+   "new": "factuurnr"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "seller_vat",
+   "old": "known name: seller_vat",
+   "new": "btw_nr_leverancier"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "total_net",
+   "old": "known name: total_net",
+   "new": "nettobedrag"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "tax_category",
+   "old": "known name: tax_category",
+   "new": "btw_code"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "unit_price",
+   "old": "known name: unit_price",
+   "new": "eenheidsprijs"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "iban",
+   "old": "known name: iban",
+   "new": "bankrekening"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "seller_name",
+   "old": "known name: seller_name",
+   "new": "verkoper"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "seller_street",
+   "old": "known name: seller_street",
+   "new": "adres_leverancier"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "buyer_postcode",
+   "old": "known name: buyer_postcode",
+   "new": "postcode_klant"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "line_id",
+   "old": "known name: line_id",
+   "new": "regel"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "quantity",
+   "old": "known name: quantity",
+   "new": "aantal"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "",
+   "old": "AI: ",
+   "new": "leverdatum"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "total_tax",
+   "old": "known name: total_tax",
+   "new": "btw_bedrag"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "issue_date",
+   "old": "known name: issue_date",
+   "new": "factuurdatum"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "item_name",
+   "old": "known name: item_name",
+   "new": "omschrijving"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "seller_city",
+   "old": "known name: seller_city",
+   "new": "stad_verkoper"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "buyer_street",
+   "old": "known name: buyer_street",
+   "new": "adres_klant"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "exemption_reason",
+   "old": "known name: exemption_reason",
+   "new": "btw_vrijstelling"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "buyer_name",
+   "old": "known name: buyer_name",
+   "new": "klantnaam"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "seller_postcode",
+   "old": "known name: seller_postcode",
+   "new": "postcode_leverancier"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "buyer_city",
+   "old": "known name: buyer_city",
+   "new": "stad_klant"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "unit",
+   "old": "known name: unit",
+   "new": "meeteenheid"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "due_date",
+   "old": "known name: due_date",
+   "new": "vervaldag"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "line_net",
+   "old": "known name: line_net",
+   "new": "regeltotaal"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "item_code",
+   "old": "known name: item_code",
+   "new": "artikelcode"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "type_code",
+   "old": "known name: type_code",
+   "new": "documenttype"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "seller_country",
+   "old": "known name: seller_country",
+   "new": "land_verkoper"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "buyer_country",
+   "old": "known name: buyer_country",
+   "new": "land_klant"
+  },
+  {
+   "actor": "Asha",
+   "action": "column matched",
+   "invoice": "",
+   "field": "buyer_vat",
+   "old": "known name: buyer_vat",
+   "new": "btw_nr_klant"
+  },
+  {
+   "actor": "Asha",
+   "action": "word translated",
+   "invoice": "",
+   "field": "type_code",
+   "old": "Factuur",
+   "new": "380"
+  },
+  {
+   "actor": "Asha",
+   "action": "word translated",
+   "invoice": "",
+   "field": "unit",
+   "old": "dagen",
+   "new": "DAY"
+  },
+  {
+   "actor": "Asha",
+   "action": "word translated",
+   "invoice": "",
+   "field": "unit",
+   "old": "stuks",
+   "new": "C62"
+  },
+  {
+   "actor": "Asha",
+   "action": "question answered",
+   "invoice": "INV-2026-0577",
+   "field": "tax_category",
+   "old": "X9",
+   "new": "S"
+  },
+  {
+   "actor": "Asha",
+   "action": "question answered",
+   "invoice": "INV-2026-0580",
+   "field": "total_gross",
+   "old": "10345.08",
+   "new": "10326.08"
+  },
+  {
+   "actor": "Asha",
+   "action": "question answered",
+   "invoice": "INV-2026-0584",
+   "field": "tax_category",
+   "old": "X9",
+   "new": "S"
+  },
+  {
+   "actor": "program",
+   "action": "repaired format",
+   "invoice": "INV-2026-0577",
+   "field": "unit",
+   "old": "pcs",
+   "new": "C62"
+  },
+  {
+   "actor": "Asha",
+   "action": "approved",
+   "invoice": "INV-2026-0577",
+   "field": "",
+   "old": "",
+   "new": ""
+  },
+  {
+   "actor": "program",
+   "action": "passed the official rules",
+   "invoice": "INV-2026-0577",
+   "field": "",
+   "old": "",
+   "new": ""
+  },
+  {
+   "actor": "program",
+   "action": "repaired format",
+   "invoice": "INV-2026-0578",
+   "field": "unit",
+   "old": "pcs",
+   "new": "C62"
+  },
+  {
+   "actor": "Asha",
+   "action": "approved",
+   "invoice": "INV-2026-0578",
+   "field": "",
+   "old": "",
+   "new": ""
+  },
+  {
+   "actor": "program",
+   "action": "passed the official rules",
+   "invoice": "INV-2026-0578",
+   "field": "",
+   "old": "",
+   "new": ""
+  },
+  {
+   "actor": "program",
+   "action": "removed repeated rows",
+   "invoice": "INV-2026-0579",
+   "field": "",
+   "old": "",
+   "new": ""
+  },
+  {
+   "actor": "program",
+   "action": "repaired format",
+   "invoice": "INV-2026-0579",
+   "field": "buyer_vat",
+   "old": "0000002691",
+   "new": "BE0000002691"
+  },
+  {
+   "actor": "Asha",
+   "action": "approved",
+   "invoice": "INV-2026-0579",
+   "field": "",
+   "old": "",
+   "new": ""
+  },
+  {
+   "actor": "program",
+   "action": "passed the official rules",
+   "invoice": "INV-2026-0579",
+   "field": "",
+   "old": "",
+   "new": ""
+  },
+  {
+   "actor": "Asha",
+   "action": "approved",
+   "invoice": "INV-2026-0580",
+   "field": "",
+   "old": "",
+   "new": ""
+  },
+  {
+   "actor": "program",
+   "action": "passed the official rules",
+   "invoice": "INV-2026-0580",
+   "field": "",
+   "old": "",
+   "new": ""
+  },
+  {
+   "actor": "program",
+   "action": "repaired format",
+   "invoice": "INV-2026-0581",
+   "field": "seller_vat",
+   "old": "0000003137",
+   "new": "BE0000003137"
+  },
+  {
+   "actor": "Asha",
+   "action": "approved",
+   "invoice": "INV-2026-0581",
+   "field": "",
+   "old": "",
+   "new": ""
+  },
+  {
+   "actor": "program",
+   "action": "passed the official rules",
+   "invoice": "INV-2026-0581",
+   "field": "",
+   "old": "",
+   "new": ""
+  },
+  {
+   "actor": "program",
+   "action": "repaired format",
+   "invoice": "INV-2026-0582",
+   "field": "issue_date",
+   "old": "25/07/2026",
+   "new": "2026-07-25"
+  },
+  {
+   "actor": "Asha",
+   "action": "approved",
+   "invoice": "INV-2026-0582",
+   "field": "",
+   "old": "",
+   "new": ""
+  },
+  {
+   "actor": "program",
+   "action": "passed the official rules",
+   "invoice": "INV-2026-0582",
+   "field": "",
+   "old": "",
+   "new": ""
+  },
+  {
+   "actor": "program",
+   "action": "repaired format",
+   "invoice": "INV-2026-0583",
+   "field": "issue_date",
+   "old": "26/02/2026",
+   "new": "2026-02-26"
+  },
+  {
+   "actor": "Asha",
+   "action": "approved",
+   "invoice": "INV-2026-0583",
+   "field": "",
+   "old": "",
+   "new": ""
+  },
+  {
+   "actor": "program",
+   "action": "passed the official rules",
+   "invoice": "INV-2026-0583",
+   "field": "",
+   "old": "",
+   "new": ""
+  },
+  {
+   "actor": "Asha",
+   "action": "approved",
+   "invoice": "INV-2026-0584",
+   "field": "",
+   "old": "",
+   "new": ""
+  },
+  {
+   "actor": "program",
+   "action": "passed the official rules",
+   "invoice": "INV-2026-0584",
+   "field": "",
+   "old": "",
+   "new": ""
+  },
+  {
+   "actor": "program",
+   "action": "delivered (mock)",
+   "invoice": "INV-2026-0577",
+   "field": "",
+   "old": "attempt 1",
+   "new": "MOCK-7ddebbdf4860"
+  },
+  {
+   "actor": "program",
+   "action": "delivered (mock)",
+   "invoice": "INV-2026-0578",
+   "field": "",
+   "old": "attempt 1",
+   "new": "MOCK-abe404f659ca"
+  },
+  {
+   "actor": "program",
+   "action": "delivered (mock)",
+   "invoice": "INV-2026-0579",
+   "field": "",
+   "old": "attempt 1",
+   "new": "MOCK-ed78a01ddbe1"
+  },
+  {
+   "actor": "program",
+   "action": "delivered (mock)",
+   "invoice": "INV-2026-0580",
+   "field": "",
+   "old": "attempt 1",
+   "new": "MOCK-32e9389c78cb"
+  },
+  {
+   "actor": "program",
+   "action": "delivered (mock)",
+   "invoice": "INV-2026-0581",
+   "field": "",
+   "old": "attempt 1",
+   "new": "MOCK-fe6a41afdcfe"
+  },
+  {
+   "actor": "program",
+   "action": "delivery will be tried again",
+   "invoice": "INV-2026-0582",
+   "field": "",
+   "old": "attempt 1",
+   "new": "The mock network did not answer in time."
+  },
+  {
+   "actor": "program",
+   "action": "delivery will be tried again",
+   "invoice": "INV-2026-0583",
+   "field": "",
+   "old": "attempt 1",
+   "new": "The mock network is busy."
+  },
+  {
+   "actor": "program",
+   "action": "delivered (mock)",
+   "invoice": "INV-2026-0584",
+   "field": "",
+   "old": "attempt 1",
+   "new": "MOCK-ab3964bb124f"
+  },
+  {
+   "actor": "program",
+   "action": "delivered (mock)",
+   "invoice": "INV-2026-0582",
+   "field": "",
+   "old": "attempt 2",
+   "new": "MOCK-3637bc3d912f"
+  },
+  {
+   "actor": "program",
+   "action": "delivered (mock)",
+   "invoice": "INV-2026-0583",
+   "field": "",
+   "old": "attempt 2",
+   "new": "MOCK-d7fe6a69ff45"
+  }
+ ],
+ "download": "INV-2026-0577.xml"
+}

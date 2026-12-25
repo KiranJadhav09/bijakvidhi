@@ -7,6 +7,7 @@ AI=local uses the free local model. Without it, only the parts that need no AI a
 import json
 import sys
 from collections import Counter
+from itertools import pairwise
 
 import numpy as np
 
@@ -123,15 +124,18 @@ def check_unseen_customers(model: LanguageModel | None) -> dict:
     return with_rates(total) | {"customers": len(group), "with_a_mistake": files_with_mistakes}
 
 
-def calibration(chance: np.ndarray, right: np.ndarray) -> list[dict]:
+GROUPS = (0, 0.25, 0.5, 0.75, 0.9, 1)
+
+
+def calibration(chance: np.ndarray, right: np.ndarray, groups=GROUPS) -> list[dict]:
     """When the tool says 80%, is it right about 80% of the time?"""
     rows = []
-    for low, high in ((0, 0.25), (0.25, 0.5), (0.5, 0.75), (0.75, 0.9), (0.9, 1.01)):
-        inside = (chance >= low) & (chance < high)
+    for low, high in pairwise(groups):
+        inside = (chance >= low) & ((chance < high) | (high == 1))
         if inside.any():
             rows.append(
                 {
-                    "group": f"{low:.0%} to {min(high, 1):.0%}",
+                    "group": f"{low:.0%} to {high:.0%}",
                     "columns": int(inside.sum()),
                     "average_confidence": round(float(chance[inside].mean()), 3),
                     "share_right": round(float(right[inside].mean()), 3),

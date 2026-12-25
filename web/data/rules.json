@@ -1,0 +1,62 @@
+{
+ "questions": [
+  {
+   "question": "What does rule BR-CO-15 check?",
+   "covered": true,
+   "text": "Rule BR-CO-15 checks that the invoice total amount with VAT equals the sum of the total amount without VAT and the total VAT amount. It verifies the relationship between BT-112, BT-109, and BT-110. This ensures the VAT calculation is mathematically consistent within the invoice.",
+   "sources": [
+    {
+     "id": "BR-CO-15",
+     "text": "Invoice total amount with VAT (BT-112) = Invoice total amount without VAT (BT-109) + Invoice total VAT amount (BT-110).",
+     "source": "EU validation files, release 1.3.17",
+     "licence": "EUPL 1.2"
+    }
+   ]
+  },
+  {
+   "question": "Why does every invoice need an issue date?",
+   "covered": true,
+   "text": "An invoice must include an issue date as a required element. This date is assigned by the sender to indicate when the document was issued. It serves as a fundamental part of the invoice structure.",
+   "sources": [
+    {
+     "id": "BR-03",
+     "text": "An Invoice shall have an Invoice issue date (BT-2).",
+     "source": "EU validation files, release 1.3.17",
+     "licence": "EUPL 1.2"
+    },
+    {
+     "id": "UBL Invoice: Issue Date",
+     "text": "Invoice, Issue Date: The date, assigned by the sender, on which this document was issued.",
+     "source": "UBL 2.1, OASIS Open 2013",
+     "licence": "OASIS notice"
+    }
+   ]
+  },
+  {
+   "question": "Does each invoice line need a VAT category?",
+   "covered": true,
+   "text": "Each Invoice line must be categorized with an Invoiced item VAT category code. This requirement applies to every line in the invoice. The specific category code depends on the nature of the item.",
+   "sources": [
+    {
+     "id": "BR-CO-04",
+     "text": "Each Invoice line (BG-25) shall be categorized with an Invoiced item VAT category code (BT-151).",
+     "source": "EU validation files, release 1.3.17",
+     "licence": "EUPL 1.2"
+    }
+   ]
+  },
+  {
+   "question": "How large is the fine for a late invoice?",
+   "covered": false,
+   "text": "My sources do not cover this question.",
+   "sources": []
+  }
+ ],
+ "rules": {
+  "BR-CO-15": "Invoice total amount with VAT (BT-112) = Invoice total amount without VAT (BT-109) + Invoice total VAT amount (BT-110).",
+  "BR-03": "An Invoice shall have an Invoice issue date (BT-2).",
+  "BR-05": "An Invoice shall have an Invoice currency code (BT-5).",
+  "BR-07": "An Invoice shall contain the Buyer name (BT-44).",
+  "BR-CO-04": "Each Invoice line (BG-25) shall be categorized with an Invoiced item VAT category code (BT-151)."
+ }
+}

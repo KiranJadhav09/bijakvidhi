@@ -88,6 +88,7 @@ Targets are goals, not results.
 - **25 December 2026, Phase 6, before the second sealed test.** Two fixes, made after seeing the first locked test: (1) an exemption reason must be words, not a code; (2) the agent may ask at most 5 questions and read at most 3 rules per file, and is told to match columns itself first. They are scored on 10 new customers and 20 new repair files, sealed as `sealed2`. These customers share product names and locked-only column names with the first locked test, so they are new files, not a new kind of customer. The rule assistant did not change and is not tested again.
 - **25 December 2026: the second sealed test was opened once.** Then one more check was added (a company name may not be a code). There is no third sealed test, so this check is unmeasured on new files.
 - **25 December 2026, Phase 7.** Access keys, use limits and stricter file checks were added after attack tests. The public demo will use recorded sample runs only, without uploads.
+- **25 December 2026, Phase 8.** The website was built with recorded runs of three build and tune customers prepared for the demo. They are not part of any test score. The confidence chart uses practice data, with each customer scored by settings learned only from the others. A live rule check through the API was left out: it would need a hosted service.
 
 ## Known limits
 - Day and month are only questioned on the issue date. If a file swaps both the issue date and the due date, the tool may miss it.

@@ -44,3 +44,10 @@ remove-key: ## Remove a person's keys: make remove-key CUSTOMER=acme PERSON=Asha
 .PHONY: attacks
 attacks: ## Give files with planted instructions to the local AI. Needs `make db` and `ollama serve`
 	$(RUN) python -m fde_invoice_onboarding.attacks
+
+.PHONY: record web
+record: ## Record real runs for the website. Needs `make db` and `ollama serve`
+	$(RUN) python -m fde_invoice_onboarding.record
+
+web: ## Open the website on this computer at http://localhost:3120
+	cd web && npm run dev

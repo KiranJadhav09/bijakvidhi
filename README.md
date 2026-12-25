@@ -4,7 +4,7 @@
 
 Turns a messy invoice export into valid European e-invoices, with a person approving every change.
 
-**Status:** Phase 7 done. The service runs locally with access keys: upload, column review, questions, approval, audit trail and a **mock** delivery network. The screens are not built yet. Try it with `make db` and `make demo`.
+**Status:** Phase 8 done. The website runs on this computer and is not online yet. Its demo replays recorded runs of the real service. The service itself has access keys, upload, column review, questions, approval, an audit trail and a **mock** delivery network. Try it with `make db` and `make demo`.
 
 | Result | Source |
 |---|---|
@@ -50,5 +50,12 @@ ollama pull qwen3.5:9b     # 7.6 GB, once
 make ai-eval               # about 30 minutes the first time
 ```
 To run the starter app, open Docker Desktop, then use `make db` and `make run`. It opens at http://localhost:8120. Every customer needs a key: `make key CUSTOMER=acme PERSON=Asha`. In `/docs`, press "Authorize" to enter it.
+
+## Website
+```
+cd web && npm ci && cd ..   # once, about 410 MB
+make web                    # opens at http://localhost:3120
+```
+Needs Node.js. The demo files in `web/data/` come from `make record`, which runs three invented customers through the real workflow and the local AI. A simulated person gives the answers from the answer key. Pages read their numbers from `results/` when the site is built.
 
 Use invented data only. This is not tax or legal advice.

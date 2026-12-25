@@ -1,0 +1,32 @@
+[
+ {
+  "group": "0% to 90%",
+  "columns": 1,
+  "average_confidence": 0.844,
+  "share_right": 0.0
+ },
+ {
+  "group": "90% to 95%",
+  "columns": 5,
+  "average_confidence": 0.938,
+  "share_right": 0.6
+ },
+ {
+  "group": "95% to 98%",
+  "columns": 47,
+  "average_confidence": 0.968,
+  "share_right": 0.979
+ },
+ {
+  "group": "98% to 99%",
+  "columns": 116,
+  "average_confidence": 0.987,
+  "share_right": 0.991
+ },
+ {
+  "group": "99% to 100%",
+  "columns": 260,
+  "average_confidence": 0.995,
+  "share_right": 1.0
+ }
+]
