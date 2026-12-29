@@ -1,11 +1,31 @@
 # BijakVidhi (बीजक विधि)
 
-*Bijak* means invoice and *vidhi* means method.
+**AI-assisted customer onboarding for e-invoicing.** Turns a messy invoice export into valid European e-invoices, with a person approving every change. *Bijak* means invoice and *vidhi* means method.
 
-Turns a messy invoice export into valid European e-invoices, with a person approving every change.
+![The BijakVidhi website: columns from a German export matched to invoice fields](docs/images/home.png)
 
-**Status:** Phase 8 done. The website runs on this computer and is not online yet. Its demo replays recorded runs of the real service. The service itself has access keys, upload, column review, questions, approval, an audit trail and a **mock** delivery network. Try it with `make db` and `make demo`.
+**The problem.** Some countries now require structured e-invoices between businesses. Every accounting system names its columns differently, so an implementation team has to map, clean and check each new customer's data.
 
+**What it does**
+```mermaid
+flowchart LR
+    A[Messy CSV or Excel] --> B[Suggest column mapping<br/>names, fuzzy match, LLM]
+    B --> C{Confident?}
+    C -- no --> D[Ask a person]
+    C -- yes --> E[Build UBL invoice]
+    D --> E
+    E --> F{Official EU rules}
+    F -- fail --> G[Repair agent proposes a fix<br/>RAG explains the rule]
+    G --> D
+    F -- pass --> H[Person approves]
+    H --> I[Mock delivery and audit trail]
+```
+
+**Stack:** Python, FastAPI, PostgreSQL, Docker, a local LLM through Ollama, RAG, Next.js and TypeScript.
+
+**Status:** a working portfolio project, tested on invented customers only. No real company has used it, and the delivery network is a mock.
+
+## Results
 | Result | Source |
 |---|---|
 | 1,131 of 1,131 official UBL test cases behave as expected | `results/official_cases.json` |
@@ -22,7 +42,9 @@ Turns a messy invoice export into valid European e-invoices, with a person appro
 | Repairable invoices finished | 23 of 120 | 59 of 120 |
 | Unanswerable rule questions refused | | 7 of 7 with sources, 3 of 7 without |
 
-**What went wrong:** in this test, 8 of 80 invoices passed the official rules but held a wrong fact in the draft. After a fix, a second sealed test had 0 of 80, but the repair agent then made 11 wrong drafts by using a code as a company name. [Full results and worst failures](docs/results.md).
+**A second sealed test**, after two fixes: 78% of columns accepted without review, 1.1% of those wrong (3 of 269).
+
+**What went wrong:** in the first test, 8 of 80 invoices passed the official rules but held a wrong fact in the draft. The second test had 0 of 80, but the repair agent then made 11 wrong drafts by using a code as a company name. A check now blocks that, and has not been measured on new files. [Full results and worst failures](docs/results.md).
 
 - [Runbook](docs/runbook.md) and [customer handover guide](docs/handover.md)
 - [Security](docs/security.md): threats, attack tests and what is not covered
@@ -60,3 +82,9 @@ make web                    # opens at http://localhost:3120
 Needs Node.js. The demo files in `web/data/` come from `make record`, which runs three invented customers through the real workflow and the local AI. A simulated person gives the answers from the answer key. Pages read their numbers from `results/` when the site is built.
 
 Use invented data only. This is not tax or legal advice.
+
+## Test order
+The test plan was committed before any AI result, and the sealed tests were each opened once.
+
+## Third-party material
+Downloaded sources keep their own licences: see [docs/sources.md](docs/sources.md), [evals/README.md](evals/README.md) and [web/public/licences.txt](web/public/licences.txt).

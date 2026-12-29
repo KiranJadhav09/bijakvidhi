@@ -1,7 +1,7 @@
 [project]
 name = "fde-invoice-onboarding"
 version = "0.1.0"
-description = "Small customer app"
+description = "AI-assisted customer onboarding for European e-invoices"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [

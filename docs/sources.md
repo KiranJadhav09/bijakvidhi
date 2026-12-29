@@ -12,10 +12,10 @@ Checked on 25 December 2026. Not legal advice. `make data` downloads the files i
 
 EUPL is a share-alike licence. Keep these files separate and unmodified, with their notices, and recheck its terms before publishing.
 
-## Needs a check before use
-| Source | Question |
+## Used in one test file
+| Source | Note |
 |---|---|
-| [ERPNext](https://github.com/frappe/erpnext) (GPL 3) and [Odoo](https://github.com/odoo/odoo) (LGPL 3) field names | 64 field labels are in `evals/erp_headers.csv`, matched by a language model and not yet reviewed by a person. Check licence effects before making this file public |
+| [ERPNext](https://github.com/frappe/erpnext) (GPL 3) and [Odoo](https://github.com/odoo/odoo) (LGPL 3) field names | 64 field labels are in `evals/erp_headers.csv`, matched by a language model and not yet reviewed by a person. Kept as separate test data with credit and its original licences: see `evals/README.md` |
 
 ## Link only, never copy
 | Source | Reason |
