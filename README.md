@@ -88,8 +88,3 @@ The test plan was committed before any AI result, and the sealed tests were each
 
 ## Third-party material
 Downloaded sources keep their own licences: see [docs/sources.md](docs/sources.md), [evals/README.md](evals/README.md) and [web/public/licences.txt](web/public/licences.txt).
-
-## More projects
-- [Redline](https://github.com/KiranJadhav09/redline): finds and tests what companies change in their yearly risk reports
-- [CareGap](https://github.com/KiranJadhav09/caregap): finds patients overdue for preventive care, without showing the AI any record
-- [Highwater](https://github.com/KiranJadhav09/highwater): two-day outlook for which rivers may rise
